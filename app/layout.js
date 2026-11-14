@@ -39,6 +39,8 @@ export const metadata = {
     "SEO services India",
     "AI chatbot development",
     "Next.js development",
+    "Manufacturing AI Intelligence",
+    "NexAI Manufacturing Suite",
     "VantaHire",
     "AI Call Assistant",
     "CamToCode",

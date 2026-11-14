@@ -21,17 +21,18 @@ export async function generateMetadata({ params }) {
   const product = getProductBySlug(slug);
   if (!product) return { title: "Product Not Found" };
 
-  const metaDescription = product.shortDescription || product.tagline;
+  const metaDescription = product.ogDescription || product.shortDescription || product.tagline;
   const pageUrl = `${SITE_URL}/products/${slug}`;
   const videoContentUrl = product.video ? `${SITE_URL}${product.video}` : null;
+  const pageTitle = product.seoTitle || `${product.name} — ${product.subtitle}`;
 
   return {
-    title: `${product.name} — ${product.subtitle}`,
+    title: pageTitle,
     description: metaDescription,
     keywords: product.seoKeywords,
     alternates: { canonical: pageUrl },
     openGraph: {
-      title: `${product.name} — ${product.subtitle}`,
+      title: pageTitle,
       description: product.ogDescription || product.tagline,
       url: pageUrl,
       type: "website",
@@ -52,7 +53,7 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${product.name} — ${product.subtitle}`,
+      title: pageTitle,
       description: product.ogDescription || product.tagline,
       images: ["/twitter-image"],
     },
@@ -70,15 +71,24 @@ function buildProductSchema(product, slug, pageUrl) {
     name: product.name,
     description: product.tagline,
     url: appUrl,
-    applicationCategory: slug === "whatsappcrm" ? "BusinessApplication" : "DeveloperApplication",
+    applicationCategory:
+      slug === "whatsappcrm"
+        ? "BusinessApplication"
+        : slug === "manufacturing-ai-intelligence"
+          ? "BusinessApplication"
+          : "DeveloperApplication",
     operatingSystem: "Web, iOS, Android",
-    offers: product.pricing.map((tier) => ({
-      "@type": "Offer",
-      name: tier.plan,
-      price: tier.price.replace(/[^0-9.]/g, "") || "0",
-      priceCurrency: "USD",
-      description: tier.highlights,
-    })),
+    offers: product.pricing.map((tier) => {
+      const numeric = String(tier.price).replace(/[^0-9.]/g, "");
+      return {
+        "@type": "Offer",
+        name: tier.plan,
+        ...(numeric
+          ? { price: numeric, priceCurrency: slug === "manufacturing-ai-intelligence" ? "INR" : "USD" }
+          : { availability: "https://schema.org/InStock" }),
+        description: tier.highlights,
+      };
+    }),
     featureList: product.features.map((f) => f.name),
     creator: {
       "@type": "Organization",

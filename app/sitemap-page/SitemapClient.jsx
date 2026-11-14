@@ -51,6 +51,7 @@ const sitemapData = [
     ),
     links: [
       { label: "All Products", href: "/products" },
+      { label: "Manufacturing AI Intelligence", href: "/products/manufacturing-ai-intelligence" },
       { label: "CamToCode", href: "/products/camtocode" },
       { label: "WhatsApp CRM", href: "/products/whatsappcrm" },
       { label: "PDF AI", href: "/products/pdf-ai" },
@@ -97,6 +98,7 @@ const sitemapData = [
       </svg>
     ),
     links: [
+      { label: "Introducing Manufacturing AI Intelligence", href: "/blog/introducing-manufacturing-ai-intelligence" },
       { label: "Web Development Company Chennai", href: "/blog/web-development-company-chennai" },
       { label: "Introducing WhatsApp CRM", href: "/blog/introducing-nexcraft-whatsapp-crm" },
       { label: "Bulk WhatsApp Without Ban", href: "/blog/how-to-send-bulk-whatsapp-messages-without-ban" },

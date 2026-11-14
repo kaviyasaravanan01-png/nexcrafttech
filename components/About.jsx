@@ -59,7 +59,7 @@ const values = [
       </svg>
     ),
     title: "Build what we run",
-    desc: "We ship our own products — VantaHire, AI Call Assistant, CamToCode, PDF AI, WhatsApp CRM — so client work is production-grade.",
+    desc: "We ship our own products — Manufacturing AI Intelligence, VantaHire, AI Call Assistant, CamToCode, PDF AI, WhatsApp CRM — so client work is production-grade.",
   },
   {
     icon: (

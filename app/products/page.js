@@ -4,9 +4,14 @@ import ProductsPageClient from "./ProductsPageClient";
 export const metadata = {
   title: "Our Products — SaaS Tools",
   description:
-    "Explore SaaS products built by NexCraft Technologies — VantaHire, AI Call Assistant, CamToCode, WhatsApp CRM, PDF AI, and more.",
+    "Explore products built by NexCraft Technologies — Manufacturing AI Intelligence, VantaHire, AI Call Assistant, CamToCode, WhatsApp CRM, PDF AI, and more.",
   keywords: [
     "NexCraft products",
+    "Manufacturing AI Intelligence",
+    "NexAI Manufacturing Suite",
+    "manufacturing AI",
+    "CAPP software",
+    "G-code generation",
     "VantaHire",
     "AI job search",
     "LinkedIn auto apply",
@@ -32,7 +37,7 @@ export const metadata = {
   openGraph: {
     title: "Our Products — SaaS Tools by NexCraft",
     description:
-      "SaaS products built by NexCraft — VantaHire, AI Call Assistant, CamToCode, WhatsApp CRM, PDF AI, and more.",
+      "Products built by NexCraft — Manufacturing AI Intelligence, VantaHire, AI Call Assistant, CamToCode, WhatsApp CRM, PDF AI, and more.",
     url: "https://nexcrafttech.com/products",
     type: "website",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NexCraft Technologies Products" }],
@@ -40,7 +45,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Our Products — NexCraft Technologies",
-    description: "Explore VantaHire, AI Call Assistant, CamToCode, and other SaaS tools built by NexCraft Technologies.",
+    description: "Explore Manufacturing AI Intelligence, VantaHire, AI Call Assistant, CamToCode, and other products built by NexCraft Technologies.",
     images: ["/twitter-image"],
   },
 };

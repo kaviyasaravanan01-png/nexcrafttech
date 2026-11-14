@@ -108,6 +108,11 @@ export default function ProductDetailClient({ product, slug }) {
           <h1 style={{ fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: "0.5rem" }}>
             {product.name}
           </h1>
+          {product.brandName && (
+            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", marginBottom: "0.5rem" }}>
+              Also known as {product.brandName}
+            </p>
+          )}
           <p style={{ fontSize: 14, color: product.color, fontWeight: 500, marginBottom: "0.75rem" }}>
             {product.subtitle}
           </p>
@@ -219,6 +224,11 @@ export default function ProductDetailClient({ product, slug }) {
           <p style={{ fontSize: 14, lineHeight: 1.75, color: "rgba(255,255,255,0.55)" }}>
             {product.description}
           </p>
+          {product.shortDescription && product.shortDescription !== product.description && (
+            <p style={{ fontSize: 14, lineHeight: 1.75, color: "rgba(255,255,255,0.4)", marginTop: "1rem" }}>
+              {product.shortDescription}
+            </p>
+          )}
         </motion.div>
 
         {/* Tool breakdown */}
@@ -336,10 +346,51 @@ export default function ProductDetailClient({ product, slug }) {
           </motion.div>
         </div>
 
+        {product.offerings && (
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} style={{ marginBottom: "3rem" }}>
+            <h3 style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "#c9a96e", marginBottom: "1rem" }}>
+              NexCraft offering
+            </h3>
+            <div className="product-pricing-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1rem" }}>
+              {product.offerings.map((item) => (
+                <div key={item.plan} style={{
+                  padding: "1.25rem", borderRadius: 12,
+                  background: "linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.008))",
+                  border: "1px solid rgba(255,255,255,0.06)",
+                }}>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: "rgba(255,255,255,0.8)", marginBottom: "0.5rem" }}>
+                    {item.plan}
+                  </div>
+                  <div style={{ fontSize: 13, color: "rgba(255,255,255,0.45)", lineHeight: 1.55 }}>{item.what}</div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+
+        {product.scopeNotes && (
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} style={{ marginBottom: "3rem" }}>
+            <h3 style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "#c9a96e", marginBottom: "1rem" }}>
+              Honest scope
+            </h3>
+            <ul style={{
+              listStyle: "none", padding: "1.25rem 1.5rem", margin: 0, borderRadius: 12,
+              background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)",
+            }}>
+              {product.scopeNotes.map((note) => (
+                <li key={note} style={{ display: "flex", gap: 10, marginBottom: "0.75rem", fontSize: 13, color: "rgba(255,255,255,0.5)", lineHeight: 1.55 }}>
+                  <span style={{ color: product.color, flexShrink: 0 }}>•</span>
+                  {note}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+
         {/* Pricing */}
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} style={{ marginBottom: "3rem" }}>
           <h3 style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "#c9a96e", marginBottom: "1rem" }}>
-            Pricing (USD)
+            {product.pricingHeading || "Pricing (USD)"}
           </h3>
           <div className="product-pricing-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1rem" }}>
             {product.pricing.map((tier, i) => (
@@ -454,8 +505,8 @@ export default function ProductDetailClient({ product, slug }) {
               <a
                 key={link.href}
                 href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={link.href.startsWith("/") ? "_self" : "_blank"}
+                rel={link.href.startsWith("/") ? undefined : "noopener noreferrer"}
                 style={{
                   padding: "8px 14px", borderRadius: 8, fontSize: 12, fontWeight: 500,
                   color: "rgba(255,255,255,0.6)", background: "rgba(255,255,255,0.04)",

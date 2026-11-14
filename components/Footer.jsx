@@ -14,6 +14,7 @@ const footerLinks = [
       { label: "About Us", href: "#about" },
       { label: "Services", href: "#services" },
       { label: "Products", href: "/products" },
+      { label: "Manufacturing AI", href: "/products/manufacturing-ai-intelligence" },
       { label: "CamToCode", href: "/products/camtocode" },
       { label: "Portfolio", href: "#portfolio" },
       { label: "Pricing", href: "#pricing" },

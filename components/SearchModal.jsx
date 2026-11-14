@@ -17,6 +17,7 @@ const servicesData = [
 const pageData = [
   { title: "Home", description: "NexCraft Technologies main page", type: "page", href: "/" },
   { title: "Products", description: "SaaS tools built by NexCraft", type: "page", href: "/products" },
+  { title: "Manufacturing AI Intelligence", description: "Document RAG, shop routers, and CAPP studio for CNC and precision shops", type: "page", href: "/products/manufacturing-ai-intelligence" },
   { title: "CamToCode", description: "AI-powered camera to code scanner for developers", type: "page", href: "/products/camtocode" },
   { title: "Blog", description: "Insights, tutorials, and industry news", type: "page", href: "/blog" },
   { title: "Terms of Service", description: "Our terms and conditions", type: "page", href: "/terms" },

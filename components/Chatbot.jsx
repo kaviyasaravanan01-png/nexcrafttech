@@ -89,8 +89,12 @@ function getResponse(input) {
   }
 
   // About / Company
+  if (/manufactur|capp|g-?code|cnc|shop.?floor|cad.?cam|nexai|router|as9102/.test(q)) {
+    return `**Manufacturing AI Intelligence** (NexAI Manufacturing Suite) is our platform for shops: Ask AI over drawings and POs with citations, live router / job balance, and a CAPP studio (G-code, simulation, AS9102).\n\nLive demo: https://aicadcamnew.vercel.app\nProduct: /products/manufacturing-ai-intelligence\n\nCloud pilot, customized SaaS, or on-prem. Request a demo via the contact form.`;
+  }
+
   if (/about|company|who are you|tell me|nexcraft|your team|founded/.test(q)) {
-    return `**NexCraft Technologies** is a Chennai-based AI and automation solutions studio. We also deliver websites, SEO, product prototypes, and data engineering.\n\nWe ship our own products (VantaHire, AI Call Assistant, CamToCode, PDF AI, WhatsApp CRM) and client work for India and Australia.`;
+    return `**NexCraft Technologies** is a Chennai-based AI and automation solutions studio. We also deliver websites, SEO, product prototypes, and data engineering.\n\nWe ship our own products (Manufacturing AI Intelligence / NexAI Manufacturing Suite, VantaHire, AI Call Assistant, CamToCode, PDF AI, WhatsApp CRM) and client work for India and Australia.`;
   }
 
   // Portfolio
