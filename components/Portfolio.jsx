@@ -65,7 +65,7 @@ const projects = [
     slug: "able-interiors-digital",
     desc: "Interior design studio with immersive visual storytelling.",
     tags: ["Next.js", "Tailwind", "Design"],
-    url: "https://ableinteriorsdigitalwebsite.vercel.app/",
+    url: "https://www.ableinteriorstudio.com/",
     image: "/project/ableinteriors.png",
     color: "#22c55e",
   },
