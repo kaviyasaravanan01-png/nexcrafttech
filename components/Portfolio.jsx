@@ -73,7 +73,7 @@ const projects = [
     id: 7,
     title: "Prompt Library",
     slug: "prompt-library",
-    desc: "AI prompt marketplace for Midjourney, ChatGPT, Veo, Gemini & more. Trusted by 400,000+ users.",
+    desc: "AI prompt marketplace for Midjourney, ChatGPT, Veo, Gemini and more.",
     tags: ["Marketplace", "AI Prompts", "Video Tutorials", "Next.js", "SEO"],
     url: "https://promptslibrary-nine.vercel.app/",
     image: "/project/promptlibrary.png",

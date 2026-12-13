@@ -2,7 +2,7 @@ import { getAllProducts } from "@/lib/productsData";
 import ProductsPageClient from "./ProductsPageClient";
 
 export const metadata = {
-  title: "Our Products — SaaS Tools",
+  title: "Our Products — Manufacturing AI & SaaS",
   description:
     "Explore products built by NexCraft Technologies — Manufacturing AI Intelligence, VantaHire, AI Call Assistant, CamToCode, WhatsApp CRM, PDF AI, and more.",
   keywords: [

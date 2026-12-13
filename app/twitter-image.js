@@ -112,7 +112,7 @@ export default function Image() {
           }}
         >
           <span style={{ color: "#c9a96e", fontSize: 20, fontWeight: 600 }}>
-            Starting from ₹6,999 ($85) &bull; Free Consultation
+            Websites from ₹15,000+  ·  AI from ₹50,000+  ·  Discovery call
           </span>
         </div>
 

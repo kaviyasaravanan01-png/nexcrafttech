@@ -124,48 +124,26 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        <h1 className="text-5xl sm:text-6xl lg:text-8xl font-bold leading-[1.05] tracking-tight">
-          {["We", "Engineer"].map((word, i) => (
-            <motion.span
-              key={word}
-              custom={i}
-              variants={wordVariants}
-              initial="hidden"
-              animate="visible"
-              className="inline-block text-white"
-              style={{ marginRight: "0.35em" }}
-            >
-              {word}
-            </motion.span>
-          ))}
+        <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold leading-[1.08] tracking-tight text-white">
+          <motion.span
+            custom={0}
+            variants={wordVariants}
+            initial="hidden"
+            animate="visible"
+            className="inline-block"
+          >
+            AI and websites for operators
+          </motion.span>
           <br />
-          {["AI", "&", "Automation"].map((word, i) => (
-            <motion.span
-              key={word}
-              custom={i + 2}
-              variants={wordVariants}
-              initial="hidden"
-              animate="visible"
-              className="inline-block gradient-text"
-              style={{ marginRight: "0.35em" }}
-            >
-              {word}
-            </motion.span>
-          ))}
-          <br />
-          {["That", "Scale", "Business"].map((word, i) => (
-            <motion.span
-              key={word}
-              custom={i + 5}
-              variants={wordVariants}
-              initial="hidden"
-              animate="visible"
-              className="inline-block text-white"
-              style={{ marginRight: "0.35em" }}
-            >
-              {word}
-            </motion.span>
-          ))}
+          <motion.span
+            custom={1}
+            variants={wordVariants}
+            initial="hidden"
+            animate="visible"
+            className="inline-block gradient-text"
+          >
+            who need a reachable partner
+          </motion.span>
         </h1>
 
         <motion.p
@@ -175,7 +153,7 @@ export default function Hero() {
           className="leading-relaxed font-light"
           style={{ color: "rgba(255,255,255,0.55)", fontSize: "1.18rem", maxWidth: "44rem", marginLeft: "auto", marginRight: "auto", textAlign: "center", marginTop: "1rem" }}
         >
-          NexCraft delivers AI solutions, process automation, websites, SEO, product &amp; prototype development, and data engineering — from discovery to production, with a team you can actually reach.
+          Chennai studio for manufacturing AI, automation, and conversion-ready Next.js sites. Live work includes Orion Metal Industries, Spark Metal Fabrications, and Manufacturing AI Intelligence — with a person on the other end of the phone.
         </motion.p>
 
         {/* Services pills */}
@@ -294,13 +272,15 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1.4 }}
-          style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "1.5rem", color: "rgba(255,255,255,0.2)", fontSize: 12, letterSpacing: "0.05em", marginTop: "1.25rem" }}
+          style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "1.15rem", color: "rgba(255,255,255,0.38)", fontSize: 12, letterSpacing: "0.04em", marginTop: "1.5rem", maxWidth: "40rem", marginLeft: "auto", marginRight: "auto" }}
         >
-          <span className="flex items-center gap-2">Chennai HQ</span>
-          <span style={{ width: 1, height: 14, background: "rgba(255,255,255,0.08)" }} />
-          <span className="flex items-center gap-2">India &amp; Australia clients</span>
-          <span className="hidden sm:block" style={{ width: 1, height: 14, background: "rgba(255,255,255,0.08)" }} />
-          <span className="hidden sm:flex items-center gap-2">Products we ship ourselves</span>
+          <span>Chennai HQ</span>
+          <span style={{ width: 1, height: 12, background: "rgba(255,255,255,0.12)" }} />
+          <a href="https://orionmetalindustries.com.au/" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(255,255,255,0.45)", textDecoration: "none" }}>Orion Metal</a>
+          <span style={{ width: 1, height: 12, background: "rgba(255,255,255,0.12)" }} />
+          <a href="https://sparkmetalfabrications.com.au/" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(255,255,255,0.45)", textDecoration: "none" }}>Spark Metal</a>
+          <span className="hidden sm:block" style={{ width: 1, height: 12, background: "rgba(255,255,255,0.12)" }} />
+          <a href="/products/manufacturing-ai-intelligence" style={{ color: "rgba(255,255,255,0.45)", textDecoration: "none" }}>Manufacturing AI</a>
         </motion.div>
       </div>
 

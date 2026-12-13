@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,38 +8,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
-  { value: 5, suffix: "", label: "Shipped products" },
-  { value: 2, suffix: "", label: "Client markets" },
-  { value: 6, suffix: "", label: "Solution practices" },
+  { value: "6", label: "Shipped products" },
+  { value: "IN + AU", label: "Client markets" },
+  { value: "8", label: "Live client sites" },
 ];
-
-// Animated counter that counts from 0 → target on scroll
-function AnimatedCounter({ target, suffix = "", decimals = 0, trigger }) {
-  const [count, setCount] = useState(0);
-  const hasRun = useRef(false);
-
-  useEffect(() => {
-    if (!trigger || hasRun.current) return;
-    hasRun.current = true;
-    const duration = 1800;
-    const start = performance.now();
-    const step = (now) => {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-      setCount(eased * target);
-      if (progress < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }, [trigger, target]);
-
-  return (
-    <>
-      {decimals > 0 ? count.toFixed(decimals) : Math.round(count)}
-      {suffix}
-    </>
-  );
-}
 
 const values = [
   {
@@ -140,11 +112,11 @@ export default function About() {
             About Us
           </span>
           <h2 className="text-4xl sm:text-5xl font-bold leading-[1.1] text-white">
-            An AI solutions studio,{" "}
-            <span className="gradient-text">not a template shop</span>
+            Built in Chennai,{" "}
+            <span className="gradient-text">proven on live work</span>
           </h2>
           <p className="font-light leading-relaxed" style={{ color: "rgba(255,255,255,0.4)", fontSize: "1.05rem", maxWidth: "38rem", marginLeft: "auto", marginRight: "auto", marginTop: "1rem" }}>
-            NexCraft Technologies is a Chennai-based team that designs, builds, and operates AI, automation, websites, SEO, products, prototypes, and data systems for businesses that need a partner they can call.
+            NexCraft Technologies designs and operates manufacturing AI, automation, and Next.js websites for businesses that need a partner they can call — in India and Australia.
           </p>
         </motion.div>
 
@@ -153,7 +125,7 @@ export default function About() {
           {stats.map((stat, i) => (
             <div key={stat.label} className="about-stat" style={{ textAlign: "center", minWidth: 90 }}>
               <div className="gradient-text-static font-bold" style={{ fontSize: "2rem", lineHeight: 1.1 }}>
-                <AnimatedCounter target={stat.value} suffix={stat.suffix} decimals={stat.decimals || 0} trigger={isInView} />
+                {stat.value}
               </div>
               <div style={{ color: "rgba(255,255,255,0.3)", fontSize: 12, marginTop: 4, letterSpacing: "0.05em" }}>
                 {stat.label}

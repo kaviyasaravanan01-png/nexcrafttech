@@ -11,9 +11,9 @@ import Contact from "@/components/Contact";
 import Map from "@/components/Map";
 
 export const metadata = {
-  title: "NexCraft Tech — AI, Automation & Digital Solutions | Chennai",
+  title: "NexCraft Technologies — Manufacturing AI, Automation & Websites | Chennai",
   description:
-    "AI solutions, automation, websites, SEO, product & prototype development, and data engineering. NexCraft Technologies, Chennai — from discovery to production.",
+    "Chennai studio for manufacturing AI, automation, and Next.js websites. Live work for Orion Metal, Spark Metal, and products like Manufacturing AI Intelligence.",
   keywords: [
     "NexCraft Technologies",
     "AI solutions Chennai",
@@ -31,17 +31,17 @@ export const metadata = {
   ],
   alternates: { canonical: "https://nexcrafttech.com" },
   openGraph: {
-    title: "NexCraft Technologies — AI, Automation & Digital Solutions",
+    title: "NexCraft Technologies — Manufacturing AI, Automation & Websites",
     description:
-      "AI solutions, automation, websites, SEO, product development, and data engineering from Chennai, India.",
+      "Chennai studio for manufacturing AI, automation, and Next.js websites. Live clients in India and Australia.",
     url: "https://nexcrafttech.com",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NexCraft Technologies — AI, Automation & Digital Solutions",
+    title: "NexCraft Technologies — Manufacturing AI, Automation & Websites",
     description:
-      "AI, automation, websites, SEO, products, and data engineering. Talk to NexCraft.",
+      "Manufacturing AI, automation, and websites from Chennai. Talk to NexCraft.",
   },
 };
 

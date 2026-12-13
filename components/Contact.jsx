@@ -45,8 +45,8 @@ const contactItems = [
       </svg>
     ),
     label: "Location",
-    value: "No 17 Bharathiyar Street, MGR Nagar, Chennai 600078",
-    href: "https://maps.google.com/?q=No+17+Bharathiyar+Street,+MGR+Nagar,+Chennai+600078",
+    value: "17/6 Bharathiyar Street, MGR Nagar, Chennai 600078",
+    href: "https://maps.google.com/?q=17/6+Bharathiyar+Street,+MGR+Nagar,+Chennai+600078",
   },
 ];
 
