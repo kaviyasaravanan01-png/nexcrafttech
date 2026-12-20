@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "NexCraft Technologies — Web Development, AI Chatbots & SEO Agency";
+export const alt = "NexCraft Technologies — AI Products and Engineering Services";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -95,7 +95,7 @@ export default function Image() {
             letterSpacing: "0.02em",
           }}
         >
-          Web Development &bull; AI Chatbots &bull; SEO &amp; Digital Marketing
+          AI Products &bull; Engineering Services &bull; India &amp; Australia
         </div>
 
         {/* Pricing badge */}
@@ -112,7 +112,7 @@ export default function Image() {
           }}
         >
           <span style={{ color: "#c9a96e", fontSize: 20, fontWeight: 600 }}>
-            Websites from ₹15,000+  ·  AI from ₹50,000+  ·  Discovery call
+            Chennai HQ  ·  India &amp; Australia delivery
           </span>
         </div>
 

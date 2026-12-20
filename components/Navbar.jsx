@@ -1,25 +1,48 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
+const MotionLink = motion.create(Link);
+
 const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/#about" },
+  { label: "Products", href: "/products" },
   { label: "Services", href: "/#services" },
-  { label: "Products", href: "/#products" },
-  { label: "Portfolio", href: "/#portfolio" },
-  { label: "Pricing", href: "/#pricing" },
+  { label: "Work", href: "/#portfolio" },
+  { label: "Training", href: "/training" },
+  { label: "About", href: "/#about" },
   { label: "Blog", href: "/blog" },
-  { label: "Team", href: "/team" },
-  { label: "Contact", href: "/#contact" },
 ];
+
+const MENU_LINKS = [
+  { label: "Team", href: "/team" },
+  { label: "Careers", href: "/careers" },
+  { label: "Internships", href: "/internships" },
+  { label: "Placements", href: "/placements" },
+];
+
+function isTrainingPath(pathname) {
+  return (
+    pathname.startsWith("/training") ||
+    pathname.startsWith("/courses") ||
+    pathname.startsWith("/placements") ||
+    pathname.startsWith("/internships") ||
+    pathname.startsWith("/enroll")
+  );
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("Home");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const training = isTrainingPath(pathname);
+  const ctaHref = training ? "/enroll" : "/#contact";
+  const ctaLabel = training ? "Enquire" : "Contact";
+  const [activeSection, setActiveSection] = useState(null);
   const [hovered, setHovered] = useState(null);
+  const navRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -27,42 +50,110 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Track which section is in view
   useEffect(() => {
-    const elements = NAV_LINKS.map((l) => document.getElementById(l.href.replace("#", ""))).filter(Boolean);
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const found = NAV_LINKS.find((l) => l.href === `#${entry.target.id}`);
-            if (found) setActiveSection(found.label);
-          }
-        });
-      },
-      { rootMargin: "-20% 0px -70% 0px" }
-    );
-    elements.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
-  }, []);
+    setMenuOpen(false);
+  }, [pathname]);
 
-  const isActive = (label) => activeSection === label;
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    const onPointer = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onPointer);
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen || window.innerWidth >= 1100) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const sectionLinks = [
+      { label: "About", id: "about" },
+      { label: "Services", id: "services" },
+      { label: "Products", id: "products" },
+      { label: "Work", id: "portfolio" },
+      { label: null, id: "process" },
+      { label: null, id: "pricing" },
+      { label: null, id: "faq" },
+      { label: null, id: "contact" },
+      { label: null, id: "location" },
+      { label: null, id: "footer" },
+    ];
+    const update = () => {
+      const marker = Math.max(160, Math.round(window.innerHeight * 0.42));
+      let current = null;
+      for (const section of sectionLinks) {
+        const el = document.getElementById(section.id);
+        if (el && el.getBoundingClientRect().top <= marker) current = section.label;
+      }
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
+      setActiveSection(atBottom ? null : current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("hashchange", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.removeEventListener("hashchange", update);
+    };
+  }, [pathname]);
+
+  const isActive = (label) => {
+    const link = NAV_LINKS.find((l) => l.label === label);
+    if (!link) return false;
+    if (link.href.startsWith("/#")) return pathname === "/" && activeSection === label;
+    if (label === "Products") {
+      return (
+        pathname === "/products" ||
+        pathname.startsWith("/products/") ||
+        (pathname === "/" && activeSection === "Products")
+      );
+    }
+    if (label === "Training") return training;
+    return pathname === link.href || pathname.startsWith(`${link.href}/`);
+  };
+
+  const isHrefActive = (href) => {
+    if (href === "/courses") return pathname === "/courses" || pathname.startsWith("/courses/");
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  const closeMenu = () => setMenuOpen(false);
+  const menuActive = MENU_LINKS.some((link) => isHrefActive(link.href));
 
   return (
     <motion.nav
+      id="site-header"
+      ref={navRef}
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
       style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 50 }}
     >
-      {/* ── Top gold accent line (appears on scroll) ── */}
       <motion.div
         animate={{ opacity: scrolled ? 1 : 0 }}
         transition={{ duration: 0.5 }}
         style={{
           position: "absolute",
           top: 0,
-          left: 0,
-          right: 0,
+          left: 1,
+          right: 1,
           height: 1,
           background:
             "linear-gradient(90deg, transparent 0%, rgba(201,169,110,0) 8%, rgba(201,169,110,0.7) 30%, rgba(232,213,176,1) 50%, rgba(201,169,110,0.7) 70%, rgba(201,169,110,0) 92%, transparent 100%)",
@@ -70,37 +161,22 @@ export default function Navbar() {
         }}
       />
 
-      {/* ── Frosted glass background ── */}
       <div
         style={{
           position: "absolute",
-          inset: 0,
-          backgroundColor: scrolled ? "rgba(9,9,11,0.88)" : "rgba(9,9,11,0)",
-          backdropFilter: scrolled ? "blur(28px) saturate(200%)" : "blur(0px)",
-          borderBottom: scrolled ? "1px solid rgba(255,255,255,0.05)" : "1px solid transparent",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: scrolled ? 70 : 90,
+          backgroundColor: scrolled || menuOpen ? "rgba(9,9,11,0.92)" : "rgba(9,9,11,0)",
+          backdropFilter: scrolled || menuOpen ? "blur(28px) saturate(200%)" : "blur(0px)",
+          borderBottom: scrolled || menuOpen ? "1px solid rgba(255,255,255,0.05)" : "1px solid transparent",
           transition: "background-color 0.5s, backdrop-filter 0.5s, border-color 0.5s",
           pointerEvents: "none",
         }}
       />
 
-      {/* ── Subtle shadow glow on scroll ── */}
-      <motion.div
-        animate={{ opacity: scrolled ? 1 : 0 }}
-        transition={{ duration: 0.5 }}
-        style={{
-          position: "absolute",
-          bottom: -1,
-          left: "25%",
-          right: "25%",
-          height: 1,
-          background: "rgba(201,169,110,0.08)",
-          filter: "blur(8px)",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* ── Main content row ── */}
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 2rem", position: "relative" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 1.25rem", position: "relative" }}>
         <div
           style={{
             display: "flex",
@@ -108,14 +184,13 @@ export default function Navbar() {
             justifyContent: "space-between",
             height: scrolled ? 70 : 90,
             transition: "height 0.5s cubic-bezier(0.4,0,0.2,1)",
+            gap: 12,
           }}
         >
-          {/* ─── LOGO ─── */}
           <a
             href="/"
-            style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none" }}
+            style={{ display: "flex", alignItems: "center", gap: 14, textDecoration: "none", minWidth: 0 }}
           >
-            {/* Icon mark */}
             <div
               style={{
                 width: 44,
@@ -128,7 +203,6 @@ export default function Navbar() {
                 justifyContent: "center",
                 flexShrink: 0,
                 position: "relative",
-                transition: "border-color 0.4s, box-shadow 0.4s",
               }}
               className="logo-icon-box"
             >
@@ -146,32 +220,9 @@ export default function Navbar() {
                   </linearGradient>
                 </defs>
               </svg>
-              {/* Corner glow dot */}
-              <div
-                style={{
-                  position: "absolute",
-                  top: -2,
-                  right: -2,
-                  width: 7,
-                  height: 7,
-                  borderRadius: "50%",
-                  background: "rgba(201,169,110,0.5)",
-                  filter: "blur(3px)",
-                }}
-              />
             </div>
-
-            {/* Text block */}
             <div style={{ display: "flex", flexDirection: "column", gap: 1 }}>
-              <span
-                style={{
-                  color: "#ffffff",
-                  fontWeight: 700,
-                  fontSize: 18,
-                  lineHeight: 1.15,
-                  letterSpacing: "-0.025em",
-                }}
-              >
+              <span style={{ color: "#ffffff", fontWeight: 700, fontSize: 18, lineHeight: 1.15, letterSpacing: "-0.025em" }}>
                 NexCraft
               </span>
               <span
@@ -189,22 +240,27 @@ export default function Navbar() {
             </div>
           </a>
 
-          {/* ─── DESKTOP NAVIGATION ─── */}
-          <div
-            className="hidden md:flex"
-            style={{ alignItems: "center", gap: 2 }}
-          >
-            {/* Link group */}
-            <div style={{ display: "flex", alignItems: "center", gap: 1, padding: "5px 6px", borderRadius: 14, background: "rgba(255,255,255,0.015)", border: "1px solid rgba(255,255,255,0.04)" }}>
+          <div className="hidden md:flex nav-desktop-links" style={{ alignItems: "center", gap: 2, minWidth: 0 }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
+                padding: "5px 6px",
+                borderRadius: 14,
+                background: "rgba(255,255,255,0.015)",
+                border: "1px solid rgba(255,255,255,0.04)",
+              }}
+            >
               {NAV_LINKS.map((link) => (
-                <a
+                <Link
                   key={link.label}
                   href={link.href}
                   onMouseEnter={() => setHovered(link.label)}
                   onMouseLeave={() => setHovered(null)}
                   style={{
                     position: "relative",
-                    padding: "8px 17px",
+                    padding: "8px 14px",
                     fontSize: 12.5,
                     fontWeight: 500,
                     letterSpacing: "0.07em",
@@ -213,14 +269,13 @@ export default function Navbar() {
                       ? "rgba(201,169,110,0.95)"
                       : hovered === link.label
                       ? "rgba(255,255,255,0.85)"
-                      : "rgba(255,255,255,0.42)",
+                      : "rgba(255,255,255,0.74)",
                     textDecoration: "none",
                     transition: "color 0.28s",
                     borderRadius: 10,
                     userSelect: "none",
                   }}
                 >
-                  {/* Hover pill bg */}
                   <AnimatePresence>
                     {hovered === link.label && !isActive(link.label) && (
                       <motion.span
@@ -237,8 +292,6 @@ export default function Navbar() {
                       />
                     )}
                   </AnimatePresence>
-
-                  {/* Active pill bg */}
                   {isActive(link.label) && (
                     <motion.span
                       layoutId="nav-active-pill"
@@ -252,84 +305,92 @@ export default function Navbar() {
                       transition={{ type: "spring", stiffness: 380, damping: 36 }}
                     />
                   )}
-
-                  {/* Active bottom dot */}
-                  {isActive(link.label) && (
-                    <motion.span
-                      layoutId="nav-dot"
-                      style={{
-                        position: "absolute",
-                        bottom: 3,
-                        left: "50%",
-                        transform: "translateX(-50%)",
-                        width: 3,
-                        height: 3,
-                        borderRadius: "50%",
-                        background: "#c9a96e",
-                        boxShadow: "0 0 5px rgba(201,169,110,0.8)",
-                      }}
-                      transition={{ type: "spring", stiffness: 380, damping: 36 }}
-                    />
-                  )}
-
                   <span style={{ position: "relative", zIndex: 1 }}>{link.label}</span>
-                </a>
+                </Link>
               ))}
             </div>
+          </div>
 
-            {/* Separator */}
-            <div
-              style={{
-                width: 1,
-                height: 28,
-                background: "rgba(255,255,255,0.07)",
-                margin: "0 14px",
-                flexShrink: 0,
-              }}
-            />
-
-            {/* ── Search Button ── */}
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
             <button
-              onClick={() => window.__openSearch?.()}
+              type="button"
+              onClick={() => {
+                closeMenu();
+                window.__openSearch?.();
+              }}
               aria-label="Search"
+              title="Search"
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 6,
-                padding: "7px 12px",
+                justifyContent: "center",
+                width: 44,
+                height: 44,
+                padding: 0,
                 borderRadius: 10,
-                border: "1px solid rgba(255,255,255,0.06)",
+                border: "1px solid rgba(255,255,255,0.08)",
                 background: "rgba(255,255,255,0.03)",
-                color: "rgba(255,255,255,0.35)",
-                fontSize: 12,
+                color: "rgba(255,255,255,0.62)",
                 cursor: "pointer",
-                transition: "border-color 0.2s, color 0.2s",
-                marginRight: 8,
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(201,169,110,0.2)"; e.currentTarget.style.color = "rgba(255,255,255,0.6)"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)"; e.currentTarget.style.color = "rgba(255,255,255,0.35)"; }}
             >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="11" cy="11" r="8" />
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
-              <span className="hidden lg:inline" style={{ fontSize: 11 }}>Search</span>
-              <kbd className="hidden lg:inline" style={{ fontSize: 9, padding: "1px 5px", borderRadius: 3, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)", marginLeft: 2 }}>⌘K</kbd>
             </button>
 
-            {/* ── CTA Button ── */}
-            <motion.a
-              href="#contact"
+            <button
+              type="button"
+              className="nav-burger"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="site-menu"
+              style={{
+                display: "flex",
+                background: menuOpen || menuActive ? "rgba(201,169,110,0.1)" : "rgba(255,255,255,0.04)",
+                border: menuOpen || menuActive ? "1px solid rgba(201,169,110,0.28)" : "1px solid rgba(255,255,255,0.08)",
+                borderRadius: 10,
+                width: 44,
+                height: 44,
+                padding: 0,
+                cursor: "pointer",
+                flexDirection: "column",
+                gap: 5,
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <motion.span
+                animate={menuOpen ? { rotate: 45, y: 6.5 } : { rotate: 0, y: 0 }}
+                transition={{ duration: 0.22 }}
+                style={{ display: "block", width: 16, height: 1.5, background: "#fff", borderRadius: 2 }}
+              />
+              <motion.span
+                animate={menuOpen ? { opacity: 0, scaleX: 0 } : { opacity: 0.7, scaleX: 1 }}
+                transition={{ duration: 0.22 }}
+                style={{ display: "block", width: 16, height: 1.5, background: "#fff", borderRadius: 2 }}
+              />
+              <motion.span
+                animate={menuOpen ? { rotate: -45, y: -6.5 } : { rotate: 0, y: 0 }}
+                transition={{ duration: 0.22 }}
+                style={{ display: "block", width: 16, height: 1.5, background: "#fff", borderRadius: 2 }}
+              />
+            </button>
+
+            <MotionLink
+              href={ctaHref}
+              className="hidden md:inline-flex nav-desktop-cta"
               whileHover={{
                 scale: 1.04,
                 boxShadow: "0 0 32px rgba(201,169,110,0.45), 0 6px 20px rgba(0,0,0,0.45)",
               }}
               whileTap={{ scale: 0.97 }}
               style={{
-                display: "inline-flex",
                 alignItems: "center",
                 gap: 8,
-                padding: "11px 26px",
+                padding: "11px 22px",
                 borderRadius: 100,
                 background: "linear-gradient(135deg, #c9a96e 0%, #e2cc9d 48%, #c9a96e 100%)",
                 color: "#09090b",
@@ -339,185 +400,166 @@ export default function Navbar() {
                 textDecoration: "none",
                 boxShadow: "0 0 20px rgba(201,169,110,0.22), 0 4px 14px rgba(0,0,0,0.4)",
                 whiteSpace: "nowrap",
-                position: "relative",
-                overflow: "hidden",
-                transition: "box-shadow 0.4s",
                 textTransform: "uppercase",
               }}
             >
-              {/* Shimmer sweep */}
-              <motion.span
-                animate={{ x: ["-180%", "220%"] }}
-                transition={{
-                  duration: 2.6,
-                  repeat: Infinity,
-                  ease: "linear",
-                  repeatDelay: 2,
-                }}
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  width: "55%",
-                  height: "100%",
-                  background:
-                    "linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent)",
-                  pointerEvents: "none",
-                  zIndex: 0,
-                }}
-              />
-              <span style={{ position: "relative", zIndex: 1 }}>Talk to us</span>
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                style={{ position: "relative", zIndex: 1, flexShrink: 0 }}
-              >
+              {ctaLabel}
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
-            </motion.a>
+            </MotionLink>
           </div>
-
-          {/* ─── MOBILE HAMBURGER ─── */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-            className="flex md:hidden"
-            style={{
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.08)",
-              borderRadius: 10,
-              padding: "9px 10px",
-              cursor: "pointer",
-              flexDirection: "column",
-              gap: 5,
-              alignItems: "center",
-            }}
-          >
-            <motion.span
-              animate={mobileOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
-              transition={{ duration: 0.28 }}
-              style={{ display: "block", width: 20, height: 1.5, background: "#fff", borderRadius: 2 }}
-            />
-            <motion.span
-              animate={mobileOpen ? { opacity: 0, scaleX: 0 } : { opacity: 0.6, scaleX: 1 }}
-              transition={{ duration: 0.28 }}
-              style={{ display: "block", width: 20, height: 1.5, background: "#fff", borderRadius: 2 }}
-            />
-            <motion.span
-              animate={mobileOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
-              transition={{ duration: 0.28 }}
-              style={{ display: "block", width: 20, height: 1.5, background: "#fff", borderRadius: 2 }}
-            />
-          </button>
         </div>
       </div>
 
-      {/* ─── MOBILE MENU ─── */}
       <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.38, ease: [0.4, 0, 0.2, 1] }}
-            style={{
-              overflow: "hidden",
-              background: "rgba(9,9,11,0.97)",
-              backdropFilter: "blur(28px)",
-              borderBottom: "1px solid rgba(255,255,255,0.05)",
-            }}
-          >
-            <div style={{ padding: "1.25rem 2rem 2rem" }}>
-              {NAV_LINKS.map((link, i) => (
-                <motion.a
+        {menuOpen && (
+          <>
+            <motion.div
+              id="site-menu"
+              className="hidden md:block nav-desktop-menu"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18 }}
+              style={{
+                position: "absolute",
+                top: "100%",
+                right: "max(1.25rem, calc((100% - 1280px) / 2 + 1.25rem))",
+                width: 240,
+                padding: 8,
+                borderRadius: 16,
+                background: "rgba(12,12,14,0.98)",
+                border: "1px solid rgba(255,255,255,0.08)",
+                boxShadow: "0 18px 40px rgba(0,0,0,0.45)",
+              }}
+            >
+              {MENU_LINKS.map((link) => (
+                <Link
                   key={link.label}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  initial={{ opacity: 0, x: -18 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -18 }}
-                  transition={{ duration: 0.28, delay: i * 0.055 }}
+                  onClick={closeMenu}
+                  style={{
+                    display: "block",
+                    padding: "11px 12px",
+                    borderRadius: 10,
+                    textDecoration: "none",
+                    color: isHrefActive(link.href) ? "#e8d5b0" : "rgba(255,255,255,0.82)",
+                    background: isHrefActive(link.href) ? "rgba(201,169,110,0.1)" : "transparent",
+                    fontSize: 13.5,
+                    fontWeight: 500,
+                  }}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </motion.div>
+
+            <motion.div
+              id="site-menu-mobile"
+              className="md:hidden nav-mobile-menu"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.22 }}
+              style={{
+                overflow: "hidden",
+                background: "rgba(9,9,11,0.98)",
+                borderBottom: "1px solid rgba(255,255,255,0.05)",
+              }}
+            >
+              <div style={{ padding: "0.85rem 1.25rem 1.15rem", position: "relative", zIndex: 1 }}>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1fr 1fr",
+                    gap: 8,
+                  }}
+                >
+                  {NAV_LINKS.map((link) => (
+                    <Link
+                      key={link.label}
+                      href={link.href}
+                      onClick={closeMenu}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        minHeight: 44,
+                        borderRadius: 12,
+                        textDecoration: "none",
+                        fontSize: 12.5,
+                        fontWeight: 600,
+                        letterSpacing: "0.06em",
+                        textTransform: "uppercase",
+                        color: isActive(link.label) ? "#09090b" : "rgba(255,255,255,0.82)",
+                        background: isActive(link.label) ? "#c9a96e" : "rgba(255,255,255,0.04)",
+                        border: isActive(link.label) ? "1px solid #c9a96e" : "1px solid rgba(255,255,255,0.08)",
+                      }}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1fr 1fr",
+                    gap: 8,
+                    marginTop: 10,
+                  }}
+                >
+                  {MENU_LINKS.map((link) => (
+                    <Link
+                      key={link.label}
+                      href={link.href}
+                      onClick={closeMenu}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        minHeight: 44,
+                        padding: "0 10px",
+                        borderRadius: 12,
+                        textDecoration: "none",
+                        fontSize: 12.5,
+                        fontWeight: 500,
+                        color: isHrefActive(link.href) ? "#09090b" : "rgba(255,255,255,0.82)",
+                        background: isHrefActive(link.href) ? "#c9a96e" : "rgba(255,255,255,0.03)",
+                        border: isHrefActive(link.href) ? "1px solid #c9a96e" : "1px solid rgba(255,255,255,0.08)",
+                      }}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+
+                <Link
+                  href={ctaHref}
+                  onClick={closeMenu}
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    gap: 12,
-                    padding: "15px 0",
-                    textDecoration: "none",
-                    color: isActive(link.label)
-                      ? "rgba(201,169,110,0.9)"
-                      : "rgba(255,255,255,0.52)",
-                    fontSize: 13.5,
-                    fontWeight: 500,
+                    justifyContent: "center",
+                    gap: 8,
+                    marginTop: 12,
+                    minHeight: 46,
+                    borderRadius: 100,
+                    background: "linear-gradient(135deg, #c9a96e, #d4b883)",
+                    color: "#09090b",
+                    fontWeight: 700,
+                    fontSize: 13,
                     letterSpacing: "0.07em",
                     textTransform: "uppercase",
-                    borderBottom:
-                      i < NAV_LINKS.length - 1
-                        ? "1px solid rgba(255,255,255,0.04)"
-                        : "none",
-                    transition: "color 0.3s",
+                    textDecoration: "none",
                   }}
                 >
-                  <span
-                    style={{
-                      width: 4,
-                      height: 4,
-                      borderRadius: "50%",
-                      background: isActive(link.label) ? "#c9a96e" : "rgba(255,255,255,0.15)",
-                      flexShrink: 0,
-                      transition: "background 0.3s",
-                    }}
-                  />
-                  {link.label}
-                </motion.a>
-              ))}
-
-              <motion.a
-                href="#contact"
-                onClick={() => setMobileOpen(false)}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 12 }}
-                transition={{ duration: 0.32, delay: 0.32 }}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 8,
-                  marginTop: "1.5rem",
-                  padding: "14px 24px",
-                  borderRadius: 100,
-                  background: "linear-gradient(135deg, #c9a96e, #d4b883)",
-                  color: "#09090b",
-                  fontWeight: 700,
-                  fontSize: 13,
-                  letterSpacing: "0.07em",
-                  textTransform: "uppercase",
-                  textDecoration: "none",
-                  boxShadow: "0 4px 20px rgba(201,169,110,0.3)",
-                }}
-              >
-                Talk to us
-                <svg
-                  width="13"
-                  height="13"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </motion.a>
-            </div>
-          </motion.div>
+                  {ctaLabel}
+                </Link>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </motion.nav>

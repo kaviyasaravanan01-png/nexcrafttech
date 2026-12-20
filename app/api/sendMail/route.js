@@ -1,35 +1,61 @@
-import nodemailer from "nodemailer";
+import { sendInquiryMail, isMailConfigured } from "@/lib/mailer";
+
+const LABELS = {
+  ai: "AI & Automation",
+  automation: "Automation",
+  web: "Website",
+  seo: "SEO",
+  product: "Product Studio",
+  data: "Data Engineering",
+  training: "Training / Course enquiry",
+  internship: "Internship / Internal project",
+  other: "Other",
+};
+
+function str(v, max = 2000) {
+  return typeof v === "string" ? v.trim().slice(0, max) : "";
+}
 
 export async function POST(request) {
-  const { name, email, company, service, budget, message } = await request.json();
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ success: false, error: "Invalid request" }, { status: 400 });
+  }
 
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: "nexcrafttech@gmail.com",
-      pass: "fexhrqwfnspjziwh",
-    },
-  });
+  const name = str(body.name, 120);
+  const email = str(body.email, 200);
+  const company = str(body.company, 200);
+  const service = str(body.service, 40);
+  const budget = str(body.budget, 40);
+  const message = str(body.message);
 
-  const mailOptions = {
-    from: "nexcrafttech@gmail.com",
-    to: "anandanathurelangovan94@gmail.com",
-    replyTo: email || undefined,
-    subject: `New Inquiry from ${name}`,
-    text: [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Company: ${company || "—"}`,
-      `Service: ${service}`,
-      `Budget: ${budget || "—"}`,
-      `Message: ${message}`,
-    ].join("\n"),
-  };
+  if (!name || !email || !/^\S+@\S+\.\S+$/.test(email)) {
+    return Response.json({ success: false, error: "Name and a valid email are required" }, { status: 400 });
+  }
+
+  if (!isMailConfigured()) {
+    console.error("sendMail: GMAIL_USER / GMAIL_APP_PASSWORD are not set");
+    return Response.json({ success: false, error: "Mail is not configured" }, { status: 500 });
+  }
 
   try {
-    await transporter.sendMail(mailOptions);
-    return new Response(JSON.stringify({ success: true }), { status: 200 });
+    await sendInquiryMail({
+      subject: `New Inquiry from ${name}`,
+      replyTo: email,
+      lines: [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Company: ${company || "—"}`,
+        `Service: ${LABELS[service] || service || "—"}`,
+        `Budget: ${budget || "—"}`,
+        `Message: ${message || "—"}`,
+      ],
+    });
+    return Response.json({ success: true });
   } catch (error) {
-    return new Response(JSON.stringify({ success: false, error: error.message }), { status: 500 });
+    console.error("sendMail failed:", error.message);
+    return Response.json({ success: false, error: "Could not send email" }, { status: 500 });
   }
 }

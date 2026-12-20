@@ -2,15 +2,34 @@
 
 import { useRef, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { getAllProducts } from "@/lib/productsData";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const products = getAllProducts();
+
 const stats = [
-  { value: "6", label: "Shipped products" },
-  { value: "IN + AU", label: "Client markets" },
-  { value: "8", label: "Live client sites" },
+  {
+    value: String(products.length),
+    label: "Shipped products",
+    proof: "Open the product list",
+    href: "/products",
+  },
+  {
+    value: "IN + AU",
+    label: "Delivery markets",
+    proof: "Chennai team, India and Australia",
+    href: "/#contact",
+  },
+  {
+    value: "8",
+    label: "Live sites",
+    proof: "Open the work",
+    href: "/#portfolio",
+  },
 ];
 
 const values = [
@@ -21,7 +40,7 @@ const values = [
       </svg>
     ),
     title: "AI-first delivery",
-    desc: "Voice agents, RAG, automation, and copilots designed around your data, rules, and operations — not generic chat widgets.",
+    desc: "Voice, RAG, and automation built on your data and rules.",
   },
   {
     icon: (
@@ -31,7 +50,7 @@ const values = [
       </svg>
     ),
     title: "Build what we run",
-    desc: "We ship our own products — Manufacturing AI Intelligence, VantaHire, AI Call Assistant, CamToCode, PDF AI, WhatsApp CRM — so client work is production-grade.",
+    desc: "Our own products first, then the same standard on client work.",
   },
   {
     icon: (
@@ -40,16 +59,25 @@ const values = [
       </svg>
     ),
     title: "Reachable team",
-    desc: "Chennai-based, working with India and international clients. Call, WhatsApp, or email — a person replies, with a scoped plan.",
+    desc: "A person in Chennai replies, with a written scope before we build.",
   },
 ];
 
+const chipLabel = {
+  "manufacturing-ai-intelligence": "Manufacturing AI",
+  vantahire: "VantaHire",
+  "ai-call-assistant": "Call Assistant",
+  whatsappcrm: "WhatsApp CRM",
+  "pdf-ai": "PDF AI",
+  camtocode: "CamToCode",
+};
+
 const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 24 },
   visible: (i) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, delay: i * 0.1, ease: [0.25, 0.1, 0, 1] },
+    transition: { duration: 0.6, delay: i * 0.08, ease: [0.25, 0.1, 0, 1] },
   }),
 };
 
@@ -59,17 +87,6 @@ export default function About() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.utils.toArray(".about-stat").forEach((el, i) => {
-        gsap.fromTo(el,
-          { opacity: 0, scale: 0.8 },
-          {
-            opacity: 1, scale: 1, duration: 0.6, delay: i * 0.08,
-            ease: "back.out(1.7)",
-            scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none none" },
-          }
-        );
-      });
-      // Parallax — background glow moves slower
       gsap.to(".about-glow", {
         y: -60,
         ease: "none",
@@ -80,65 +97,49 @@ export default function About() {
           scrub: 1.5,
         },
       });
-      // Parallax — values cards
-      gsap.to(".about-values-grid", {
-        y: -15,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".about-values-grid",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 2.5,
-        },
-      });
     }, sectionRef);
     return () => ctx.revert();
   }, []);
 
   return (
-    <section id="about" ref={sectionRef} className="relative overflow-hidden" style={{ paddingTop: "6rem", paddingBottom: "6rem" }}>
-      {/* Subtle glow */}
+    <section id="about" ref={sectionRef} className="relative overflow-hidden" style={{ paddingTop: "5.5rem", paddingBottom: "5.5rem" }}>
       <div className="about-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse, rgba(201,169,110,0.03) 0%, transparent 70%)" }} />
 
-      <div className="px-6" style={{ maxWidth: "64rem", marginLeft: "auto", marginRight: "auto", textAlign: "center" }}>
-
-        {/* Header */}
+      <div style={{ maxWidth: "64rem", marginLeft: "auto", marginRight: "auto", textAlign: "center", paddingLeft: 24, paddingRight: 24 }}>
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: [0.25, 0.1, 0, 1] }}
+          transition={{ duration: 0.7, ease: [0.25, 0.1, 0, 1] }}
         >
-          <span style={{ display: "inline-block", color: "#c9a96e", fontSize: 11, fontWeight: 600, letterSpacing: "0.3em", textTransform: "uppercase", marginBottom: "1rem" }}>
-            About Us
+          <span style={{ display: "inline-block", color: "#c9a96e", fontSize: 11, fontWeight: 600, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "1rem" }}>
+            Why NexCraft · Chennai
           </span>
-          <h2 className="text-4xl sm:text-5xl font-bold leading-[1.1] text-white">
-            Built in Chennai,{" "}
-            <span className="gradient-text">proven on live work</span>
+          <h2 className="text-3xl sm:text-5xl font-bold leading-[1.12] text-white">
+            Production systems,{" "}
+            <span className="gradient-text">scoped and shipped</span>
           </h2>
-          <p className="font-light leading-relaxed" style={{ color: "rgba(255,255,255,0.4)", fontSize: "1.05rem", maxWidth: "38rem", marginLeft: "auto", marginRight: "auto", marginTop: "1rem" }}>
-            NexCraft Technologies designs and operates manufacturing AI, automation, and Next.js websites for businesses that need a partner they can call — in India and Australia.
+          <p className="leading-relaxed" style={{ color: "rgba(255,255,255,0.68)", fontSize: "1.02rem", maxWidth: "36rem", marginLeft: "auto", marginRight: "auto", marginTop: "1rem" }}>
+            We run our own products, then deliver the same build standard for client websites, automation, and AI.
           </p>
         </motion.div>
 
-        {/* Animated Stats Counter Row */}
-        <div style={{ display: "flex", justifyContent: "center", gap: "2rem", flexWrap: "wrap", marginTop: "3rem", marginBottom: "3rem" }}>
-          {stats.map((stat, i) => (
-            <div key={stat.label} className="about-stat" style={{ textAlign: "center", minWidth: 90 }}>
-              <div className="gradient-text-static font-bold" style={{ fontSize: "2rem", lineHeight: 1.1 }}>
+        <div className="about-stats">
+          {stats.map((stat) => (
+            <Link key={stat.label} href={stat.href} className="about-stat">
+              <div className="gradient-text-static font-bold" style={{ fontSize: "1.85rem", lineHeight: 1.1 }}>
                 {stat.value}
               </div>
-              <div style={{ color: "rgba(255,255,255,0.3)", fontSize: 12, marginTop: 4, letterSpacing: "0.05em" }}>
+              <div style={{ color: "rgba(255,255,255,0.82)", fontSize: 13, marginTop: 6, fontWeight: 600 }}>
                 {stat.label}
               </div>
-            </div>
+              <div style={{ color: "rgba(201,169,110,0.82)", fontSize: 12, marginTop: 4 }}>
+                {stat.proof}
+              </div>
+            </Link>
           ))}
         </div>
 
-        {/* Divider */}
-        <div style={{ width: 60, height: 1, background: "linear-gradient(90deg, transparent, rgba(201,169,110,0.3), transparent)", marginLeft: "auto", marginRight: "auto", marginBottom: "2.5rem" }} />
-
-        {/* Values */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.5rem" }} className="about-values-grid">
+        <div className="about-values-grid">
           {values.map((item, i) => (
             <motion.div
               key={item.title}
@@ -146,53 +147,29 @@ export default function About() {
               variants={fadeUp}
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
-              whileHover={{ y: -4, scale: 1.02, transition: { duration: 0.3 } }}
-              className="group"
-              style={{
-                position: "relative",
-                padding: "2rem 1.5rem",
-                borderRadius: "1rem",
-                background: "linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.008) 100%)",
-                border: "1px solid rgba(255,255,255,0.05)",
-                overflow: "hidden",
-                cursor: "default",
-                transition: "border-color 0.5s, box-shadow 0.5s",
-              }}
+              className="about-card"
             >
-              {/* Hover glow */}
-              <div style={{
-                position: "absolute", top: 0, left: 0, right: 0, height: 1,
-                background: "linear-gradient(90deg, transparent, rgba(201,169,110,0), transparent)",
-                transition: "all 0.5s",
-              }} className="group-hover:!bg-[linear-gradient(90deg,transparent,rgba(201,169,110,0.3),transparent)]" />
-
-              <div style={{
-                width: 40, height: 40, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center",
-                background: "rgba(201,169,110,0.06)", border: "1px solid rgba(201,169,110,0.12)", color: "rgba(201,169,110,0.5)",
-                marginLeft: "auto", marginRight: "auto", marginBottom: "1rem",
-                transition: "all 0.4s",
-              }} className="group-hover:!text-[#c9a96e] group-hover:!border-[rgba(201,169,110,0.3)] group-hover:!bg-[rgba(201,169,110,0.1)]">
+              <div className="about-card-icon">
                 {item.icon}
               </div>
-
-              <h3 className="font-semibold text-white group-hover:text-[#e8d5b0] transition-colors duration-400" style={{ fontSize: "1rem", marginBottom: "0.5rem" }}>
+              <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "#fff", marginBottom: "0.45rem" }}>
                 {item.title}
               </h3>
-              <p style={{ color: "rgba(255,255,255,0.25)", fontSize: 13, lineHeight: 1.6 }}>
+              <p style={{ color: "rgba(255,255,255,0.68)", fontSize: 13.5, lineHeight: 1.55, margin: 0 }}>
                 {item.desc}
               </p>
             </motion.div>
           ))}
         </div>
-      </div>
 
-      <style jsx>{`
-        @media (max-width: 768px) {
-          .about-values-grid {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
+        <div className="about-chips">
+          {products.map((product) => (
+            <Link key={product.slug} href={`/products/${product.slug}`} className="about-chip">
+              {chipLabel[product.slug] || product.name}
+            </Link>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

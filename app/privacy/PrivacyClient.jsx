@@ -32,15 +32,19 @@ const sections = [
     content: `We retain personal data only as long as necessary for the purposes outlined in this policy. Project-related data is retained for 3 years after project completion for legal and business continuity purposes. Contact form submissions are retained for 1 year.`,
   },
   {
-    title: "8. Children's Privacy",
+    title: "8. Learning Portal Accounts",
+    content: `If you enroll in a course, we create a learning portal account holding your name, email, phone number, enrollment details and the course materials you can access. You can see only the courses you are enrolled in. Access lasts six months from enrollment unless we extend it. We email you 30 days and 7 days before it ends. When access ends, we notify you and then delete your portal account and the personal data attached to it. Records we are legally required to keep, such as payment records, are retained separately for the period the law requires. You can ask us to delete your account earlier by writing to nexcrafttech@gmail.com.`,
+  },
+  {
+    title: "9. Children's Privacy",
     content: `Our services are not directed to individuals under the age of 18. We do not knowingly collect personal information from children. If we learn we have collected data from a child, we will delete that information promptly.`,
   },
   {
-    title: "9. International Data Transfers",
+    title: "10. International Data Transfers",
     content: `As a remote-first company based in India, data may be processed in various locations. We ensure that appropriate safeguards are in place for any international data transfers to maintain the protection standards outlined in this policy.`,
   },
   {
-    title: "10. Changes to This Policy",
+    title: "11. Changes to This Policy",
     content: `We may update this Privacy Policy periodically. Any changes will be posted on this page with an updated revision date. We encourage you to review this policy regularly. Continued use of our services after changes constitutes acceptance of the updated policy.`,
   },
 ];

@@ -3,6 +3,12 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+function overlapsAnchor(el) {
+  if (!el) return false;
+  const rect = el.getBoundingClientRect();
+  return rect.top < window.innerHeight - 12 && rect.bottom > window.innerHeight - 120;
+}
+
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -11,11 +17,19 @@ export default function BackToTop() {
     const onScroll = () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setVisible(scrollTop > 400);
+      const blocked = overlapsAnchor(document.getElementById("enquire"))
+        || overlapsAnchor(document.getElementById("contact"))
+        || overlapsAnchor(document.getElementById("footer"));
+      setVisible(scrollTop > 640 && !blocked);
       setProgress(docHeight > 0 ? scrollTop / docHeight : 0);
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const scrollToTop = () => {
@@ -29,6 +43,7 @@ export default function BackToTop() {
     <AnimatePresence>
       {visible && (
         <motion.button
+          className="back-to-top"
           initial={{ opacity: 0, scale: 0.5, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
@@ -37,14 +52,12 @@ export default function BackToTop() {
           aria-label="Back to top"
           style={{
             position: "fixed",
-            bottom: 100,
-            right: 24,
             zIndex: 45,
             width: 44,
             height: 44,
             borderRadius: "50%",
-            border: "none",
-            background: "rgba(17,17,20,0.85)",
+            border: "1px solid rgba(201,169,110,0.35)",
+            background: "rgba(17,17,20,0.92)",
             backdropFilter: "blur(12px)",
             cursor: "pointer",
             display: "flex",
@@ -54,7 +67,6 @@ export default function BackToTop() {
             boxShadow: "0 4px 20px rgba(0,0,0,0.4)",
           }}
         >
-          {/* Progress ring */}
           <svg
             width="44"
             height="44"
@@ -82,7 +94,6 @@ export default function BackToTop() {
             />
           </svg>
 
-          {/* Arrow */}
           <svg
             width="16"
             height="16"

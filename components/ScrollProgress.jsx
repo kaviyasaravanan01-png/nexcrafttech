@@ -19,15 +19,17 @@ export default function ScrollProgress() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [springProgress]);
 
+  if (progress <= 0) return null;
+
   return (
     <motion.div
       style={{
         position: "fixed",
-        top: 0,
+        top: 70,
         left: 0,
         right: 0,
-        height: 3,
-        zIndex: 100,
+        height: 2,
+        zIndex: 49,
         background: "transparent",
         pointerEvents: "none",
       }}
@@ -38,7 +40,6 @@ export default function ScrollProgress() {
           background: "linear-gradient(90deg, #c9a96e, #e8d5b0, #c9a96e)",
           transformOrigin: "left",
           scaleX: springProgress,
-          boxShadow: "0 0 10px rgba(201,169,110,0.5)",
         }}
       />
     </motion.div>

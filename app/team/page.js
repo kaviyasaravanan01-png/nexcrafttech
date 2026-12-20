@@ -1,12 +1,13 @@
 import TeamPageClient from "./TeamPageClient";
 
 export const metadata = {
-  title: "Our Team — Meet the Developers & Designers",
-  description: "Meet the talented team behind NexCraft Technologies. Expert designers, full-stack developers, and digital strategists building modern web experiences in Chennai, India.",
+  title: "Our Team",
+  description:
+    "Meet the NexCraft Technologies team in Chennai. Developers, designers, and specialists building products and client work for India and Australia.",
   alternates: { canonical: "https://nexcrafttech.com/team" },
   openGraph: {
     title: "Our Team — NexCraft Technologies",
-    description: "Meet the talented team behind NexCraft Technologies. Expert developers and designers.",
+    description: "The Chennai team behind NexCraft products and client delivery.",
     url: "https://nexcrafttech.com/team",
     type: "website",
   },

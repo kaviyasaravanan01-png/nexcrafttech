@@ -1,0 +1,44 @@
+# NexCraft Technologies
+
+> NexCraft Technologies is a Chennai-based company that builds AI products and delivers websites, automation, and data work for businesses in India and Australia. NexCraft Academy is the training arm, with school hubs and course pages under /training.
+
+## Company
+
+- Home: https://nexcrafttech.com/
+- Products: https://nexcrafttech.com/products
+- Client work: https://nexcrafttech.com/work
+- Blog: https://nexcrafttech.com/blog
+- Team: https://nexcrafttech.com/team
+- Careers: https://nexcrafttech.com/careers
+- Privacy: https://nexcrafttech.com/privacy
+- Terms: https://nexcrafttech.com/terms
+- About, services, and contact live as sections on the homepage: /#about, /#services, /#contact
+
+## Academy
+
+- Academy hub: https://nexcrafttech.com/training
+- All schools: https://nexcrafttech.com/training/schools
+- School of Technology & AI: https://nexcrafttech.com/training/schools/technology-ai
+- School of Management & Analytics: https://nexcrafttech.com/training/schools/management
+- School of Finance: https://nexcrafttech.com/training/schools/finance
+- School of Animation & Design: https://nexcrafttech.com/training/schools/animation-design
+- School of Media & Communications: https://nexcrafttech.com/training/schools/media-communications
+- School of Digital Learning: https://nexcrafttech.com/training/schools/digital-learning
+- Corporate Training: https://nexcrafttech.com/training/schools/corporate-training
+
+Course pages use https://nexcrafttech.com/training/[slug]. Examples:
+
+- https://nexcrafttech.com/training/data-science-and-artificial-intelligence
+- https://nexcrafttech.com/training/generative-ai-and-agentic-ai-development
+- https://nexcrafttech.com/training/cyber-security-and-ethical-hacking
+- https://nexcrafttech.com/training/cloud-computing-and-devops
+- https://nexcrafttech.com/training/full-stack-web-development
+
+CFA, FRM, CPA, and CMA pages describe exam-oriented preparation. NexCraft Academy does not issue those official credentials.
+
+Academy enquiries: hello@nexcrafttech.com
+
+## Optional
+
+- Sitemap: https://nexcrafttech.com/sitemap.xml
+- Human sitemap: https://nexcrafttech.com/sitemap-page

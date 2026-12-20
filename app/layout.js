@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import ClientShell from "@/components/ClientShell";
+import { OG_IMAGE, robotsMetadata, SITE_URL } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,22 +22,19 @@ export const viewport = {
 };
 
 export const metadata = {
-  metadataBase: new URL("https://nexcrafttech.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "NexCraft Technologies — Manufacturing AI, Automation & Websites | Chennai",
+    default: "NexCraft Technologies — AI Products & Services | Chennai",
     template: "%s | NexCraft Technologies",
   },
   description:
-    "Chennai studio for manufacturing AI, automation, and Next.js websites. Live work in India and Australia — Orion Metal, Spark Metal, Manufacturing AI Intelligence.",
+    "NexCraft Technologies builds AI products and delivers websites, automation, and data work for businesses in India and Australia.",
   keywords: [
     "NexCraft Technologies",
     "AI solutions Chennai",
     "automation solutions India",
-    "data engineering Chennai",
-    "prototype development",
     "web development India",
     "web development Chennai",
-    "SEO services India",
     "AI chatbot development",
     "Next.js development",
     "Manufacturing AI Intelligence",
@@ -52,41 +50,26 @@ export const metadata = {
     shortcut: "/nct-logo.svg",
     apple: "/nct-logo.svg",
   },
-  authors: [{ name: "NexCraft Technologies", url: "https://nexcrafttech.com" }],
+  authors: [{ name: "NexCraft Technologies", url: SITE_URL }],
   creator: "NexCraft Technologies",
   publisher: "NexCraft Technologies",
   formatDetection: { telephone: true, email: true },
   openGraph: {
-    title: "NexCraft Technologies — Manufacturing AI, Automation & Websites | Chennai",
-    description: "Manufacturing AI, automation, and Next.js websites from Chennai. Talk to NexCraft.",
+    title: "NexCraft Technologies — AI Products & Engineering Services",
+    description: "AI products, websites, automation, and data work for businesses in India and Australia.",
     siteName: "NexCraft Technologies",
     type: "website",
-    url: "https://nexcrafttech.com",
+    url: SITE_URL,
     locale: "en_IN",
-    images: [{
-      url: "https://nexcrafttech.com/opengraph-image",
-      width: 1200,
-      height: 630,
-      alt: "NexCraft Technologies — Manufacturing AI, Automation & Websites",
-    }],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NexCraft Technologies — Manufacturing AI, Automation & Websites",
-    description: "Manufacturing AI, automation, and websites from Chennai. Talk to NexCraft.",
-    images: ["https://nexcrafttech.com/twitter-image"],
+    title: "NexCraft Technologies — AI Products & Engineering Services",
+    description: "AI products, websites, automation, and data work for businesses in India and Australia.",
+    images: ["/twitter-image"],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
-  },
-  alternates: {
-    canonical: "https://nexcrafttech.com",
-    languages: {
-      "en": "https://nexcrafttech.com",
-    },
-  },
+  robots: robotsMetadata(),
   category: "technology",
   verification: {
     google: "Z0hwStvb4-8GxS7qESjfcI4HhPbfiJNJJHBrbc1hIrg",
@@ -95,10 +78,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head />
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        suppressHydrationWarning
       >
         {/* JSON-LD Structured Data */}
         <script
@@ -108,11 +92,11 @@ export default function RootLayout({ children }) {
               "@context": "https://schema.org",
               "@type": "Organization",
               name: "NexCraft Technologies",
-              url: "https://nexcrafttech.com",
-              logo: "https://nexcrafttech.com/nct-logo.svg",
-              image: "https://nexcrafttech.com/opengraph-image",
-              description: "Chennai studio for manufacturing AI, automation, and Next.js websites. Clients in India and Australia.",
-              email: "nexcrafttech@gmail.com",
+              url: SITE_URL,
+              logo: `${SITE_URL}/nct-logo.svg`,
+              image: `${SITE_URL}/opengraph-image`,
+              description: "NexCraft Technologies builds AI products and delivers websites, automation, and data work for businesses in India and Australia.",
+              email: "hello@nexcrafttech.com",
               telephone: "+918778585263",
               address: {
                 "@type": "PostalAddress",
@@ -132,6 +116,7 @@ export default function RootLayout({ children }) {
               contactPoint: {
                 "@type": "ContactPoint",
                 telephone: "+918778585263",
+                email: "hello@nexcrafttech.com",
                 contactType: "sales",
                 availableLanguage: ["English", "Tamil", "Hindi"],
               },
@@ -145,7 +130,35 @@ export default function RootLayout({ children }) {
               "@context": "https://schema.org",
               "@type": "WebSite",
               name: "NexCraft Technologies",
-              url: "https://nexcrafttech.com",
+              url: SITE_URL,
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": ["EducationalOrganization", "LocalBusiness"],
+              "@id": `${SITE_URL}/#training`,
+              name: "NexCraft Academy",
+              url: `${SITE_URL}/training`,
+              logo: `${SITE_URL}/nct-logo.svg`,
+              image: `${SITE_URL}/opengraph-image`,
+              description: "NexCraft Academy schools for technology, management, finance, animation, media, digital learning, and corporate training. Online, Chennai offline, and hybrid.",
+              telephone: "+918778585263",
+              email: "hello@nexcrafttech.com",
+              parentOrganization: { "@type": "Organization", name: "NexCraft Technologies", url: SITE_URL },
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "17/6 Bharathiyar Street, MGR Nagar",
+                addressLocality: "Chennai",
+                addressRegion: "Tamil Nadu",
+                postalCode: "600078",
+                addressCountry: "IN",
+              },
+              geo: { "@type": "GeoCoordinates", latitude: 13.0378, longitude: 80.2206 },
+              areaServed: [{ "@type": "City", name: "Chennai" }, { "@type": "Country", name: "India" }],
             }),
           }}
         />
@@ -156,10 +169,10 @@ export default function RootLayout({ children }) {
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
               name: "NexCraft Technologies",
-              image: "https://nexcrafttech.com/opengraph-image",
-              url: "https://nexcrafttech.com",
+              image: `${SITE_URL}/opengraph-image`,
+              url: SITE_URL,
               telephone: "+918778585263",
-              email: "nexcrafttech@gmail.com",
+              email: "hello@nexcrafttech.com",
               priceRange: "₹15000+",
               address: {
                 "@type": "PostalAddress",

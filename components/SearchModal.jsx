@@ -16,10 +16,33 @@ const servicesData = [
 
 const pageData = [
   { title: "Home", description: "NexCraft Technologies main page", type: "page", href: "/" },
+  { title: "NexCraft Academy", description: "Training in AI, software, data and engineering", type: "page", href: "/training" },
+  { title: "Data Science and Artificial Intelligence", description: "Flagship NexCraft Academy course", type: "page", href: "/training/data-science-and-artificial-intelligence" },
+  { title: "School of Technology & AI", description: "NexCraft Academy technology and AI school", type: "page", href: "/training/schools/technology-ai" },
+  { title: "Courses", description: "Software, AI, data, cloud and CAD/CAM courses in Chennai", type: "page", href: "/courses" },
+  { title: "AI Engineer Course", description: "Machine learning, deep learning and LLM engineering", type: "page", href: "/courses/ai-engineer" },
+  { title: "AI Full Stack Development Course", description: "Next.js, LLMs and RAG applications", type: "page", href: "/courses/ai-full-stack-development" },
+  { title: "Data Science Course", description: "Python, SQL, machine learning and Power BI", type: "page", href: "/courses/data-science" },
+  { title: "Data Engineering Course", description: "SQL, Airflow, PySpark and BigQuery", type: "page", href: "/courses/data-engineering" },
+  { title: "Cloud Engineering Course", description: "GCP, Docker, Kubernetes and Terraform", type: "page", href: "/courses/cloud-engineering" },
+  { title: "Frontend Development Course", description: "HTML, CSS, JavaScript, React and Next.js", type: "page", href: "/courses/frontend-development" },
+  { title: "Backend Engineering Course", description: "Node.js, PostgreSQL, Redis and Docker", type: "page", href: "/courses/backend-engineering" },
+  { title: "Software Engineering Course", description: "Python, data structures, SQL and Git", type: "page", href: "/courses/software-engineering" },
+  { title: "AutoCAD Course", description: "2D drafting, dimensioning, layouts and 3D basics", type: "page", href: "/courses/autocad" },
+  { title: "SketchUp Course", description: "3D modelling for civil and architecture", type: "page", href: "/courses/sketchup" },
+  { title: "Revit Course", description: "BIM modelling, families and documentation", type: "page", href: "/courses/revit" },
+  { title: "SolidWorks Course", description: "Parametric 3D design, assemblies and drawings", type: "page", href: "/courses/solidworks" },
+  { title: "CATIA Course", description: "Part, assembly and surface design", type: "page", href: "/courses/catia" },
+  { title: "CAD/CAM & CNC Programming Course", description: "G-code, CAM toolpaths and simulation", type: "page", href: "/courses/cad-cam" },
+  { title: "Placement Support", description: "Resume building, mock interviews and partner referrals", type: "page", href: "/placements" },
+  { title: "Internships", description: "Internal projects and R&D experience", type: "page", href: "/internships" },
+  { title: "Enroll / Request a callback", description: "Talk to a counsellor about courses and batches", type: "page", href: "/enroll" },
   { title: "Products", description: "SaaS tools built by NexCraft", type: "page", href: "/products" },
   { title: "Manufacturing AI Intelligence", description: "Document RAG, shop routers, and CAPP studio for CNC and precision shops", type: "page", href: "/products/manufacturing-ai-intelligence" },
   { title: "CamToCode", description: "AI-powered camera to code scanner for developers", type: "page", href: "/products/camtocode" },
   { title: "Blog", description: "Insights, tutorials, and industry news", type: "page", href: "/blog" },
+  { title: "Team", description: "The people behind NexCraft", type: "page", href: "/team" },
+  { title: "Careers", description: "No open roles right now. How hiring works.", type: "page", href: "/careers" },
   { title: "Terms of Service", description: "Our terms and conditions", type: "page", href: "/terms" },
   { title: "Privacy Policy", description: "How we handle your data", type: "page", href: "/privacy" },
   { title: "Sitemap", description: "Full site overview", type: "page", href: "/sitemap-page" },
@@ -180,7 +203,10 @@ export default function SearchModal({ isOpen, onClose, blogPosts = [], portfolio
             display: "flex",
             alignItems: "flex-start",
             justifyContent: "center",
-            paddingTop: "min(20vh, 160px)",
+            paddingTop: "min(12vh, 96px)",
+            paddingBottom: "max(16px, env(safe-area-inset-bottom))",
+            maxHeight: "100dvh",
+            overflowY: "auto",
           }}
         >
           <motion.div
@@ -218,7 +244,7 @@ export default function SearchModal({ isOpen, onClose, blogPosts = [], portfolio
                   border: "none",
                   outline: "none",
                   color: "#fff",
-                  fontSize: 15,
+                  fontSize: 16,
                   fontFamily: "inherit",
                 }}
               />
@@ -237,7 +263,7 @@ export default function SearchModal({ isOpen, onClose, blogPosts = [], portfolio
             </div>
 
             {/* Results */}
-            <div ref={listRef} style={{ maxHeight: 360, overflowY: "auto", padding: "6px" }}>
+            <div ref={listRef} style={{ maxHeight: "min(360px, calc(100dvh - 180px))", overflowY: "auto", padding: "6px" }}>
               {query.trim() && results.length === 0 && (
                 <div style={{ padding: "2rem", textAlign: "center" }}>
                   <p style={{ color: "rgba(255,255,255,0.3)", fontSize: 13 }}>No results found for &ldquo;{query}&rdquo;</p>

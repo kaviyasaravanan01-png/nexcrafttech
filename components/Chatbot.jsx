@@ -29,10 +29,27 @@ const PRICING = [
 ];
 
 const QUICK_REPLIES = [
+  "What courses do you offer?",
+  "Tell me about placement support",
+  "Online or offline classes?",
   "What services do you offer?",
-  "How do engagements work?",
-  "How can I contact you?",
-  "Tell me about NexCraft",
+];
+
+const COURSES = [
+  "Software Engineering",
+  "Frontend Development",
+  "Backend Engineering",
+  "AI Full Stack Development",
+  "AI Engineer",
+  "Data Science",
+  "Data Engineering",
+  "Cloud Engineering",
+  "AutoCAD",
+  "SketchUp",
+  "Revit (BIM)",
+  "SolidWorks",
+  "CATIA",
+  "CAD/CAM & CNC Programming",
 ];
 
 function getResponse(input) {
@@ -40,7 +57,27 @@ function getResponse(input) {
 
   // Greetings
   if (/^(hi|hello|hey|hii|hola|namaste|good\s?(morning|evening|afternoon))/.test(q)) {
-    return `Hello. Welcome to NexCraft Technologies — AI, automation, websites, SEO, product, and data engineering.\n\nAsk about services, engagements, or how to reach us.`;
+    return `Hello. Welcome to NexCraft Technologies.\n\nAsk about our products and services, or about training.`;
+  }
+
+  // ── Training center (checked first so words like "data" / "cloud" reach courses, not services) ──
+  if (/placement|hiring|recruit|resume|interview|career/.test(q)) {
+    return `**Placement support** for every learner:\n\n• Resume building\n• Mock interviews and interview preparation\n• Referrals to partner HR contacts when roles open\n• Internal-project experience for selected learners\n\nEmployers make hiring decisions, so we support you but do not promise a job.\n\nDetails: /placements`;
+  }
+  if (/intern|internal project|r&d|research/.test(q)) {
+    return `**Internships** — selected learners work on NexCraft's internal products and R&D alongside our engineers.\n\nDetails and enquiry: /internships\nPhone / WhatsApp: ${COMPANY_INFO.phone}`;
+  }
+  if (/online|offline|weekend|weekday|batch|timing|schedule|meet|classroom|in.?person/.test(q)) {
+    return `Both modes are available:\n\n• **Online** — live classes on Google Meet\n• **Offline** — at our Chennai center (${COMPANY_INFO.location})\n\nWe run **weekday and weekend batches**. Request a callback for current batch timings: /enroll`;
+  }
+  if (/fee|fees|installment|emi|refund|course price|how much.*(course|training)/.test(q)) {
+    return `Course fees depend on the course and mode, so a counsellor shares them on a short call. **Installment options are available.**\n\nRequest a callback: /enroll\nOr call / WhatsApp ${COMPANY_INFO.phone}`;
+  }
+  if (/course|training|learn|class|syllabus|certificate|autocad|sketchup|revit|solidworks|catia|\bcad\b|\bcam\b|cnc|python|full.?stack|front.?end|back.?end|machine learning|data science|data engineer|ai engineer|cloud engineer|software engineer|devops/.test(q) && !/service|website|seo|quote/.test(q)) {
+    let msg = "We offer these courses (most take 2–3 months):\n\n";
+    COURSES.forEach((c) => { msg += `• ${c}\n`; });
+    msg += `\nOnline or offline, weekday or weekend, with placement support.\nSee syllabus: /courses\nRequest a callback: /enroll`;
+    return msg;
   }
 
   // Services
@@ -94,7 +131,7 @@ function getResponse(input) {
   }
 
   if (/about|company|who are you|tell me|nexcraft|your team|founded/.test(q)) {
-    return `**NexCraft Technologies** is a Chennai-based AI and automation solutions studio. We also deliver websites, SEO, product prototypes, and data engineering.\n\nWe ship our own products (Manufacturing AI Intelligence / NexAI Manufacturing Suite, VantaHire, AI Call Assistant, CamToCode, PDF AI, WhatsApp CRM) and client work for India and Australia.`;
+    return `**NexCraft Technologies** is a Chennai training center and technology company. We train learners in software, AI, data, cloud and CAD/CAM with placement support, and we deliver AI, automation and website services for businesses.\n\nWe ship our own products (Manufacturing AI Intelligence / NexAI Manufacturing Suite, VantaHire, AI Call Assistant, CamToCode, PDF AI, WhatsApp CRM) and client work for India and Australia.`;
   }
 
   // Portfolio
@@ -128,7 +165,7 @@ function getResponse(input) {
   }
 
   // Default
-  return `I can help with services, engagements, contact, or portfolio.\n\nOr reach the team: ${COMPANY_INFO.phone} · ${COMPANY_INFO.email}`;
+  return `I can help with courses, placement support, internships, services, or contact details.\n\nOr reach the team: ${COMPANY_INFO.phone} · ${COMPANY_INFO.email}`;
 }
 
 function formatMessage(text) {
@@ -154,9 +191,11 @@ export default function Chatbot() {
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
-    const timer = setTimeout(() => setVisible(true), 2000);
-    return () => clearTimeout(timer);
-  }, []);
+    const onScroll = () => setVisible(window.scrollY > 80 || isOpen);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isOpen]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });

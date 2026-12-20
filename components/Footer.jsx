@@ -1,47 +1,37 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
+import { usePathname } from "next/navigation";
 import { motion, useInView } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
 const footerLinks = [
   {
-    title: "Company",
+    title: "Products & Work",
     links: [
-      { label: "About Us", href: "#about" },
-      { label: "Services", href: "#services" },
       { label: "Products", href: "/products" },
-      { label: "Manufacturing AI", href: "/products/manufacturing-ai-intelligence" },
-      { label: "CamToCode", href: "/products/camtocode" },
-      { label: "Portfolio", href: "#portfolio" },
-      { label: "Pricing", href: "#pricing" },
-      { label: "Contact", href: "#contact" },
+      { label: "Case Studies", href: "/work" },
+      { label: "Services", href: "/#services" },
       { label: "Blog", href: "/blog" },
+    ],
+  },
+  {
+    title: "Company & Training",
+    links: [
+      { label: "About", href: "/#about" },
       { label: "Team", href: "/team" },
+      { label: "Careers", href: "/careers" },
+      { label: "Training & Enablement", href: "/training" },
+      { label: "Internships", href: "/internships" },
+      { label: "Contact", href: "/#contact" },
     ],
   },
   {
-    title: "Services",
+    title: "Legal & Trust",
     links: [
-      { label: "AI Solutions", href: "#services" },
-      { label: "Automation", href: "#services" },
-      { label: "Websites", href: "#services" },
-      { label: "SEO", href: "#services" },
-      { label: "Product & Prototype", href: "#services" },
-      { label: "Data Engineering", href: "#services" },
-    ],
-  },
-  {
-    title: "Legal & More",
-    links: [
-      { label: "Terms of Service", href: "/terms" },
       { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
+      { label: "Security / NDA", href: "/#faq" },
       { label: "Sitemap", href: "/sitemap-page" },
-      { label: "nexcrafttech@gmail.com", href: "mailto:nexcrafttech@gmail.com" },
-      { label: "Chennai, India", href: null },
     ],
   },
 ];
@@ -103,130 +93,41 @@ const socials = [
   },
 ];
 
-const linkVariants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.04, duration: 0.4, ease: [0.25, 0.1, 0, 1] },
-  }),
-};
+function isTrainingPath(pathname) {
+  return (
+    pathname.startsWith("/training") ||
+    pathname.startsWith("/courses") ||
+    pathname.startsWith("/placements") ||
+    pathname.startsWith("/internships") ||
+    pathname.startsWith("/enroll")
+  );
+}
 
 export default function Footer() {
   const footerRef = useRef(null);
   const isInView = useInView(footerRef, { once: true, margin: "-40px" });
-
-  useEffect(() => {
-    if (!footerRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".footer-top-line",
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 1.2,
-          ease: "power2.out",
-          scrollTrigger: { trigger: ".footer-top-line", start: "top 95%" },
-        }
-      );
-      gsap.fromTo(
-        ".footer-logo",
-        { scale: 0, rotation: -20 },
-        {
-          scale: 1,
-          rotation: 0,
-          duration: 0.5,
-          ease: "back.out(2)",
-          scrollTrigger: { trigger: ".footer-logo", start: "top 92%" },
-        }
-      );
-      gsap.utils.toArray(".footer-social").forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { scale: 0, opacity: 0 },
-          {
-            scale: 1,
-            opacity: 1,
-            duration: 0.4,
-            ease: "back.out(2.5)",
-            delay: 0.2 + i * 0.08,
-            scrollTrigger: { trigger: el, start: "top 95%" },
-          }
-        );
-      });
-      gsap.fromTo(
-        ".footer-bottom-bar",
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 0.8,
-          ease: "power2.out",
-          scrollTrigger: { trigger: ".footer-bottom-bar", start: "top 98%" },
-        }
-      );
-    }, footerRef);
-    return () => ctx.revert();
-  }, []);
+  const pathname = usePathname();
+  const training = isTrainingPath(pathname || "");
+  const columns = footerLinks.map((group) => {
+    if (group.title !== "Company & Training" || !training) return group;
+    return {
+      ...group,
+      links: [...group.links, { label: "Student Login", href: "/portal/login" }],
+    };
+  });
 
   return (
-    <footer
-      ref={footerRef}
-      style={{
-        position: "relative",
-        background: "#060608",
-        borderTop: "1px solid rgba(255,255,255,0.04)",
-      }}
-    >
-      {/* Gold top line */}
-      <div
-        className="footer-top-line"
-        style={{
-          position: "absolute",
-          top: 0,
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: 200,
-          height: 1,
-          background: "linear-gradient(90deg, transparent, rgba(201,169,110,0.2), transparent)",
-          transformOrigin: "center",
-        }}
-      />
-
-      <div
-        style={{
-          maxWidth: "60rem",
-          marginLeft: "auto",
-          marginRight: "auto",
-          paddingLeft: "1.5rem",
-          paddingRight: "1.5rem",
-          paddingTop: "3rem",
-          paddingBottom: "1.5rem",
-        }}
-      >
-        {/* Main grid */}
-        <div className="footer-grid">
-          {/* Brand */}
+    <footer id="footer" ref={footerRef} className="site-footer">
+      <div className="site-footer-wrap">
+        <div className="site-footer-grid">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, ease: [0.25, 0.1, 0, 1] }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, ease: [0.25, 0.1, 0, 1] }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
-              <div
-                className="footer-logo"
-                style={{
-                  width: 32,
-                  height: 32,
-                  borderRadius: 8,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  border: "1px solid rgba(201,169,110,0.25)",
-                  background: "rgba(201,169,110,0.05)",
-                  flexShrink: 0,
-                }}
-              >
-                <svg width="14" height="14" viewBox="0 0 21 21" fill="none" aria-hidden="true">
+            <div className="site-footer-brand">
+              <div className="site-footer-logo" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 21 21" fill="none">
                   <path d="M2 10.5L7.5 2L13 10.5L7.5 19L2 10.5Z" fill="url(#fg1)" />
                   <path d="M9 10.5L14.5 2L20 10.5L14.5 19L9 10.5Z" fill="url(#fg2)" />
                   <defs>
@@ -235,24 +136,13 @@ export default function Footer() {
                   </defs>
                 </svg>
               </div>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "#ffffff", letterSpacing: "-0.01em" }}>
-                NexCraft Technologies
-              </span>
+              <span>NexCraft Technologies</span>
             </div>
-            <p
-              style={{
-                fontSize: 12,
-                lineHeight: 1.7,
-                color: "rgba(255,255,255,0.22)",
-                maxWidth: 260,
-                margin: "0 0 14px 0",
-                fontWeight: 300,
-              }}
-            >
-              AI, automation, websites, SEO, product, and data engineering — from Chennai, with clients in India and Australia.
+            <p className="site-footer-blurb">
+              AI products and engineering for businesses in India and Australia.
             </p>
-            {/* Socials */}
-            <div style={{ display: "flex", gap: 8 }}>
+            <p className="site-footer-region">Serving India & Australia · IST / AEST</p>
+            <div className="site-footer-socials">
               {socials.map((s) => (
                 <a
                   key={s.label}
@@ -260,20 +150,7 @@ export default function Footer() {
                   aria-label={s.label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="footer-social"
-                  style={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: 8,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    background: "rgba(255,255,255,0.03)",
-                    border: "1px solid rgba(255,255,255,0.06)",
-                    color: "rgba(255,255,255,0.25)",
-                    textDecoration: "none",
-                    transition: "all 0.3s",
-                  }}
+                  className="site-footer-social"
                 >
                   {s.icon}
                 </a>
@@ -281,115 +158,31 @@ export default function Footer() {
             </div>
           </motion.div>
 
-          {/* Link columns */}
-          {footerLinks.map((group, gi) => (
+          {columns.map((group) => (
             <motion.div
               key={group.title}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.1 + gi * 0.08, ease: [0.25, 0.1, 0, 1] }}
+              transition={{ duration: 0.45, ease: [0.25, 0.1, 0, 1] }}
             >
-              <h4
-                style={{
-                  fontSize: 11,
-                  fontWeight: 600,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.15em",
-                  color: "rgba(255,255,255,0.45)",
-                  marginBottom: 12,
-                }}
-              >
-                {group.title}
-              </h4>
-              <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                {group.links.map((link, li) => (
-                  <motion.li
-                    key={link.label}
-                    custom={gi * 5 + li}
-                    variants={linkVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    style={{ marginBottom: 6 }}
-                  >
-                    {link.href ? (
-                      <a
-                        href={link.href}
-                        className="footer-link"
-                        style={{
-                          fontSize: 12,
-                          color: "rgba(255,255,255,0.22)",
-                          textDecoration: "none",
-                          transition: "color 0.3s",
-                        }}
-                      >
-                        {link.label}
-                      </a>
-                    ) : (
-                      <span style={{ fontSize: 12, color: "rgba(255,255,255,0.22)" }}>
-                        {link.label}
-                      </span>
-                    )}
-                  </motion.li>
+              <h4 className="site-footer-heading">{group.title}</h4>
+              <ul className="site-footer-list">
+                {group.links.map((link) => (
+                  <li key={link.label}>
+                    <a href={link.href} className="site-footer-link">
+                      {link.label}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </motion.div>
           ))}
         </div>
 
-        {/* Bottom bar */}
-        <div
-          className="footer-bottom-bar"
-          style={{
-            marginTop: "2rem",
-            paddingTop: "1rem",
-            borderTop: "1px solid rgba(255,255,255,0.04)",
-            transformOrigin: "center",
-          }}
-        >
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.5 }}
-            style={{
-              textAlign: "center",
-              fontSize: 11,
-              color: "rgba(255,255,255,0.12)",
-              margin: 0,
-            }}
-          >
-            &copy; {new Date().getFullYear()} NexCraft Technologies. All rights reserved.
-          </motion.p>
+        <div className="site-footer-bottom">
+          <p>© {new Date().getFullYear()} NexCraft Technologies · Chennai, India</p>
         </div>
       </div>
-
-      <style jsx>{`
-        .footer-grid {
-          display: grid;
-          grid-template-columns: 1.5fr 1fr 1fr 1fr;
-          gap: 2rem;
-        }
-        @media (max-width: 768px) {
-          .footer-grid {
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-          }
-        }
-        @media (max-width: 480px) {
-          .footer-grid {
-            grid-template-columns: 1fr;
-          }
-        }
-        .footer-social:hover {
-          background: rgba(201, 169, 110, 0.1) !important;
-          border-color: rgba(201, 169, 110, 0.25) !important;
-          color: #c9a96e !important;
-          transform: translateY(-2px);
-        }
-        .footer-link:hover {
-          color: rgba(201, 169, 110, 0.7) !important;
-        }
-      `}</style>
     </footer>
   );
 }

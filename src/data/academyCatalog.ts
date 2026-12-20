@@ -1,0 +1,6315 @@
+// DRAFT PLACEHOLDER CURRICULUM - replace with verified NexCraft metrics, fees, and syllabi before launch
+// DRAFT PLACEHOLDER CONTENT — replace with verified NexCraft metrics, fees & outcomes before launch
+
+export type CourseMode = "Online" | "Offline (Chennai)" | "Hybrid";
+export type LearningPathId = "certification" | "diploma" | "advanced";
+export type FaqCategory = "General" | "Academics & Curriculum" | "Placements & Internships";
+
+export interface SyllabusModule {
+  id?: string;
+  title: string;
+  hours?: string;
+  summary?: string;
+  topics: string[];
+}
+
+export interface CapstoneProject {
+  title: string;
+  industry?: string;
+  problem: string;
+  approach?: string;
+  tools: string[];
+  outcome: string;
+  image?: string;
+}
+
+export interface CourseFAQ {
+  q: string;
+  a: string;
+  category?: FaqCategory;
+}
+
+export interface TrustMetric {
+  value: string;
+  label: string;
+  sublabel: string;
+}
+
+export interface IconCard {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export interface CourseOverview {
+  intro: string;
+  topicsSummary: string;
+  roadmapParagraph: string;
+  idealCandidates: string;
+  eligibility: string;
+  industriesHiring: string[];
+  whyNexCraft: { title: string; paragraphs: string[] };
+}
+
+export interface DualCertification {
+  primaryTitle: string;
+  secondaryTitle: string;
+  credentialNote: string;
+}
+
+export interface LearningHub {
+  title: string;
+  subtitle: string;
+  features: IconCard[];
+}
+
+export interface AdvantageItem {
+  title: string;
+  description: string;
+  bullets?: string[];
+}
+
+export interface EnrollmentStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface CareerTransition {
+  metric: string;
+  label: string;
+}
+
+export interface EmployerQuote {
+  company: string;
+  person: string;
+  role: string;
+  quote: string;
+}
+
+export interface ReferralBanner {
+  title: string;
+  description: string;
+  cta: string;
+}
+
+export interface CoursePathCard {
+  id: LearningPathId;
+  name: string;
+  duration: string;
+  popular: boolean;
+  outcome: string;
+  points: string[];
+}
+
+export interface LearningPath {
+  id: LearningPathId;
+  name: string;
+  duration: string;
+  popular: boolean;
+  outcome: string;
+  points: string[];
+}
+
+export interface School {
+  slug: string;
+  name: string;
+  fullName: string;
+  summary: string;
+  heroImage: string;
+  tools: string[];
+  outcomes: string[];
+  crossListedSlugs?: string[];
+}
+
+export interface Course {
+  slug: string;
+  schoolSlug: string;
+  title: string;
+  duration: string;
+  modes: CourseMode[];
+  summary: string;
+  outcome: string;
+  learningPaths: LearningPathId[];
+  tools: string[];
+  modules: SyllabusModule[];
+  projects: CapstoneProject[];
+  careerRoles: string[];
+  faqs: CourseFAQ[];
+  heroImage: string;
+  rating: string;
+  featured: boolean;
+  tagline?: string;
+  heroBadges?: string[];
+  heroDescription?: string[];
+  trustMetrics?: TrustMetric[];
+  keyHighlights?: IconCard[];
+  overview?: CourseOverview;
+  dualCertification?: DualCertification;
+  learningHub?: LearningHub;
+  advantageItems?: AdvantageItem[];
+  enrollmentSteps?: EnrollmentStep[];
+  careerTransitions?: CareerTransition[];
+  employerQuotes?: EmployerQuote[];
+  referralBanner?: ReferralBanner;
+  pathCards?: CoursePathCard[];
+}
+
+export const ACADEMY_EMAIL = "hello@nexcrafttech.com"; // TODO: confirm domain inbox before launch
+
+export const ACADEMY_MODES: CourseMode[] = ["Online", "Offline (Chennai)", "Hybrid"];
+
+export const LEARNING_PATHS: LearningPath[] = [
+  { id: "certification", name: "Certification Track", duration: "4 Months", popular: false, outcome: "Portfolio + 2 Capstones", points: ["Core skills and guided labs", "2 capstone projects", "Verified certificate", "Mentor-reviewed portfolio pack"] },
+  { id: "diploma", name: "Diploma + Internship", duration: "6 Months", popular: true, outcome: "Live Internship + Mock Panels", points: ["Full curriculum", "2-month live internship", "1:1 mock interviews and portfolio review", "Internship log with mock panel feedback"] },
+  { id: "advanced", name: "Advanced Career Track", duration: "10 Months", popular: false, outcome: "Production Deployment + Placement Mentorship", points: ["Deep specialization", "Production-style deployment", "Dedicated placement mentorship", "Placement support through first interviews"] },
+];
+
+export const SCHOOLS: School[] = [
+  {
+    "slug": "technology-ai",
+    "name": "School of Technology & AI",
+    "fullName": "NexCraft School of Technology & AI",
+    "summary": "Data, AI, software, cloud, and security tracks with labs, mentor reviews, and capstone projects.",
+    "heroImage": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
+    "tools": [
+      "Python",
+      "SQL",
+      "Power BI",
+      "LangChain",
+      "AWS",
+      "Docker"
+    ],
+    "outcomes": [
+      "Data and AI roles",
+      "Full-stack and cloud roles",
+      "Security analyst pathways"
+    ]
+  },
+  {
+    "slug": "management",
+    "name": "School of Management & Analytics",
+    "fullName": "NexCraft School of Management & Analytics",
+    "summary": "Business, marketing, product, and sports analytics programmes for decision-focused careers.",
+    "heroImage": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
+    "tools": [
+      "SQL",
+      "Excel",
+      "Power BI",
+      "Google Analytics",
+      "Python"
+    ],
+    "outcomes": [
+      "Analyst and associate roles",
+      "Product and marketing analytics",
+      "Business decision support"
+    ]
+  },
+  {
+    "slug": "finance",
+    "name": "School of Finance",
+    "fullName": "NexCraft School of Finance",
+    "summary": "Investment, valuation, modelling, and exam-oriented finance analytics with case work.",
+    "heroImage": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80",
+    "tools": [
+      "Excel",
+      "Financial modelling",
+      "Power BI",
+      "SQL",
+      "Python"
+    ],
+    "outcomes": [
+      "Analyst and research roles",
+      "Modelling and valuation work",
+      "Exam-oriented finance preparation"
+    ]
+  },
+  {
+    "slug": "animation-design",
+    "name": "School of Animation & Design",
+    "fullName": "NexCraft School of Animation & Design",
+    "summary": "Animation, VFX, game, visualisation, and fashion CAD tracks built around portfolio projects.",
+    "heroImage": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80",
+    "tools": [
+      "Blender",
+      "After Effects",
+      "Premiere Pro",
+      "Unity",
+      "AutoCAD"
+    ],
+    "outcomes": [
+      "Animation and VFX portfolios",
+      "Game and visualisation work",
+      "Design production roles"
+    ]
+  },
+  {
+    "slug": "media-communications",
+    "name": "School of Media & Communications",
+    "fullName": "NexCraft School of Media & Communications",
+    "summary": "Advertising, journalism, events, photography, languages, and spoken communication.",
+    "heroImage": "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1200&q=80",
+    "tools": [
+      "Premiere Pro",
+      "Canva",
+      "DSLR workflow",
+      "Presentation labs"
+    ],
+    "outcomes": [
+      "Media production roles",
+      "Communication and PR pathways",
+      "Language and accent labs"
+    ]
+  },
+  {
+    "slug": "digital-learning",
+    "name": "School of Digital Learning",
+    "fullName": "NexCraft School of Digital Learning",
+    "summary": "Online-first flagship tracks for learners who need live remote classes with the same project reviews.",
+    "heroImage": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80",
+    "tools": [
+      "Python",
+      "SQL",
+      "Power BI",
+      "Security labs",
+      "Excel"
+    ],
+    "outcomes": [
+      "Remote-friendly flagship tracks",
+      "Live mentor reviews",
+      "The same capstone standard as campus batches"
+    ],
+    "crossListedSlugs": [
+      "data-science-and-artificial-intelligence",
+      "cyber-security-and-ethical-hacking",
+      "investment-banking-and-financial-analytics",
+      "digital-marketing-and-artificial-intelligence",
+      "business-analytics-and-artificial-intelligence"
+    ]
+  },
+  {
+    "slug": "corporate-training",
+    "name": "Corporate Training",
+    "fullName": "NexCraft Corporate Training",
+    "summary": "Team programmes for decision-making, visualisation, generative AI, security, finance, and custom cohorts.",
+    "heroImage": "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80",
+    "tools": [
+      "Power BI",
+      "Excel",
+      "Python",
+      "GenAI tools",
+      "Security playbooks"
+    ],
+    "outcomes": [
+      "Team upskilling",
+      "Custom cohort design",
+      "Workplace project pilots"
+    ]
+  }
+];
+
+export const COURSES: Course[] = [
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": true,
+    "duration": "4–10 Months",
+    "slug": "data-science-and-artificial-intelligence",
+    "schoolSlug": "technology-ai",
+    "title": "Data Science and Artificial Intelligence",
+    "summary": "A flagship path from spreadsheets and SQL to machine learning, generative AI, and agent workflows.",
+    "outcome": "Build analyst-to-AI projects with Python, BI, machine learning, and RAG systems.",
+    "tools": [
+      "Excel",
+      "SQL",
+      "BigQuery",
+      "Python",
+      "Power BI",
+      "Tableau",
+      "scikit-learn",
+      "LangChain"
+    ],
+    "modules": [
+      {
+        "title": "Spreadsheets & Analytics Foundations",
+        "topics": [
+          "Advanced formulas",
+          "Pivot tables & charts",
+          "Data analysis techniques",
+          "Interactive dashboards",
+          "Google Sheets collaboration"
+        ]
+      },
+      {
+        "title": "SQL & Cloud Databases",
+        "topics": [
+          "Cloud database fundamentals",
+          "Data warehouse concepts",
+          "Google BigQuery basics",
+          "Querying cloud datasets",
+          "Managed database workflows"
+        ]
+      },
+      {
+        "title": "Python for Data Science",
+        "topics": [
+          "Pandas DataFrame operations",
+          "Data cleaning",
+          "Exploratory data analysis (EDA)",
+          "Data visualization fundamentals (Matplotlib/Seaborn)",
+          "Working with web APIs"
+        ]
+      },
+      {
+        "title": "Business Intelligence (Power BI / Tableau)",
+        "topics": [
+          "Power BI fundamentals",
+          "Power Query transformations",
+          "Data modeling & relationships",
+          "DAX calculations & measures",
+          "Interactive BI dashboards"
+        ]
+      },
+      {
+        "title": "Statistics & Experimentation",
+        "topics": [
+          "Hypothesis testing",
+          "Confidence intervals & significance",
+          "A/B testing methodology",
+          "Statistical decision making",
+          "Business experiment analysis"
+        ]
+      },
+      {
+        "title": "Machine Learning",
+        "topics": [
+          "ML workflow",
+          "Data preprocessing",
+          "Feature engineering",
+          "Train/validation/test split",
+          "Cross-validation",
+          "Logistic regression",
+          "Confusion matrix",
+          "Precision/recall/F1",
+          "ROC & AUC",
+          "Decision trees",
+          "Random forests",
+          "Boosting & ensembles",
+          "Feature importance & explainability",
+          "Hyperparameter tuning",
+          "KNN",
+          "K-means clustering",
+          "Unsupervised learning"
+        ]
+      },
+      {
+        "title": "Time Series & Forecasting",
+        "topics": [
+          "Time series fundamentals",
+          "Trend & seasonality",
+          "Preprocessing",
+          "Forecasting models",
+          "Evaluation metrics"
+        ]
+      },
+      {
+        "title": "Deep Learning & NLP",
+        "topics": [
+          "Sequential data",
+          "RNNs & LSTM architecture",
+          "Sequence modeling",
+          "Word embeddings & context",
+          "Attention mechanisms",
+          "Transformer architecture basics",
+          "Modern NLP applications"
+        ]
+      },
+      {
+        "title": "Generative AI",
+        "topics": [
+          "GenAI fundamentals",
+          "LLM basics",
+          "Transformer-based LMs",
+          "Capabilities & limitations",
+          "Prompt engineering",
+          "Zero/few-shot prompting",
+          "Embeddings & vector search",
+          "RAG architecture & retrieval pipelines",
+          "Fine-tuning fundamentals",
+          "LLM evaluation methods",
+          "Responsible AI principles"
+        ]
+      },
+      {
+        "title": "Agentic AI",
+        "topics": [
+          "AI agent fundamentals",
+          "Tool calling & integration",
+          "Agent reasoning patterns",
+          "Multi-step agent workflows",
+          "Building autonomous agents"
+        ]
+      },
+      {
+        "title": "End-to-End Industry Projects",
+        "topics": [
+          "CO2 Emission Prediction in Automobiles",
+          "Predictive Analysis for E-Commerce Success",
+          "Advanced Phishing Detection",
+          "Decoding Public Sentiment",
+          "Predicting Amazon Book Genres",
+          "Visualizing Entertainment in Tableau"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "CO2 Emission Prediction in Automobiles",
+        "problem": "Estimate vehicle emissions from engineering and usage features.",
+        "tools": [
+          "Python",
+          "scikit-learn"
+        ],
+        "outcome": "A regression notebook with error analysis and a short recommendation note."
+      },
+      {
+        "title": "Predictive Analysis for E-Commerce Success",
+        "problem": "Identify orders and customers at risk using historical sales data.",
+        "tools": [
+          "Python",
+          "SQL",
+          "Power BI"
+        ],
+        "outcome": "A forecast dashboard with weekly demand and stock-risk signals."
+      },
+      {
+        "title": "Advanced Phishing Detection",
+        "problem": "Classify suspicious messages and URLs before they reach users.",
+        "tools": [
+          "Python",
+          "NLP"
+        ],
+        "outcome": "A detection model with precision/recall review and failure cases."
+      },
+      {
+        "title": "Decoding Public Sentiment",
+        "problem": "Turn public comments into themes a product or policy team can act on.",
+        "tools": [
+          "Python",
+          "NLP",
+          "Tableau"
+        ],
+        "outcome": "A sentiment report with topic clusters and example quotes."
+      }
+    ],
+    "careerRoles": [
+      "Data Scientist",
+      "Machine Learning Engineer",
+      "Generative AI Engineer",
+      "Data Engineer",
+      "Data Analyst",
+      "Deep Learning Engineer",
+      "LLM Application Developer",
+      "Business Intelligence Analyst",
+      "Predictive Analyst",
+      "NLP Engineer",
+      "RAG Developer",
+      "Agentic AI Developer"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Data Science and Artificial Intelligence?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Data Science and Artificial Intelligence?",
+        "a": "Build analyst-to-AI projects with Python, BI, machine learning, and RAG systems. Capstone work includes CO2 Emission Prediction in Automobiles, Predictive Analysis for E-Commerce Success, Advanced Phishing Detection, Decoding Public Sentiment."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": true,
+    "duration": "4–10 Months",
+    "slug": "generative-ai-and-agentic-ai-development",
+    "schoolSlug": "technology-ai",
+    "title": "Generative AI and Agentic AI Development",
+    "summary": "Design copilots, retrieval pipelines, and tool-using agents that stay grounded in real documents.",
+    "outcome": "Ship a RAG assistant and a multi-step agent with evaluation notes.",
+    "tools": [
+      "Python",
+      "LangChain",
+      "OpenAI APIs",
+      "Vector DBs",
+      "FastAPI"
+    ],
+    "modules": [
+      {
+        "title": "Generative AI foundations",
+        "topics": [
+          "LLM capabilities",
+          "Tokens and context",
+          "Safety limits",
+          "Use-case framing"
+        ]
+      },
+      {
+        "title": "Prompt engineering",
+        "topics": [
+          "Instruction design",
+          "Few-shot patterns",
+          "Structured outputs",
+          "Prompt evaluation"
+        ]
+      },
+      {
+        "title": "Embeddings and retrieval",
+        "topics": [
+          "Document chunking for retrieval",
+          "Vector search",
+          "Metadata filters",
+          "Grounded answers"
+        ]
+      },
+      {
+        "title": "RAG applications",
+        "topics": [
+          "Ingestion pipelines",
+          "Citation patterns",
+          "Guardrails",
+          "Latency and cost"
+        ]
+      },
+      {
+        "title": "Tool calling",
+        "topics": [
+          "Function schemas",
+          "API tools",
+          "Error handling",
+          "Human review"
+        ]
+      },
+      {
+        "title": "Agent workflows",
+        "topics": [
+          "Planning loops",
+          "Multi-step tasks",
+          "Memory basics",
+          "Observability"
+        ]
+      },
+      {
+        "title": "Evaluation and responsible AI",
+        "topics": [
+          "Test sets",
+          "Hallucination checks",
+          "Access control",
+          "Review habits"
+        ]
+      },
+      {
+        "title": "Capstone delivery",
+        "topics": [
+          "Document copilot",
+          "Agent demo",
+          "Handover notes"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Policy RAG Copilot",
+        "problem": "Answer staff questions from internal PDFs with cited passages.",
+        "tools": [
+          "Python",
+          "LangChain"
+        ],
+        "outcome": "A working copilot with retrieval notes and sample evaluations."
+      },
+      {
+        "title": "Support Agent Workflow",
+        "problem": "Route and draft replies using tools and a review step.",
+        "tools": [
+          "Python",
+          "FastAPI"
+        ],
+        "outcome": "A multi-step agent demo with logged tool calls."
+      },
+      {
+        "title": "Knowledge Base Search",
+        "problem": "Make scattered SOPs searchable for a small operations team.",
+        "tools": [
+          "Vector DB",
+          "Python"
+        ],
+        "outcome": "A search UI with relevance checks."
+      }
+    ],
+    "careerRoles": [
+      "Generative AI Engineer",
+      "LLM Application Developer",
+      "RAG Developer",
+      "Agentic AI Developer",
+      "AI Application Developer"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Generative AI and Agentic AI Development?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Generative AI and Agentic AI Development?",
+        "a": "Ship a RAG assistant and a multi-step agent with evaluation notes. Capstone work includes Policy RAG Copilot, Support Agent Workflow, Knowledge Base Search."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": true,
+    "duration": "4–10 Months",
+    "slug": "cyber-security-and-ethical-hacking",
+    "schoolSlug": "technology-ai",
+    "title": "Cyber Security and Ethical Hacking",
+    "summary": "Learn defensive security, ethical testing habits, and incident notes for entry-level security roles.",
+    "outcome": "Complete an application review and a hardening checklist with mentor feedback.",
+    "tools": [
+      "Linux",
+      "OWASP",
+      "Wireshark",
+      "Burp Suite basics",
+      "Nmap"
+    ],
+    "modules": [
+      {
+        "title": "Security foundations",
+        "topics": [
+          "Threat models",
+          "Identity, access, and account ownership",
+          "Least privilege",
+          "Security hygiene"
+        ]
+      },
+      {
+        "title": "Networking for security",
+        "topics": [
+          "TCP/IP networking for security reviews",
+          "DNS resolution and common failure modes",
+          "Firewalls",
+          "Packet capture"
+        ]
+      },
+      {
+        "title": "Linux and scripting",
+        "topics": [
+          "Shell basics",
+          "Permissions",
+          "Log review",
+          "Automation snippets"
+        ]
+      },
+      {
+        "title": "Web application security",
+        "topics": [
+          "OWASP Top 10",
+          "Input handling",
+          "Auth flaws",
+          "Secure headers"
+        ]
+      },
+      {
+        "title": "Ethical hacking labs",
+        "topics": [
+          "Reconnaissance in an authorised lab",
+          "Service scanning and documentation",
+          "Safe lab rules",
+          "Findings reporting"
+        ]
+      },
+      {
+        "title": "Cloud and identity",
+        "topics": [
+          "Account hardening",
+          "Secrets handling",
+          "Access reviews"
+        ]
+      },
+      {
+        "title": "Incident notes",
+        "topics": [
+          "Detection signals and alerts",
+          "Containment steps",
+          "Evidence handling",
+          "Incident handover notes"
+        ]
+      },
+      {
+        "title": "Capstone review",
+        "topics": [
+          "App assessment",
+          "Hardening checklist",
+          "Presentation"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Web App Security Review",
+        "problem": "Find and document common web risks in a lab application.",
+        "tools": [
+          "OWASP",
+          "Burp Suite basics"
+        ],
+        "outcome": "A findings report with severity and fix notes."
+      },
+      {
+        "title": "Network Hardening Checklist",
+        "problem": "Review a small office network for exposed services.",
+        "tools": [
+          "Nmap",
+          "Linux"
+        ],
+        "outcome": "A prioritised hardening list."
+      },
+      {
+        "title": "Phishing Awareness Lab",
+        "problem": "Show how social-engineering messages are spotted and reported.",
+        "tools": [
+          "Email samples",
+          "Playbooks"
+        ],
+        "outcome": "A short awareness pack for a team."
+      }
+    ],
+    "careerRoles": [
+      "Security Analyst",
+      "Junior SOC Associate",
+      "Application Security Associate",
+      "IT Security Executive"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Cyber Security and Ethical Hacking?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Cyber Security and Ethical Hacking?",
+        "a": "Complete an application review and a hardening checklist with mentor feedback. Capstone work includes Web App Security Review, Network Hardening Checklist, Phishing Awareness Lab."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": true,
+    "duration": "4–10 Months",
+    "slug": "cloud-computing-and-devops",
+    "schoolSlug": "technology-ai",
+    "title": "Cloud Computing and DevOps",
+    "summary": "Deploy and operate applications with Linux, containers, CI, and cloud basics.",
+    "outcome": "Ship a containerised app with a simple pipeline and runbook.",
+    "tools": [
+      "Linux",
+      "Docker",
+      "GitHub Actions",
+      "AWS",
+      "Nginx"
+    ],
+    "modules": [
+      {
+        "title": "Linux and networking",
+        "topics": [
+          "Linux shell navigation and commands",
+          "Secure shell access and key hygiene",
+          "User accounts, groups, and permissions",
+          "Network ports and service exposure"
+        ]
+      },
+      {
+        "title": "Cloud foundations",
+        "topics": [
+          "Cloud compute instances and sizing",
+          "Cloud storage types and lifecycle",
+          "Identity and access management",
+          "Billing awareness"
+        ]
+      },
+      {
+        "title": "Containers",
+        "topics": [
+          "Dockerfiles",
+          "Compose",
+          "Registries",
+          "Image hygiene"
+        ]
+      },
+      {
+        "title": "CI/CD",
+        "topics": [
+          "Pipelines",
+          "Balance checks and error flags",
+          "Environments",
+          "Rollback"
+        ]
+      },
+      {
+        "title": "Infrastructure basics",
+        "topics": [
+          "Nginx",
+          "TLS",
+          "Logs",
+          "Monitoring intro"
+        ]
+      },
+      {
+        "title": "Reliability habits",
+        "topics": [
+          "Backups",
+          "Alerts",
+          "Runbooks"
+        ]
+      },
+      {
+        "title": "Capstone deploy",
+        "topics": [
+          "Ship a sample app",
+          "Document the path"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Containerised Web App",
+        "problem": "Package a small app so another engineer can run it the same way.",
+        "tools": [
+          "Docker",
+          "Nginx"
+        ],
+        "outcome": "A Compose stack with start notes."
+      },
+      {
+        "title": "CI Pipeline with Checks",
+        "problem": "Stop broken builds before they reach a shared environment.",
+        "tools": [
+          "GitHub Actions"
+        ],
+        "outcome": "A pipeline with test and deploy stages."
+      },
+      {
+        "title": "Cloud Runbook",
+        "problem": "Make a first cloud deployment repeatable for a junior team.",
+        "tools": [
+          "AWS",
+          "Linux"
+        ],
+        "outcome": "A runbook covering deploy, logs, and rollback."
+      }
+    ],
+    "careerRoles": [
+      "Cloud Associate",
+      "DevOps Engineer",
+      "Site Reliability Associate",
+      "Platform Support Engineer"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Cloud Computing and DevOps?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Cloud Computing and DevOps?",
+        "a": "Ship a containerised app with a simple pipeline and runbook. Capstone work includes Containerised Web App, CI Pipeline with Checks, Cloud Runbook."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "java-and-javascript-full-stack-development",
+    "schoolSlug": "technology-ai",
+    "title": "Java and JavaScript Full Stack Development",
+    "summary": "Build browser apps and Java services with shared data models, auth, and deployment habits.",
+    "outcome": "Deliver a full-stack product slice with a Java API and a JavaScript UI.",
+    "tools": [
+      "Java",
+      "Spring Boot",
+      "JavaScript",
+      "React",
+      "PostgreSQL"
+    ],
+    "modules": [
+      {
+        "title": "Java foundations",
+        "topics": [
+          "Language syntax and program structure",
+          "Object-oriented programming in Java",
+          "Collections, lists, and maps",
+          "Exception handling and debugging"
+        ]
+      },
+      {
+        "title": "Spring Boot APIs",
+        "topics": [
+          "REST API design and HTTP methods",
+          "Validation",
+          "Java persistence and entity mapping",
+          "Error handling"
+        ]
+      },
+      {
+        "title": "JavaScript and React",
+        "topics": [
+          "DOM",
+          "Reusable UI components",
+          "Component state and data flow",
+          "Forms, validation, and submission"
+        ]
+      },
+      {
+        "title": "Data and auth",
+        "topics": [
+          "SQL queries, joins, and aggregations",
+          "Sessions",
+          "Roles",
+          "CORS"
+        ]
+      },
+      {
+        "title": "Integration",
+        "topics": [
+          "API clients",
+          "Loading states",
+          "Environment config"
+        ]
+      },
+      {
+        "title": "Testing and deploy",
+        "topics": [
+          "Unit tests",
+          "Build",
+          "Hosting notes"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Product slice",
+          "Demo",
+          "Mentor review and critique"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Campus Service Portal",
+        "problem": "Let learners submit requests and track status.",
+        "tools": [
+          "Spring Boot",
+          "React"
+        ],
+        "outcome": "A working portal with auth and CRUD."
+      },
+      {
+        "title": "Inventory API",
+        "problem": "Keep stock records consistent across a small warehouse UI.",
+        "tools": [
+          "Java",
+          "PostgreSQL"
+        ],
+        "outcome": "A documented API with sample clients."
+      },
+      {
+        "title": "Admin Dashboard",
+        "problem": "Give staff a clear view of users, orders, and exceptions.",
+        "tools": [
+          "React",
+          "SQL"
+        ],
+        "outcome": "A dashboard with filters and role checks."
+      }
+    ],
+    "careerRoles": [
+      "Full Stack Developer",
+      "Java Developer",
+      "Frontend Developer",
+      "Backend Developer"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Java and JavaScript Full Stack Development?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Java and JavaScript Full Stack Development?",
+        "a": "Deliver a full-stack product slice with a Java API and a JavaScript UI. Capstone work includes Campus Service Portal, Inventory API, Admin Dashboard."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "big-data-aws-and-hadoop",
+    "schoolSlug": "technology-ai",
+    "title": "Big Data, AWS and Hadoop",
+    "summary": "Move from warehouse basics to distributed storage, Spark jobs, and AWS data services.",
+    "outcome": "Build a batch pipeline that lands, transforms, and queries a large sample dataset.",
+    "tools": [
+      "Hadoop",
+      "Spark",
+      "AWS S3",
+      "Glue",
+      "SQL",
+      "Python"
+    ],
+    "modules": [
+      {
+        "title": "Big data foundations",
+        "topics": [
+          "Volume and variety",
+          "Batch vs stream",
+          "Storage patterns"
+        ]
+      },
+      {
+        "title": "Hadoop ecosystem",
+        "topics": [
+          "Hadoop Distributed File System",
+          "Cluster resource management with YARN",
+          "MapReduce concepts"
+        ]
+      },
+      {
+        "title": "Spark processing",
+        "topics": [
+          "RDDs and DataFrames",
+          "Transforms",
+          "Jobs"
+        ]
+      },
+      {
+        "title": "AWS data services",
+        "topics": [
+          "Object storage on Amazon S3",
+          "Glue",
+          "Athena",
+          "Identity and access management"
+        ]
+      },
+      {
+        "title": "Warehousing",
+        "topics": [
+          "Schemas",
+          "Partitions",
+          "Query cost"
+        ]
+      },
+      {
+        "title": "Orchestration",
+        "topics": [
+          "Schedules",
+          "Retries",
+          "Data quality"
+        ]
+      },
+      {
+        "title": "Capstone pipeline",
+        "topics": [
+          "Ingest",
+          "Transform",
+          "Serve"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Clickstream Batch Pipeline",
+        "problem": "Turn raw event files into daily usage tables.",
+        "tools": [
+          "Spark",
+          "S3"
+        ],
+        "outcome": "A scheduled job with quality checks."
+      },
+      {
+        "title": "Lake Query Layer",
+        "problem": "Let analysts query landed files without copying them into spreadsheets.",
+        "tools": [
+          "Athena",
+          "Glue"
+        ],
+        "outcome": "A documented query set."
+      },
+      {
+        "title": "Data Quality Report",
+        "problem": "Catch missing keys and late files before dashboards refresh.",
+        "tools": [
+          "Python",
+          "SQL"
+        ],
+        "outcome": "A daily quality note."
+      }
+    ],
+    "careerRoles": [
+      "Big Data Engineer",
+      "Data Engineer",
+      "AWS Data Associate",
+      "Analytics Engineer"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Big Data, AWS and Hadoop?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Big Data, AWS and Hadoop?",
+        "a": "Build a batch pipeline that lands, transforms, and queries a large sample dataset. Capstone work includes Clickstream Batch Pipeline, Lake Query Layer, Data Quality Report."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": true,
+    "duration": "4–10 Months",
+    "slug": "full-stack-web-development",
+    "schoolSlug": "technology-ai",
+    "title": "Full Stack Web Development",
+    "summary": "Ship React and Next.js apps with APIs, auth, and a database.",
+    "outcome": "Deploy a product slice with frontend, API, and data layers.",
+    "tools": [
+      "React",
+      "Next.js",
+      "Node.js",
+      "PostgreSQL",
+      "Python"
+    ],
+    "modules": [
+      {
+        "title": "Web foundations",
+        "topics": [
+          "HTML structure and semantic markup",
+          "CSS layout, type, and responsive styling",
+          "JavaScript",
+          "Git commits, branches, and collaboration"
+        ]
+      },
+      {
+        "title": "React interfaces",
+        "topics": [
+          "Reusable UI components",
+          "Component state and data flow",
+          "Forms, validation, and submission",
+          "Client-side routing and layouts"
+        ]
+      },
+      {
+        "title": "Next.js apps",
+        "topics": [
+          "App Router",
+          "Data fetching",
+          "Layouts"
+        ]
+      },
+      {
+        "title": "APIs",
+        "topics": [
+          "REST API design and HTTP methods",
+          "Validation",
+          "Auth",
+          "Errors"
+        ]
+      },
+      {
+        "title": "Databases",
+        "topics": [
+          "SQL queries, joins, and aggregations",
+          "CRUD",
+          "Migrations"
+        ]
+      },
+      {
+        "title": "Deployment",
+        "topics": [
+          "Env vars",
+          "Build",
+          "Hosting"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Full product slice",
+          "Mentor review and critique"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Course Portal MVP",
+        "problem": "Let learners browse tracks and submit an enquiry.",
+        "tools": [
+          "Next.js",
+          "PostgreSQL"
+        ],
+        "outcome": "A deployed MVP with form validation."
+      },
+      {
+        "title": "Admin Dashboard",
+        "problem": "Give staff a filterable view of requests.",
+        "tools": [
+          "React",
+          "Node.js"
+        ],
+        "outcome": "A dashboard with role checks."
+      },
+      {
+        "title": "Content API",
+        "problem": "Serve structured pages to a frontend without hard-coding copy.",
+        "tools": [
+          "Node.js",
+          "SQL"
+        ],
+        "outcome": "A documented API and sample client."
+      }
+    ],
+    "careerRoles": [
+      "Full Stack Developer",
+      "Frontend Developer",
+      "Web Application Developer"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Full Stack Web Development?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Full Stack Web Development?",
+        "a": "Deploy a product slice with frontend, API, and data layers. Capstone work includes Course Portal MVP, Admin Dashboard, Content API."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": true,
+    "duration": "4–10 Months",
+    "slug": "business-management-and-analytics",
+    "schoolSlug": "management",
+    "title": "Business Management and Analytics",
+    "summary": "Use management frameworks and analytics to turn operating data into decisions.",
+    "outcome": "Present a business case with KPIs, a dashboard, and a recommended action.",
+    "tools": [
+      "Excel",
+      "SQL",
+      "Power BI",
+      "Python basics"
+    ],
+    "modules": [
+      {
+        "title": "Management foundations",
+        "topics": [
+          "Planning cycles and operating goals",
+          "Organising teams, roles, and work",
+          "KPI design and performance tracking",
+          "Stakeholder mapping and communication"
+        ]
+      },
+      {
+        "title": "Business questions",
+        "topics": [
+          "Problem framing",
+          "Requirements",
+          "Data sources"
+        ]
+      },
+      {
+        "title": "Spreadsheet analysis",
+        "topics": [
+          "Models",
+          "Scenarios",
+          "Charts"
+        ]
+      },
+      {
+        "title": "SQL for managers",
+        "topics": [
+          "SQL queries for business questions",
+          "Joins",
+          "Filters, slicers, and drill-downs"
+        ]
+      },
+      {
+        "title": "Dashboards",
+        "topics": [
+          "Power BI",
+          "Scorecards",
+          "Readouts"
+        ]
+      },
+      {
+        "title": "Decision cases",
+        "topics": [
+          "Operations",
+          "People",
+          "Finance snapshots"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Business case",
+          "Presentation"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Operations KPI Pack",
+        "problem": "Give a plant or store manager a weekly view of delays and cost.",
+        "tools": [
+          "Excel",
+          "Power BI"
+        ],
+        "outcome": "A scorecard with commentary."
+      },
+      {
+        "title": "Market Entry Brief",
+        "problem": "Compare two expansion options with simple financial and demand signals.",
+        "tools": [
+          "Excel",
+          "SQL"
+        ],
+        "outcome": "A recommendation memo."
+      },
+      {
+        "title": "Process Improvement Case",
+        "problem": "Find a bottleneck and propose a measurable change.",
+        "tools": [
+          "Process map",
+          "Power BI"
+        ],
+        "outcome": "A before/after case deck."
+      }
+    ],
+    "careerRoles": [
+      "Business Analyst",
+      "Management Trainee",
+      "Operations Analyst",
+      "Strategy Associate"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Business Management and Analytics?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Business Management and Analytics?",
+        "a": "Present a business case with KPIs, a dashboard, and a recommended action. Capstone work includes Operations KPI Pack, Market Entry Brief, Process Improvement Case."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": true,
+    "duration": "4–10 Months",
+    "slug": "digital-marketing-and-artificial-intelligence",
+    "schoolSlug": "management",
+    "title": "Digital Marketing and Artificial Intelligence",
+    "summary": "Plan campaigns, read performance data, and use AI tools with review habits.",
+    "outcome": "Launch a sample campaign plan with tracking, creative tests, and an AI-assisted content workflow.",
+    "tools": [
+      "Google Analytics",
+      "Meta Ads basics",
+      "SEO tools",
+      "Canva",
+      "ChatGPT"
+    ],
+    "modules": [
+      {
+        "title": "Digital marketing map",
+        "topics": [
+          "Marketing and conversion funnels",
+          "Channel selection and mix",
+          "Offer design and messaging",
+          "Audience segments and targeting"
+        ]
+      },
+      {
+        "title": "SEO and content",
+        "topics": [
+          "Search intent",
+          "On-page",
+          "Content briefs"
+        ]
+      },
+      {
+        "title": "Paid media",
+        "topics": [
+          "Campaign structure",
+          "Audience segments and targeting",
+          "Operating and cash budgets"
+        ]
+      },
+      {
+        "title": "Analytics",
+        "topics": [
+          "UTM campaign tracking",
+          "Conversions",
+          "Dashboards"
+        ]
+      },
+      {
+        "title": "AI for marketers",
+        "topics": [
+          "Drafting with AI assistance",
+          "Research",
+          "Human review of AI output",
+          "Brand voice"
+        ]
+      },
+      {
+        "title": "Experimentation",
+        "topics": [
+          "A/B tests",
+          "Creative variants",
+          "Readouts"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Campaign plan",
+          "Report"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Lead Gen Campaign Plan",
+        "problem": "Design a 30-day campaign for a local service business.",
+        "tools": [
+          "Google Analytics",
+          "Canva"
+        ],
+        "outcome": "A channel plan with tracking notes."
+      },
+      {
+        "title": "SEO Content Cluster",
+        "problem": "Map search intent to a small set of useful pages.",
+        "tools": [
+          "SEO tools",
+          "Docs"
+        ],
+        "outcome": "A content brief pack."
+      },
+      {
+        "title": "AI Content Workflow",
+        "problem": "Draft, review, and publish posts without skipping human checks.",
+        "tools": [
+          "ChatGPT",
+          "Canva"
+        ],
+        "outcome": "A playbook and sample calendar."
+      }
+    ],
+    "careerRoles": [
+      "Digital Marketing Executive",
+      "Performance Marketing Associate",
+      "SEO Analyst",
+      "Content Strategist"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Digital Marketing and Artificial Intelligence?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Digital Marketing and Artificial Intelligence?",
+        "a": "Launch a sample campaign plan with tracking, creative tests, and an AI-assisted content workflow. Capstone work includes Lead Gen Campaign Plan, SEO Content Cluster, AI Content Workflow."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": true,
+    "duration": "4–10 Months",
+    "slug": "business-analytics-and-artificial-intelligence",
+    "schoolSlug": "management",
+    "title": "Business Analytics and Artificial Intelligence",
+    "summary": "Use SQL, dashboards, and AI assists to support operating decisions.",
+    "outcome": "Deliver an ops dashboard and an insight brief a manager can use.",
+    "tools": [
+      "SQL",
+      "Excel",
+      "Power BI",
+      "Python basics",
+      "ChatGPT"
+    ],
+    "modules": [
+      {
+        "title": "Analytics questions",
+        "topics": [
+          "KPI design and performance tracking",
+          "Requirements",
+          "Data sources"
+        ]
+      },
+      {
+        "title": "SQL and spreadsheets",
+        "topics": [
+          "SQL queries for business questions",
+          "Data cleaning and quality checks",
+          "Lookups, joins, and reference tables"
+        ]
+      },
+      {
+        "title": "Dashboards",
+        "topics": [
+          "Chart and dashboard visuals",
+          "Filters, slicers, and drill-downs",
+          "Scorecards"
+        ]
+      },
+      {
+        "title": "AI for analysts",
+        "topics": [
+          "Drafting insights",
+          "Checking outputs",
+          "Citations and source checks"
+        ]
+      },
+      {
+        "title": "Forecast snapshots",
+        "topics": [
+          "Trend reading and commentary",
+          "Seasonality",
+          "Caveats"
+        ]
+      },
+      {
+        "title": "Stakeholder readouts",
+        "topics": [
+          "Story",
+          "Recommendation",
+          "Caveats, risks, and next actions"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Ops dashboard",
+          "Brief"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Operations KPI Dashboard",
+        "problem": "Show weekly volume, delay, and cost in one view.",
+        "tools": [
+          "SQL",
+          "Power BI"
+        ],
+        "outcome": "A dashboard with commentary."
+      },
+      {
+        "title": "Weekly Insight Brief",
+        "problem": "Turn messy extracts into three decisions for a manager.",
+        "tools": [
+          "Excel",
+          "ChatGPT"
+        ],
+        "outcome": "A one-page brief with sources."
+      },
+      {
+        "title": "Demand Snapshot",
+        "problem": "Flag stock risk from recent sales.",
+        "tools": [
+          "Python basics",
+          "Power BI"
+        ],
+        "outcome": "A simple reorder note."
+      }
+    ],
+    "careerRoles": [
+      "Business Analyst",
+      "BI Analyst",
+      "Operations Analyst",
+      "Reporting Analyst"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Business Analytics and Artificial Intelligence?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Business Analytics and Artificial Intelligence?",
+        "a": "Deliver an ops dashboard and an insight brief a manager can use. Capstone work includes Operations KPI Dashboard, Weekly Insight Brief, Demand Snapshot."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "marketing-analytics-and-ai",
+    "schoolSlug": "management",
+    "title": "Marketing Analytics and AI",
+    "summary": "Measure campaigns, attribution, and customer response with analytics and AI assists.",
+    "outcome": "Build a marketing performance dashboard and a test readout.",
+    "tools": [
+      "SQL",
+      "Google Analytics",
+      "Power BI",
+      "Excel",
+      "Python"
+    ],
+    "modules": [
+      {
+        "title": "Marketing metrics",
+        "topics": [
+          "Customer acquisition cost",
+          "Return on advertising spend",
+          "Conversion tracking and drop-off",
+          "Retention and repeat behaviour"
+        ]
+      },
+      {
+        "title": "Tracking setup",
+        "topics": [
+          "UTM campaign tracking",
+          "Events",
+          "Marketing and conversion funnels"
+        ]
+      },
+      {
+        "title": "SQL for marketers",
+        "topics": [
+          "Cohorts",
+          "Campaign tables",
+          "Joins"
+        ]
+      },
+      {
+        "title": "Dashboards",
+        "topics": [
+          "Channel mix",
+          "Creative performance"
+        ]
+      },
+      {
+        "title": "Experimentation",
+        "topics": [
+          "A/B tests",
+          "Holdouts",
+          "Readouts"
+        ]
+      },
+      {
+        "title": "AI for insights",
+        "topics": [
+          "Comment themes",
+          "Draft reports",
+          "Human review of AI output"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Performance pack",
+          "Recommendation"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Channel Mix Dashboard",
+        "problem": "Show which channels actually produce qualified leads.",
+        "tools": [
+          "Power BI",
+          "SQL"
+        ],
+        "outcome": "A weekly marketing dashboard."
+      },
+      {
+        "title": "Campaign Test Readout",
+        "problem": "Decide whether a creative test should scale.",
+        "tools": [
+          "Excel",
+          "Analytics"
+        ],
+        "outcome": "A test note with caveats."
+      },
+      {
+        "title": "Customer Cohort View",
+        "problem": "See which acquisition months retain better.",
+        "tools": [
+          "SQL",
+          "Power BI"
+        ],
+        "outcome": "A cohort chart and commentary."
+      }
+    ],
+    "careerRoles": [
+      "Marketing Analyst",
+      "Growth Analyst",
+      "CRM Analyst",
+      "Performance Analyst"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Marketing Analytics and AI?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Marketing Analytics and AI?",
+        "a": "Build a marketing performance dashboard and a test readout. Capstone work includes Channel Mix Dashboard, Campaign Test Readout, Customer Cohort View."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "sports-management-and-analytics",
+    "schoolSlug": "management",
+    "title": "Sports Management and Analytics",
+    "summary": "Combine sports operations, fan engagement, and performance data for club and event roles.",
+    "outcome": "Present a match or event analytics pack with an operations recommendation.",
+    "tools": [
+      "Excel",
+      "SQL",
+      "Power BI",
+      "Python basics"
+    ],
+    "modules": [
+      {
+        "title": "Sports business",
+        "topics": [
+          "Club operations and commercial model",
+          "League structures and competition formats",
+          "Revenue streams and commercial mix",
+          "Stakeholder mapping and communication"
+        ]
+      },
+      {
+        "title": "Event operations",
+        "topics": [
+          "Scheduling",
+          "Vendors",
+          "Fan experience"
+        ]
+      },
+      {
+        "title": "Performance data",
+        "topics": [
+          "Match stats",
+          "Player load",
+          "Simple models"
+        ]
+      },
+      {
+        "title": "Fan and ticketing analytics",
+        "topics": [
+          "Attendance",
+          "Pricing",
+          "Campaigns"
+        ]
+      },
+      {
+        "title": "Dashboards",
+        "topics": [
+          "Match reports",
+          "Season views"
+        ]
+      },
+      {
+        "title": "Sponsorship cases",
+        "topics": [
+          "Inventory",
+          "Findings reporting",
+          "Renewal notes"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Club or event pack",
+          "Presentation"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Match Performance Report",
+        "problem": "Turn box-score data into a coach-friendly readout.",
+        "tools": [
+          "Excel",
+          "Power BI"
+        ],
+        "outcome": "A match report with three actions."
+      },
+      {
+        "title": "Ticket Demand Snapshot",
+        "problem": "See which fixtures and price bands fill seats.",
+        "tools": [
+          "SQL",
+          "Power BI"
+        ],
+        "outcome": "A demand dashboard."
+      },
+      {
+        "title": "Event Operations Plan",
+        "problem": "Coordinate a campus tournament with vendors and volunteers.",
+        "tools": [
+          "Sheets",
+          "Checklist"
+        ],
+        "outcome": "An operations runbook."
+      }
+    ],
+    "careerRoles": [
+      "Sports Analyst",
+      "Sports Operations Executive",
+      "Event Coordinator",
+      "Fan Engagement Associate"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Sports Management and Analytics?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Sports Management and Analytics?",
+        "a": "Present a match or event analytics pack with an operations recommendation. Capstone work includes Match Performance Report, Ticket Demand Snapshot, Event Operations Plan."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "product-management-and-analytics",
+    "schoolSlug": "management",
+    "title": "Product Management and Analytics",
+    "summary": "Frame product problems, read metrics, and write clear delivery plans.",
+    "outcome": "Ship a product brief with metrics, stories, and a launch checklist.",
+    "tools": [
+      "SQL",
+      "Analytics",
+      "Figma basics",
+      "Roadmapping"
+    ],
+    "modules": [
+      {
+        "title": "Product discovery",
+        "topics": [
+          "User research and jobs to be done",
+          "Problem framing and opportunity sizing",
+          "Outcome metrics and success criteria"
+        ]
+      },
+      {
+        "title": "Delivery",
+        "topics": [
+          "User stories and acceptance criteria",
+          "Backlog prioritisation methods",
+          "Launch planning and measurement"
+        ]
+      },
+      {
+        "title": "Analytics",
+        "topics": [
+          "Marketing and conversion funnels",
+          "Retention and repeat behaviour",
+          "Readouts"
+        ]
+      },
+      {
+        "title": "Experimentation",
+        "topics": [
+          "Hypotheses",
+          "Tests",
+          "Decisions"
+        ]
+      },
+      {
+        "title": "Stakeholder communication",
+        "topics": [
+          "Stakeholder briefs",
+          "Roadmaps",
+          "Reviews"
+        ]
+      },
+      {
+        "title": "Go-to-market notes",
+        "topics": [
+          "Positioning",
+          "Enablement",
+          "Feedback capture and iteration"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Product brief",
+          "Metric plan"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Feature Brief with Metrics",
+        "problem": "Define a feature, success metric, and rollout risk.",
+        "tools": [
+          "Docs",
+          "Analytics"
+        ],
+        "outcome": "A brief a squad can estimate."
+      },
+      {
+        "title": "Funnel Diagnosis",
+        "problem": "Find where users drop and propose one fix.",
+        "tools": [
+          "SQL",
+          "Analytics"
+        ],
+        "outcome": "A funnel readout."
+      },
+      {
+        "title": "Launch Checklist",
+        "problem": "Coordinate design, support, and analytics before release.",
+        "tools": [
+          "Roadmap",
+          "Docs"
+        ],
+        "outcome": "A launch pack."
+      }
+    ],
+    "careerRoles": [
+      "Associate Product Manager",
+      "Product Analyst",
+      "Business Analyst"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Product Management and Analytics?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Product Management and Analytics?",
+        "a": "Ship a product brief with metrics, stories, and a launch checklist. Capstone work includes Feature Brief with Metrics, Funnel Diagnosis, Launch Checklist."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "international-business-and-economics",
+    "schoolSlug": "management",
+    "title": "International Business and Economics",
+    "summary": "Read trade, markets, and cross-border operations with an economics lens.",
+    "outcome": "Write a country or market brief with risks, costs, and a recommended entry path.",
+    "tools": [
+      "Excel",
+      "Trade data",
+      "Power BI",
+      "Research notes"
+    ],
+    "modules": [
+      {
+        "title": "Economics for business",
+        "topics": [
+          "Demand, pricing, and market response",
+          "Cost structures and margins",
+          "Market structure and competition",
+          "Policy, regulation, and business impact"
+        ]
+      },
+      {
+        "title": "Global trade",
+        "topics": [
+          "Tariffs, duties, and trade barriers",
+          "Cross-border logistics and lead times",
+          "Incoterms intro"
+        ]
+      },
+      {
+        "title": "Market entry",
+        "topics": [
+          "Modes",
+          "Partners",
+          "Country and market-entry risk"
+        ]
+      },
+      {
+        "title": "Cross-border finance",
+        "topics": [
+          "FX basics",
+          "Pricing",
+          "Payment risk"
+        ]
+      },
+      {
+        "title": "Country analysis",
+        "topics": [
+          "PEST notes",
+          "Competitors",
+          "Demand, pricing, and market response"
+        ]
+      },
+      {
+        "title": "Operations abroad",
+        "topics": [
+          "Supply",
+          "Compliance awareness",
+          "Teams"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Market brief",
+          "Presentation"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Market Entry Brief",
+        "problem": "Assess whether a Chennai firm should sell into a second country.",
+        "tools": [
+          "Excel",
+          "Research"
+        ],
+        "outcome": "A brief with risks and next steps."
+      },
+      {
+        "title": "FX Pricing Case",
+        "problem": "Show how currency moves change landed cost.",
+        "tools": [
+          "Excel"
+        ],
+        "outcome": "A pricing scenario sheet."
+      },
+      {
+        "title": "Trade Dashboard",
+        "problem": "Track shipment delays and duty impact.",
+        "tools": [
+          "Power BI"
+        ],
+        "outcome": "A simple trade dashboard."
+      }
+    ],
+    "careerRoles": [
+      "International Business Associate",
+      "Trade Analyst",
+      "Export Executive",
+      "Market Research Associate"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join International Business and Economics?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in International Business and Economics?",
+        "a": "Write a country or market brief with risks, costs, and a recommended entry path. Capstone work includes Market Entry Brief, FX Pricing Case, Trade Dashboard."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": true,
+    "duration": "4–10 Months",
+    "slug": "investment-banking-and-financial-analytics",
+    "schoolSlug": "finance",
+    "title": "Investment Banking and Financial Analytics",
+    "summary": "Learn deal support, valuation, and financial analysis used in banking and corporate finance teams.",
+    "outcome": "Build a valuation pack with statements, comps, and a short investment note.",
+    "tools": [
+      "Excel",
+      "PowerPoint",
+      "Financial modelling",
+      "Power BI"
+    ],
+    "modules": [
+      {
+        "title": "Accounting foundations",
+        "topics": [
+          "Financial statement reading",
+          "How the three statements connect",
+          "Quality of earnings"
+        ]
+      },
+      {
+        "title": "Financial analysis",
+        "topics": [
+          "Profitability, liquidity, and leverage ratios",
+          "Trend reading and commentary",
+          "Peer comparison"
+        ]
+      },
+      {
+        "title": "Valuation methods",
+        "topics": [
+          "Discounted cash flow valuation",
+          "Trading comps",
+          "Transaction comps"
+        ]
+      },
+      {
+        "title": "Deal process",
+        "topics": [
+          "Pitch support",
+          "Confidential information memoranda",
+          "Data rooms"
+        ]
+      },
+      {
+        "title": "Modelling labs",
+        "topics": [
+          "Three-statement model",
+          "Scenarios",
+          "Balance checks and error flags"
+        ]
+      },
+      {
+        "title": "Markets and products",
+        "topics": [
+          "Equity",
+          "Debt",
+          "M&A overview"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Valuation pack",
+          "Presentation"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Three-Statement Model",
+        "problem": "Forecast a sample company with linked statements.",
+        "tools": [
+          "Excel"
+        ],
+        "outcome": "A working model with checks."
+      },
+      {
+        "title": "Comparable Company Pack",
+        "problem": "Value a firm against listed peers.",
+        "tools": [
+          "Excel",
+          "Research"
+        ],
+        "outcome": "A comps sheet and football-field chart."
+      },
+      {
+        "title": "Investment Note",
+        "problem": "Recommend whether a sample deal deserves a closer look.",
+        "tools": [
+          "Excel",
+          "Slides"
+        ],
+        "outcome": "A two-page note."
+      }
+    ],
+    "careerRoles": [
+      "Investment Banking Analyst",
+      "Financial Analyst",
+      "Valuation Associate",
+      "Corporate Finance Executive"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Investment Banking and Financial Analytics?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Investment Banking and Financial Analytics?",
+        "a": "Build a valuation pack with statements, comps, and a short investment note. Capstone work includes Three-Statement Model, Comparable Company Pack, Investment Note."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "equity-research-and-valuation-analytics",
+    "schoolSlug": "finance",
+    "title": "Equity Research and Valuation Analytics",
+    "summary": "Read companies, build forecasts, and write research notes with a clear recommendation.",
+    "outcome": "Publish a sample equity note with model, thesis, and risks.",
+    "tools": [
+      "Excel",
+      "Financial statements",
+      "Power BI",
+      "Research databases"
+    ],
+    "modules": [
+      {
+        "title": "Equity markets",
+        "topics": [
+          "Equity instruments and market structure",
+          "Market indices and benchmarks",
+          "Market participants and their roles"
+        ]
+      },
+      {
+        "title": "Industry analysis",
+        "topics": [
+          "Industry value drivers",
+          "Competitive intensity and positioning",
+          "Regulatory constraints and disclosures"
+        ]
+      },
+      {
+        "title": "Company analysis",
+        "topics": [
+          "Business model",
+          "Competitive advantage and durability",
+          "Management notes"
+        ]
+      },
+      {
+        "title": "Forecasting",
+        "topics": [
+          "Revenue forecasts and drivers",
+          "Margins",
+          "Cash flow"
+        ]
+      },
+      {
+        "title": "Valuation",
+        "topics": [
+          "Discounted cash flow valuation",
+          "Trading and transaction multiples",
+          "Sensitivity"
+        ]
+      },
+      {
+        "title": "Research writing",
+        "topics": [
+          "Thesis",
+          "Risks",
+          "Notes and disclosure requirements"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Equity note",
+          "Mentor review and critique"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Initiation Note",
+        "problem": "Cover a listed company with a clear thesis.",
+        "tools": [
+          "Excel",
+          "Docs"
+        ],
+        "outcome": "A research note with valuation."
+      },
+      {
+        "title": "Earnings Preview",
+        "problem": "Set expectations before a results date.",
+        "tools": [
+          "Excel"
+        ],
+        "outcome": "A preview with key watch-items."
+      },
+      {
+        "title": "Sector Dashboard",
+        "problem": "Compare peers on growth, margin, and valuation.",
+        "tools": [
+          "Power BI"
+        ],
+        "outcome": "A sector dashboard."
+      }
+    ],
+    "careerRoles": [
+      "Equity Research Associate",
+      "Research Analyst",
+      "Valuation Analyst"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Equity Research and Valuation Analytics?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Equity Research and Valuation Analytics?",
+        "a": "Publish a sample equity note with model, thesis, and risks. Capstone work includes Initiation Note, Earnings Preview, Sector Dashboard."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "financial-modeling-and-business-analytics",
+    "schoolSlug": "finance",
+    "title": "Financial Modeling and Business Analytics",
+    "summary": "Build decision models that connect operating drivers to cash, valuation, and scenarios.",
+    "outcome": "Deliver a driver-based model and a management dashboard.",
+    "tools": [
+      "Excel",
+      "Power BI",
+      "SQL",
+      "Python basics"
+    ],
+    "modules": [
+      {
+        "title": "Modelling standards",
+        "topics": [
+          "Model structure and sheet design",
+          "Modelling formatting standards",
+          "Balance checks and error flags"
+        ]
+      },
+      {
+        "title": "Driver-based forecasts",
+        "topics": [
+          "Volume drivers and capacity",
+          "Price, mix, and discounting",
+          "Cost build-up and operating leverage"
+        ]
+      },
+      {
+        "title": "Three-statement models",
+        "topics": [
+          "Profit and loss statement structure",
+          "Balance sheet",
+          "Cash flow"
+        ]
+      },
+      {
+        "title": "Scenarios and sensitivity",
+        "topics": [
+          "Cases",
+          "Tornado",
+          "Break-even"
+        ]
+      },
+      {
+        "title": "Business analytics",
+        "topics": [
+          "KPI design and performance tracking",
+          "Variance analysis and commentary",
+          "Dashboards"
+        ]
+      },
+      {
+        "title": "Presentation",
+        "topics": [
+          "Output schedules and dashboards",
+          "Commentary",
+          "Model risks and caveats"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Decision model",
+          "Mentor review and critique"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Driver-Based Forecast",
+        "problem": "Link operating assumptions to cash.",
+        "tools": [
+          "Excel"
+        ],
+        "outcome": "A model with scenario toggles."
+      },
+      {
+        "title": "Variance Dashboard",
+        "problem": "Explain budget vs actual for a business unit.",
+        "tools": [
+          "Power BI"
+        ],
+        "outcome": "A monthly dashboard."
+      },
+      {
+        "title": "Investment Case",
+        "problem": "Test whether a capex project clears a hurdle rate.",
+        "tools": [
+          "Excel"
+        ],
+        "outcome": "An NPV/IRR note."
+      }
+    ],
+    "careerRoles": [
+      "Financial Analyst",
+      "FP&A Associate",
+      "Business Analyst",
+      "Modelling Analyst"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Financial Modeling and Business Analytics?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Financial Modeling and Business Analytics?",
+        "a": "Deliver a driver-based model and a management dashboard. Capstone work includes Driver-Based Forecast, Variance Dashboard, Investment Case."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "chartered-financial-analyst-cfa",
+    "schoolSlug": "finance",
+    "title": "Chartered Financial Analyst (CFA) Preparation",
+    "summary": "Exam-oriented preparation covering ethics, quantitative methods, and core investment topics.",
+    "outcome": "Complete topic labs and a mock review plan for CFA-style questions.",
+    "tools": [
+      "CFA curriculum maps",
+      "Excel",
+      "Calculator workflow"
+    ],
+    "modules": [
+      {
+        "title": "Ethics and professional standards",
+        "topics": [
+          "Code of ethics and professional conduct",
+          "Professional standards and case application",
+          "Case practice"
+        ]
+      },
+      {
+        "title": "Quantitative methods",
+        "topics": [
+          "Holding-period and annualised returns",
+          "Descriptive statistics for finance",
+          "Hypothesis tests"
+        ]
+      },
+      {
+        "title": "Economics",
+        "topics": [
+          "Microeconomics for investment decisions",
+          "Macroeconomics and market cycles",
+          "Foreign exchange markets and risk"
+        ]
+      },
+      {
+        "title": "Financial reporting",
+        "topics": [
+          "Financial statement reading",
+          "Data quality checks",
+          "Analysis prompts and checks"
+        ]
+      },
+      {
+        "title": "Corporate issuers and equity",
+        "topics": [
+          "Risk governance and accountability",
+          "Valuation intro"
+        ]
+      },
+      {
+        "title": "Fixed income and derivatives",
+        "topics": [
+          "Bonds",
+          "Yields",
+          "Payoffs"
+        ]
+      },
+      {
+        "title": "Portfolio and alternatives",
+        "topics": [
+          "Portfolio risk and diversification",
+          "Allocation",
+          "Alts overview"
+        ]
+      },
+      {
+        "title": "Exam practice",
+        "topics": [
+          "Mocks",
+          "Weak-area plan",
+          "Mentor review and critique"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Ethics Case File",
+        "problem": "Apply standards to realistic workplace situations.",
+        "tools": [
+          "Case notes"
+        ],
+        "outcome": "A written case pack."
+      },
+      {
+        "title": "Equity Valuation Lab",
+        "problem": "Value a sample issuer with two methods.",
+        "tools": [
+          "Excel"
+        ],
+        "outcome": "A valuation worksheet."
+      },
+      {
+        "title": "Mock Review Plan",
+        "problem": "Turn weak topics into a weekly study schedule.",
+        "tools": [
+          "Tracker"
+        ],
+        "outcome": "A revision plan."
+      }
+    ],
+    "careerRoles": [
+      "Investment Analyst",
+      "Research Associate",
+      "Portfolio Support Analyst"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Chartered Financial Analyst (CFA) Preparation?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "Does NexCraft Academy issue the official credential?",
+        "a": "No. NexCraft Academy provides exam-oriented training. CFA Institute awards the CFA charter after its own exams and requirements."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "financial-risk-manager-frm",
+    "schoolSlug": "finance",
+    "title": "Financial Risk Manager (FRM) Preparation",
+    "summary": "Exam-oriented preparation in market, credit, operational, and liquidity risk.",
+    "outcome": "Complete risk labs and a mock review plan for FRM-style questions.",
+    "tools": [
+      "Excel",
+      "Risk notes",
+      "Calculator workflow"
+    ],
+    "modules": [
+      {
+        "title": "Risk foundations",
+        "topics": [
+          "Types of risk",
+          "Risk governance and accountability",
+          "Capital, liquidity, and buffers"
+        ]
+      },
+      {
+        "title": "Quantitative analysis",
+        "topics": [
+          "Probability distributions used in risk",
+          "Value at Risk introduction and limits",
+          "Stress testing and scenario shocks"
+        ]
+      },
+      {
+        "title": "Market risk",
+        "topics": [
+          "Market risk factors",
+          "Sensitivities and hedge ratios",
+          "Risk limits and escalation"
+        ]
+      },
+      {
+        "title": "Credit risk",
+        "topics": [
+          "Default",
+          "Exposure triangle and metering",
+          "Mitigants"
+        ]
+      },
+      {
+        "title": "Operational risk",
+        "topics": [
+          "Events",
+          "Animator controls and constraints",
+          "Findings reporting"
+        ]
+      },
+      {
+        "title": "Liquidity and treasury",
+        "topics": [
+          "Funding",
+          "Gaps",
+          "Contingency"
+        ]
+      },
+      {
+        "title": "Investment risk",
+        "topics": [
+          "Portfolio risk",
+          "Hedges"
+        ]
+      },
+      {
+        "title": "Exam practice",
+        "topics": [
+          "Mocks",
+          "Weak-area plan"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "VaR Lab",
+        "problem": "Estimate market risk for a sample book.",
+        "tools": [
+          "Excel"
+        ],
+        "outcome": "A VaR note with limits."
+      },
+      {
+        "title": "Credit Scorecard Sketch",
+        "problem": "Rank sample borrowers with simple factors.",
+        "tools": [
+          "Excel"
+        ],
+        "outcome": "A scorecard and commentary."
+      },
+      {
+        "title": "Risk Dashboard",
+        "problem": "Show limit usage and exceptions.",
+        "tools": [
+          "Power BI"
+        ],
+        "outcome": "A risk dashboard."
+      }
+    ],
+    "careerRoles": [
+      "Risk Analyst",
+      "Credit Analyst",
+      "Market Risk Associate"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Financial Risk Manager (FRM) Preparation?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "Does NexCraft Academy issue the official credential?",
+        "a": "No. NexCraft Academy provides exam-oriented training. GARP awards the FRM credential after its own exams and requirements."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "certified-public-accountant-us-cpa",
+    "schoolSlug": "finance",
+    "title": "Certified Public Accountant (US CPA) Preparation",
+    "summary": "Exam-oriented preparation in audit, financial accounting, regulation, and business topics.",
+    "outcome": "Complete accounting labs and a CPA-style practice plan.",
+    "tools": [
+      "Accounting worksheets",
+      "Excel",
+      "Practice banks"
+    ],
+    "modules": [
+      {
+        "title": "Financial accounting",
+        "topics": [
+          "Financial statement reading",
+          "Revenue recognition basics",
+          "Asset measurement and impairment"
+        ]
+      },
+      {
+        "title": "Audit and attestation",
+        "topics": [
+          "Evidence handling",
+          "Audit risk and materiality",
+          "Audit reports and opinions"
+        ]
+      },
+      {
+        "title": "Regulation",
+        "topics": [
+          "Tax basics",
+          "Business law intro"
+        ]
+      },
+      {
+        "title": "Business environment",
+        "topics": [
+          "Internal control frameworks",
+          "Business economics for accountants",
+          "IT controls"
+        ]
+      },
+      {
+        "title": "Reporting labs",
+        "topics": [
+          "Period-end adjustments",
+          "Notes and disclosure requirements"
+        ]
+      },
+      {
+        "title": "Ethics",
+        "topics": [
+          "Independence and objectivity",
+          "Professional duties"
+        ]
+      },
+      {
+        "title": "Exam practice",
+        "topics": [
+          "Multiple-choice exam practice",
+          "Task-based simulations"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Close Checklist",
+        "problem": "Prepare a month-end close pack for a sample firm.",
+        "tools": [
+          "Excel"
+        ],
+        "outcome": "A close checklist and reconciliations."
+      },
+      {
+        "title": "Audit Workpaper",
+        "problem": "Document a simple substantive test.",
+        "tools": [
+          "Workpapers"
+        ],
+        "outcome": "A sample workpaper."
+      },
+      {
+        "title": "Practice Plan",
+        "problem": "Map weak CPA topics to a weekly schedule.",
+        "tools": [
+          "Tracker"
+        ],
+        "outcome": "A revision plan."
+      }
+    ],
+    "careerRoles": [
+      "Audit Associate",
+      "Accounting Analyst",
+      "Financial Reporting Associate"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Certified Public Accountant (US CPA) Preparation?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "Does NexCraft Academy issue the official credential?",
+        "a": "No. NexCraft Academy provides exam-oriented training. US state boards and NASBA administer CPA licensure."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "certified-management-accountant-cma",
+    "schoolSlug": "finance",
+    "title": "Certified Management Accountant (CMA) Preparation",
+    "summary": "Exam-oriented preparation in management accounting, planning, performance, and decision analysis.",
+    "outcome": "Complete costing labs and a CMA-style practice plan.",
+    "tools": [
+      "Excel",
+      "Costing sheets",
+      "Practice banks"
+    ],
+    "modules": [
+      {
+        "title": "Management accounting",
+        "topics": [
+          "Cost behaviour",
+          "Job and process costing"
+        ]
+      },
+      {
+        "title": "Planning and budgeting",
+        "topics": [
+          "Operating and cash budgets",
+          "Rolling forecasts and updates",
+          "Variance analysis and commentary"
+        ]
+      },
+      {
+        "title": "Performance management",
+        "topics": [
+          "KPI design and performance tracking",
+          "Responsibility centres"
+        ]
+      },
+      {
+        "title": "Cost management",
+        "topics": [
+          "Activity-based costing methods",
+          "Lean notes",
+          "Quality cost"
+        ]
+      },
+      {
+        "title": "Decision analysis",
+        "topics": [
+          "Make vs buy",
+          "Pricing",
+          "Cost-volume-profit analysis"
+        ]
+      },
+      {
+        "title": "Ethics and controls",
+        "topics": [
+          "IMA standards",
+          "Internal controls"
+        ]
+      },
+      {
+        "title": "Exam practice",
+        "topics": [
+          "Multiple-choice exam practice",
+          "Essays",
+          "Mentor review and critique"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Costing Case",
+        "problem": "Compare product costs under two methods.",
+        "tools": [
+          "Excel"
+        ],
+        "outcome": "A costing workbook."
+      },
+      {
+        "title": "Budget Pack",
+        "problem": "Build an operating budget with variance notes.",
+        "tools": [
+          "Excel"
+        ],
+        "outcome": "A budget pack."
+      },
+      {
+        "title": "Decision Memo",
+        "problem": "Recommend a make-or-buy choice with numbers.",
+        "tools": [
+          "Excel",
+          "Docs"
+        ],
+        "outcome": "A decision memo."
+      }
+    ],
+    "careerRoles": [
+      "Management Accountant",
+      "Cost Analyst",
+      "FP&A Associate"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Certified Management Accountant (CMA) Preparation?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "Does NexCraft Academy issue the official credential?",
+        "a": "No. NexCraft Academy provides exam-oriented training. IMA awards the CMA credential after its own exams and requirements."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": true,
+    "duration": "4–10 Months",
+    "slug": "integrated-2d-3d-animation-and-vfx",
+    "schoolSlug": "animation-design",
+    "title": "Integrated 2D 3D Animation and VFX",
+    "summary": "Move from drawing and timing to 3D animation, compositing, and a showreel.",
+    "outcome": "Deliver a short integrated sequence with 2D, 3D, and VFX shots.",
+    "tools": [
+      "Photoshop",
+      "Animate",
+      "Blender",
+      "After Effects",
+      "Premiere Pro"
+    ],
+    "modules": [
+      {
+        "title": "Drawing and design",
+        "topics": [
+          "Form, proportion, and gesture drawing",
+          "Perspective and spatial drawing",
+          "Storyboards and shot planning"
+        ]
+      },
+      {
+        "title": "2D animation",
+        "topics": [
+          "Timing, spacing, and weight",
+          "Walk cycles",
+          "Lip sync"
+        ]
+      },
+      {
+        "title": "3D foundations",
+        "topics": [
+          "3D modelling foundations",
+          "UV unwrapping and texture space",
+          "Lighting"
+        ]
+      },
+      {
+        "title": "3D animation",
+        "topics": [
+          "Rig basics",
+          "Acting",
+          "Cameras"
+        ]
+      },
+      {
+        "title": "VFX and compositing",
+        "topics": [
+          "Keys",
+          "Tracking",
+          "Integration"
+        ]
+      },
+      {
+        "title": "Editing and sound",
+        "topics": [
+          "Edit cuts, pacing, and continuity",
+          "Temp audio",
+          "Export"
+        ]
+      },
+      {
+        "title": "Showreel",
+        "topics": [
+          "Shot selection",
+          "Presentation"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "2D Acting Shot",
+        "problem": "Animate a short character beat with clear timing.",
+        "tools": [
+          "Animate"
+        ],
+        "outcome": "A finished 2D shot."
+      },
+      {
+        "title": "3D Product Turntable",
+        "problem": "Light and animate a simple product.",
+        "tools": [
+          "Blender"
+        ],
+        "outcome": "A turntable render."
+      },
+      {
+        "title": "VFX Composite",
+        "problem": "Place a CG element into live footage.",
+        "tools": [
+          "After Effects"
+        ],
+        "outcome": "A composited shot."
+      }
+    ],
+    "careerRoles": [
+      "Animator",
+      "VFX Artist",
+      "Motion Designer",
+      "Storyboard Artist"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Integrated 2D 3D Animation and VFX?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Integrated 2D 3D Animation and VFX?",
+        "a": "Deliver a short integrated sequence with 2D, 3D, and VFX shots. Capstone work includes 2D Acting Shot, 3D Product Turntable, VFX Composite."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "graphic-design-video-editing-and-2d-animation",
+    "schoolSlug": "animation-design",
+    "title": "Graphic Design, Video Editing and 2D Animation",
+    "summary": "Build visual systems, edit video, and animate simple 2D sequences for brand work.",
+    "outcome": "Ship a brand kit, a short edit, and a 2D sting.",
+    "tools": [
+      "Illustrator",
+      "Photoshop",
+      "Premiere Pro",
+      "After Effects"
+    ],
+    "modules": [
+      {
+        "title": "Design foundations",
+        "topics": [
+          "Layout, hierarchy, and composition",
+          "Typography and type pairing",
+          "Colour systems and contrast",
+          "Grid systems and alignment"
+        ]
+      },
+      {
+        "title": "Brand systems",
+        "topics": [
+          "Logo construction and usage",
+          "Brand guideline documents",
+          "Brand asset libraries"
+        ]
+      },
+      {
+        "title": "Video editing",
+        "topics": [
+          "Edit cuts, pacing, and continuity",
+          "Pacing and rhythm in the cut",
+          "Audio"
+        ]
+      },
+      {
+        "title": "Motion basics",
+        "topics": [
+          "Keyframes",
+          "Titles",
+          "Transitions"
+        ]
+      },
+      {
+        "title": "2D animation",
+        "topics": [
+          "Shape animation",
+          "Character basics"
+        ]
+      },
+      {
+        "title": "Delivery",
+        "topics": [
+          "Formats",
+          "Specs",
+          "Client handover and file packaging"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Campaign pack",
+          "Mentor review and critique"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Brand Starter Kit",
+        "problem": "Create a small identity for a campus brand.",
+        "tools": [
+          "Illustrator"
+        ],
+        "outcome": "A logo and guideline sheet."
+      },
+      {
+        "title": "Social Edit",
+        "problem": "Cut a 30-second promo from raw clips.",
+        "tools": [
+          "Premiere Pro"
+        ],
+        "outcome": "A finished edit."
+      },
+      {
+        "title": "2D Sting",
+        "problem": "Animate a short logo or title sting.",
+        "tools": [
+          "After Effects"
+        ],
+        "outcome": "A motion sting."
+      }
+    ],
+    "careerRoles": [
+      "Graphic Designer",
+      "Video Editor",
+      "Motion Designer",
+      "Content Designer"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Graphic Design, Video Editing and 2D Animation?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Graphic Design, Video Editing and 2D Animation?",
+        "a": "Ship a brand kit, a short edit, and a 2D sting. Capstone work includes Brand Starter Kit, Social Edit, 2D Sting."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "3d-animation-and-vfx",
+    "schoolSlug": "animation-design",
+    "title": "3D Animation and VFX",
+    "summary": "Model, animate, light, and composite 3D shots for film and product work.",
+    "outcome": "Complete a short 3D sequence with lighting and a VFX composite.",
+    "tools": [
+      "Blender",
+      "Maya basics",
+      "After Effects",
+      "Nuke intro"
+    ],
+    "modules": [
+      {
+        "title": "3D modelling",
+        "topics": [
+          "Clean topology for animation",
+          "Hard surface",
+          "Organic intro"
+        ]
+      },
+      {
+        "title": "UVs and texturing",
+        "topics": [
+          "Unwrap",
+          "Materials, shaders, and look",
+          "Lookdev"
+        ]
+      },
+      {
+        "title": "Rigging basics",
+        "topics": [
+          "Joint placement and orientation",
+          "Animator controls and constraints",
+          "Skin"
+        ]
+      },
+      {
+        "title": "Animation",
+        "topics": [
+          "Blocking",
+          "Spline",
+          "Acting"
+        ]
+      },
+      {
+        "title": "Lighting and rendering",
+        "topics": [
+          "Lights",
+          "Cameras",
+          "Passes"
+        ]
+      },
+      {
+        "title": "VFX compositing",
+        "topics": [
+          "Keys",
+          "Integration",
+          "Grade"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Sequence",
+          "Showreel cut"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Hard-Surface Prop",
+        "problem": "Model and texture a production-ready prop.",
+        "tools": [
+          "Blender"
+        ],
+        "outcome": "A rendered prop turntable."
+      },
+      {
+        "title": "Character Acting Shot",
+        "problem": "Animate a short performance.",
+        "tools": [
+          "Blender"
+        ],
+        "outcome": "A finished animation shot."
+      },
+      {
+        "title": "CG Integration",
+        "problem": "Composite a CG object into a plate.",
+        "tools": [
+          "After Effects"
+        ],
+        "outcome": "A VFX shot."
+      }
+    ],
+    "careerRoles": [
+      "3D Animator",
+      "Lighting Artist",
+      "VFX Compositor",
+      "Lookdev Artist"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join 3D Animation and VFX?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in 3D Animation and VFX?",
+        "a": "Complete a short 3D sequence with lighting and a VFX composite. Capstone work includes Hard-Surface Prop, Character Acting Shot, CG Integration."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "game-design-and-development",
+    "schoolSlug": "animation-design",
+    "title": "Game Design and Development",
+    "summary": "Design playable loops and build a small game with art, logic, and testing.",
+    "outcome": "Ship a playable prototype with a design document and a short trailer.",
+    "tools": [
+      "Unity",
+      "C#",
+      "Blender",
+      "Photoshop"
+    ],
+    "modules": [
+      {
+        "title": "Game design",
+        "topics": [
+          "Core gameplay loops",
+          "Mechanics, rules, and feedback",
+          "Level beats"
+        ]
+      },
+      {
+        "title": "Unity foundations",
+        "topics": [
+          "Unity scenes and hierarchy",
+          "Prefabs and reusable objects",
+          "Player input handling"
+        ]
+      },
+      {
+        "title": "C# gameplay",
+        "topics": [
+          "C# gameplay scripts",
+          "Component state and data flow",
+          "Collisions"
+        ]
+      },
+      {
+        "title": "Art pipeline",
+        "topics": [
+          "Sprites or low-poly",
+          "Interface layout and interaction states",
+          "Audio"
+        ]
+      },
+      {
+        "title": "Level design",
+        "topics": [
+          "Blockout",
+          "Pacing and rhythm in the cut",
+          "Feedback capture and iteration"
+        ]
+      },
+      {
+        "title": "Testing and polish",
+        "topics": [
+          "Playtests",
+          "Bugs",
+          "Balance"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Prototype",
+          "Trailer"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Playable Prototype",
+        "problem": "Prove a core loop in a small level.",
+        "tools": [
+          "Unity",
+          "C#"
+        ],
+        "outcome": "A playable build."
+      },
+      {
+        "title": "Design Document",
+        "problem": "Explain mechanics, audience, and scope.",
+        "tools": [
+          "Docs"
+        ],
+        "outcome": "A short GDD."
+      },
+      {
+        "title": "Game Trailer",
+        "problem": "Show the prototype in under a minute.",
+        "tools": [
+          "Premiere Pro"
+        ],
+        "outcome": "A trailer cut."
+      }
+    ],
+    "careerRoles": [
+      "Game Designer",
+      "Unity Developer",
+      "Level Designer",
+      "Gameplay Programmer"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Game Design and Development?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Game Design and Development?",
+        "a": "Ship a playable prototype with a design document and a short trailer. Capstone work includes Playable Prototype, Design Document, Game Trailer."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "vfx-film-making-and-motion-graphics",
+    "schoolSlug": "animation-design",
+    "title": "VFX, Film Making and Motion Graphics",
+    "summary": "Shoot, edit, composite, and design motion pieces for film and branded content.",
+    "outcome": "Deliver a short film sequence and a motion-graphics package.",
+    "tools": [
+      "Premiere Pro",
+      "After Effects",
+      "Camera workflow",
+      "DaVinci intro"
+    ],
+    "modules": [
+      {
+        "title": "Film language",
+        "topics": [
+          "Shot types and camera language",
+          "Continuity and screen direction",
+          "Coverage and shot lists"
+        ]
+      },
+      {
+        "title": "Production",
+        "topics": [
+          "Camera operation and framing",
+          "Lighting for mood and readability",
+          "Production sound capture"
+        ]
+      },
+      {
+        "title": "Editing",
+        "topics": [
+          "Assembly edit and selects",
+          "Pacing and rhythm in the cut",
+          "Audio"
+        ]
+      },
+      {
+        "title": "Motion graphics",
+        "topics": [
+          "Typography and type pairing",
+          "Shapes",
+          "Timing, spacing, and weight"
+        ]
+      },
+      {
+        "title": "VFX shots",
+        "topics": [
+          "Cleanup",
+          "Keys",
+          "Tracking"
+        ]
+      },
+      {
+        "title": "Colour and finish",
+        "topics": [
+          "Grade",
+          "Titles",
+          "Export"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Sequence",
+          "Package"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Short Scene",
+        "problem": "Shoot and edit a 60-second scene.",
+        "tools": [
+          "Camera",
+          "Premiere Pro"
+        ],
+        "outcome": "A finished scene."
+      },
+      {
+        "title": "Title Package",
+        "problem": "Design opening titles for a show.",
+        "tools": [
+          "After Effects"
+        ],
+        "outcome": "A motion title pack."
+      },
+      {
+        "title": "Cleanup Shot",
+        "problem": "Remove an unwanted object from a plate.",
+        "tools": [
+          "After Effects"
+        ],
+        "outcome": "A VFX cleanup shot."
+      }
+    ],
+    "careerRoles": [
+      "Video Editor",
+      "Motion Graphics Artist",
+      "VFX Artist",
+      "Assistant Director"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join VFX, Film Making and Motion Graphics?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in VFX, Film Making and Motion Graphics?",
+        "a": "Deliver a short film sequence and a motion-graphics package. Capstone work includes Short Scene, Title Package, Cleanup Shot."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "3d-architectural-visualization",
+    "schoolSlug": "animation-design",
+    "title": "3D Architectural Visualization",
+    "summary": "Model spaces, light interiors and exteriors, and present walkthroughs for design teams.",
+    "outcome": "Produce stills and a short walkthrough for a sample building.",
+    "tools": [
+      "SketchUp",
+      "3ds Max intro",
+      "V-Ray or Corona intro",
+      "Photoshop"
+    ],
+    "modules": [
+      {
+        "title": "Architectural drawing literacy",
+        "topics": [
+          "Reading architectural plans",
+          "Elevations and sections",
+          "Scale, units, and real-world measure"
+        ]
+      },
+      {
+        "title": "3D modelling",
+        "topics": [
+          "Massing models and volumes",
+          "Interior modelling and furnishing",
+          "Detailing and trim"
+        ]
+      },
+      {
+        "title": "Materials",
+        "topics": [
+          "Physically based materials and look development",
+          "Scale, units, and real-world measure",
+          "Wear"
+        ]
+      },
+      {
+        "title": "Lighting",
+        "topics": [
+          "Daylight",
+          "Interior",
+          "Mood"
+        ]
+      },
+      {
+        "title": "Cameras and stills",
+        "topics": [
+          "Composition",
+          "Render settings"
+        ]
+      },
+      {
+        "title": "Post-production",
+        "topics": [
+          "Grade",
+          "People",
+          "Sky"
+        ]
+      },
+      {
+        "title": "Walkthrough",
+        "topics": [
+          "Camera path",
+          "Edit"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Interior Still Set",
+        "problem": "Present a living space with two lighting moods.",
+        "tools": [
+          "SketchUp",
+          "Renderer"
+        ],
+        "outcome": "A still set."
+      },
+      {
+        "title": "Exterior Hero Shot",
+        "problem": "Show a building in context.",
+        "tools": [
+          "3D",
+          "Photoshop"
+        ],
+        "outcome": "A hero render."
+      },
+      {
+        "title": "Walkthrough Clip",
+        "problem": "Guide a viewer through the space.",
+        "tools": [
+          "Camera path",
+          "Premiere Pro"
+        ],
+        "outcome": "A short walkthrough."
+      }
+    ],
+    "careerRoles": [
+      "3D Visualiser",
+      "Architectural Assistant",
+      "Rendering Artist"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join 3D Architectural Visualization?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in 3D Architectural Visualization?",
+        "a": "Produce stills and a short walkthrough for a sample building. Capstone work includes Interior Still Set, Exterior Hero Shot, Walkthrough Clip."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "fashion-cad-and-analytics",
+    "schoolSlug": "animation-design",
+    "title": "Fashion CAD and Analytics",
+    "summary": "Draft, grade, and visualise garments, then read sales and fit data for collections.",
+    "outcome": "Deliver a small collection pack with CAD flats, a tech pack, and a sales snapshot.",
+    "tools": [
+      "Illustrator",
+      "CLO or CAD intro",
+      "Excel",
+      "Power BI"
+    ],
+    "modules": [
+      {
+        "title": "Fashion drawing and flats",
+        "topics": [
+          "Silhouette and garment proportion",
+          "Technical flats and callouts",
+          "Detailing and trim"
+        ]
+      },
+      {
+        "title": "CAD pattern basics",
+        "topics": [
+          "Pattern blocks and fit",
+          "Seam allowance and construction",
+          "Notches, grain, and markings"
+        ]
+      },
+      {
+        "title": "Grading and markers",
+        "topics": [
+          "Size charts and grading rules",
+          "Marker yield and fabric usage",
+          "Labels, titles, and annotations"
+        ]
+      },
+      {
+        "title": "Tech packs",
+        "topics": [
+          "Bills of materials and costing packs",
+          "Construction",
+          "Specs"
+        ]
+      },
+      {
+        "title": "3D garment preview",
+        "topics": [
+          "Avatar",
+          "Fit",
+          "Colourways"
+        ]
+      },
+      {
+        "title": "Fashion analytics",
+        "topics": [
+          "Sell-through",
+          "Returns, markdowns, and inventory turns",
+          "Size curves"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Collection pack",
+          "Mentor review and critique"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Tech Pack",
+        "problem": "Specify a garment so a sample room can make it.",
+        "tools": [
+          "Illustrator",
+          "Sheets"
+        ],
+        "outcome": "A tech pack."
+      },
+      {
+        "title": "CAD Flat Set",
+        "problem": "Draw a mini collection in consistent flats.",
+        "tools": [
+          "Illustrator"
+        ],
+        "outcome": "A flat set."
+      },
+      {
+        "title": "Sell-Through Dashboard",
+        "problem": "See which styles and sizes actually sell.",
+        "tools": [
+          "Power BI"
+        ],
+        "outcome": "A collection dashboard."
+      }
+    ],
+    "careerRoles": [
+      "Fashion CAD Artist",
+      "Technical Designer",
+      "Merchandising Analyst"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Fashion CAD and Analytics?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Fashion CAD and Analytics?",
+        "a": "Deliver a small collection pack with CAD flats, a tech pack, and a sales snapshot. Capstone work includes Tech Pack, CAD Flat Set, Sell-Through Dashboard."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "advertising-pr-and-corporate-communications",
+    "schoolSlug": "media-communications",
+    "title": "Advertising, PR and Corporate Communications",
+    "summary": "Plan campaigns, write for media, and handle brand communication with measurement.",
+    "outcome": "Deliver a campaign plan, a press kit, and a crisis note.",
+    "tools": [
+      "Docs",
+      "Canva",
+      "Media lists",
+      "Analytics"
+    ],
+    "modules": [
+      {
+        "title": "Communication foundations",
+        "topics": [
+          "Audience definition and insight",
+          "Message architecture",
+          "Channel choice and format"
+        ]
+      },
+      {
+        "title": "Advertising craft",
+        "topics": [
+          "Creative briefs",
+          "Concept routes and territories",
+          "Headline and body copy"
+        ]
+      },
+      {
+        "title": "Public relations",
+        "topics": [
+          "Media relations basics",
+          "Press releases and statements",
+          "Pitches"
+        ]
+      },
+      {
+        "title": "Corporate communications",
+        "topics": [
+          "Internal",
+          "Leadership",
+          "Issues"
+        ]
+      },
+      {
+        "title": "Digital and social",
+        "topics": [
+          "Calendars",
+          "Community",
+          "Listening"
+        ]
+      },
+      {
+        "title": "Measurement",
+        "topics": [
+          "Reach",
+          "Sentiment",
+          "Outcome metrics and success criteria"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Campaign",
+          "Kit"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Campaign Plan",
+        "problem": "Launch a product with a clear message and channel mix.",
+        "tools": [
+          "Docs",
+          "Canva"
+        ],
+        "outcome": "A campaign plan."
+      },
+      {
+        "title": "Press Kit",
+        "problem": "Prepare a release, fact sheet, and spokesperson notes.",
+        "tools": [
+          "Docs"
+        ],
+        "outcome": "A press kit."
+      },
+      {
+        "title": "Issue Response Note",
+        "problem": "Draft a holding statement for a service outage.",
+        "tools": [
+          "Docs"
+        ],
+        "outcome": "A crisis note."
+      }
+    ],
+    "careerRoles": [
+      "Account Executive",
+      "PR Executive",
+      "Corporate Communications Associate",
+      "Content Strategist"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Advertising, PR and Corporate Communications?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Advertising, PR and Corporate Communications?",
+        "a": "Deliver a campaign plan, a press kit, and a crisis note. Capstone work includes Campaign Plan, Press Kit, Issue Response Note."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "journalism",
+    "schoolSlug": "media-communications",
+    "title": "Journalism",
+    "summary": "Report, write, and package news across print, digital, and short video.",
+    "outcome": "Publish a reported story pack with sources, copy, and a short video cut.",
+    "tools": [
+      "Docs",
+      "Recorder",
+      "Premiere Pro",
+      "CMS basics"
+    ],
+    "modules": [
+      {
+        "title": "News values",
+        "topics": [
+          "News leads and story angles",
+          "Accuracy, verification, and corrections",
+          "Fairness and right of reply"
+        ]
+      },
+      {
+        "title": "Reporting",
+        "topics": [
+          "Source cultivation and protection",
+          "Interview technique",
+          "Note-taking and fact files"
+        ]
+      },
+      {
+        "title": "Writing",
+        "topics": [
+          "Hard news",
+          "Features",
+          "Explainers"
+        ]
+      },
+      {
+        "title": "Digital journalism",
+        "topics": [
+          "Headlines",
+          "Search engine optimisation fundamentals",
+          "Updates"
+        ]
+      },
+      {
+        "title": "Mobile and video",
+        "topics": [
+          "Shooting",
+          "Voiceover",
+          "Edit cuts, pacing, and continuity"
+        ]
+      },
+      {
+        "title": "Ethics and law awareness",
+        "topics": [
+          "Defamation awareness",
+          "Attribution"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Story pack",
+          "Edit"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Reported News Story",
+        "problem": "Cover a local issue with two sources.",
+        "tools": [
+          "Recorder",
+          "Docs"
+        ],
+        "outcome": "A published-style story."
+      },
+      {
+        "title": "Explainer",
+        "problem": "Make a complex topic readable.",
+        "tools": [
+          "Docs"
+        ],
+        "outcome": "An explainer article."
+      },
+      {
+        "title": "Video Package",
+        "problem": "Cut a 90-second news package.",
+        "tools": [
+          "Premiere Pro"
+        ],
+        "outcome": "A video package."
+      }
+    ],
+    "careerRoles": [
+      "Reporter",
+      "Content Journalist",
+      "News Producer",
+      "Copy Editor"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Journalism?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Journalism?",
+        "a": "Publish a reported story pack with sources, copy, and a short video cut. Capstone work includes Reported News Story, Explainer, Video Package."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "event-management",
+    "schoolSlug": "media-communications",
+    "title": "Event Management",
+    "summary": "Plan, produce, and evaluate events from brief to post-event report.",
+    "outcome": "Deliver an event plan, run-of-show, and post-event report.",
+    "tools": [
+      "Sheets",
+      "Canva",
+      "Checklists",
+      "Budget templates"
+    ],
+    "modules": [
+      {
+        "title": "Event types and briefs",
+        "topics": [
+          "Event objectives and success measures",
+          "Event audience and attendance goals",
+          "Event format and programme shape"
+        ]
+      },
+      {
+        "title": "Budget and vendors",
+        "topics": [
+          "Costing and budget lines",
+          "Vendor quotes and comparison",
+          "Contracts awareness"
+        ]
+      },
+      {
+        "title": "Venue and logistics",
+        "topics": [
+          "Venue layout and flow",
+          "Audio-visual setup and run-of-show checks",
+          "Permits awareness"
+        ]
+      },
+      {
+        "title": "Programming",
+        "topics": [
+          "Agenda",
+          "Speakers",
+          "Run-of-show"
+        ]
+      },
+      {
+        "title": "Marketing the event",
+        "topics": [
+          "Invites",
+          "Registration",
+          "Reminders"
+        ]
+      },
+      {
+        "title": "On-site operations",
+        "topics": [
+          "Teams",
+          "Contingency",
+          "Guest flow"
+        ]
+      },
+      {
+        "title": "Evaluation",
+        "topics": [
+          "Feedback capture and iteration",
+          "ROI notes",
+          "Report"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Campus Event Plan",
+        "problem": "Produce a one-day student conference.",
+        "tools": [
+          "Sheets",
+          "Canva"
+        ],
+        "outcome": "A full event plan."
+      },
+      {
+        "title": "Run-of-Show",
+        "problem": "Keep a live programme on time.",
+        "tools": [
+          "Sheets"
+        ],
+        "outcome": "A minute-by-minute run-of-show."
+      },
+      {
+        "title": "Post-Event Report",
+        "problem": "Show attendance, feedback, and lessons.",
+        "tools": [
+          "Sheets",
+          "Slides"
+        ],
+        "outcome": "An evaluation report."
+      }
+    ],
+    "careerRoles": [
+      "Event Executive",
+      "Event Coordinator",
+      "Conference Producer"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Event Management?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Event Management?",
+        "a": "Deliver an event plan, run-of-show, and post-event report. Capstone work includes Campus Event Plan, Run-of-Show, Post-Event Report."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "photography",
+    "schoolSlug": "media-communications",
+    "title": "Photography",
+    "summary": "Control camera, light, and composition, then edit and present a photo series.",
+    "outcome": "Deliver a themed photo series with selects, edits, and captions.",
+    "tools": [
+      "DSLR or mirrorless",
+      "Lightroom",
+      "Photoshop"
+    ],
+    "modules": [
+      {
+        "title": "Camera foundations",
+        "topics": [
+          "Exposure triangle and metering",
+          "Focus, depth of field, and sharpness",
+          "Lens choice and perspective"
+        ]
+      },
+      {
+        "title": "Composition",
+        "topics": [
+          "Framing and composition",
+          "Lighting for mood and readability",
+          "Timing and the decisive moment"
+        ]
+      },
+      {
+        "title": "Lighting",
+        "topics": [
+          "Natural light direction and quality",
+          "On-camera and off-camera flash",
+          "Modifiers"
+        ]
+      },
+      {
+        "title": "Genres",
+        "topics": [
+          "Portrait",
+          "Product",
+          "Event"
+        ]
+      },
+      {
+        "title": "Editing",
+        "topics": [
+          "Cull",
+          "Colour correction and grading",
+          "Retouch"
+        ]
+      },
+      {
+        "title": "Story and delivery",
+        "topics": [
+          "Series",
+          "Captions",
+          "Export"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Photo series",
+          "Mentor review and critique"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Portrait Series",
+        "problem": "Photograph three people with consistent light.",
+        "tools": [
+          "Camera",
+          "Lightroom"
+        ],
+        "outcome": "A portrait set."
+      },
+      {
+        "title": "Product Set",
+        "problem": "Shoot a small product for a catalogue.",
+        "tools": [
+          "Camera",
+          "Lights"
+        ],
+        "outcome": "A product set."
+      },
+      {
+        "title": "Event Coverage",
+        "problem": "Cover a short event with usable selects.",
+        "tools": [
+          "Camera"
+        ],
+        "outcome": "An event gallery."
+      }
+    ],
+    "careerRoles": [
+      "Photographer",
+      "Photo Editor",
+      "Content Photographer"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Photography?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Photography?",
+        "a": "Deliver a themed photo series with selects, edits, and captions. Capstone work includes Portrait Series, Product Set, Event Coverage."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "english-communication-and-public-speaking",
+    "schoolSlug": "media-communications",
+    "title": "English Communication and Public Speaking",
+    "summary": "Build workplace English, presentations, and confident speaking for interviews and meetings.",
+    "outcome": "Deliver a recorded presentation and a structured interview response set.",
+    "tools": [
+      "Presentation tools",
+      "Recording",
+      "Feedback rubrics"
+    ],
+    "modules": [
+      {
+        "title": "Workplace English",
+        "topics": [
+          "Clarity in spoken and written English",
+          "Tone for workplace communication",
+          "Professional email structure"
+        ]
+      },
+      {
+        "title": "Listening and response",
+        "topics": [
+          "Meeting language and participation",
+          "Note-taking and fact files",
+          "Follow-up notes and actions"
+        ]
+      },
+      {
+        "title": "Presentation structure",
+        "topics": [
+          "Presentation openings",
+          "Presentation body and evidence",
+          "Close"
+        ]
+      },
+      {
+        "title": "Voice and presence",
+        "topics": [
+          "Pace",
+          "Pause",
+          "Posture"
+        ]
+      },
+      {
+        "title": "Interview speaking",
+        "topics": [
+          "STAR",
+          "Interview questions and follow-ups",
+          "Close"
+        ]
+      },
+      {
+        "title": "Group discussion",
+        "topics": [
+          "Turn-taking",
+          "Disagreement",
+          "Summary"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Talk",
+          "Mentor review and critique"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Five-Minute Talk",
+        "problem": "Present a topic with a clear structure.",
+        "tools": [
+          "Slides"
+        ],
+        "outcome": "A recorded talk."
+      },
+      {
+        "title": "Interview Set",
+        "problem": "Answer common interview questions with examples.",
+        "tools": [
+          "Recording"
+        ],
+        "outcome": "A response reel."
+      },
+      {
+        "title": "Meeting Simulation",
+        "problem": "Lead a short discussion and summarise decisions.",
+        "tools": [
+          "Agenda"
+        ],
+        "outcome": "A meeting note."
+      }
+    ],
+    "careerRoles": [
+      "Communication Associate",
+      "Client Support Executive",
+      "Training Coordinator"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join English Communication and Public Speaking?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in English Communication and Public Speaking?",
+        "a": "Deliver a recorded presentation and a structured interview response set. Capstone work includes Five-Minute Talk, Interview Set, Meeting Simulation."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "foreign-languages-french-spanish-japanese",
+    "schoolSlug": "media-communications",
+    "title": "Foreign Languages: French, Spanish and Japanese",
+    "summary": "Build beginner-to-intermediate speaking, listening, and workplace phrases in French, Spanish, or Japanese.",
+    "outcome": "Complete a language portfolio with dialogues, a short presentation, and a listening log.",
+    "tools": [
+      "Audio labs",
+      "Flashcards",
+      "Conversation practice"
+    ],
+    "modules": [
+      {
+        "title": "Sounds and script",
+        "topics": [
+          "Pronunciation and sound practice",
+          "Writing system",
+          "Classroom language"
+        ]
+      },
+      {
+        "title": "Everyday conversation",
+        "topics": [
+          "Greetings and introductions",
+          "Asking for and giving directions",
+          "Shopping and everyday transactions"
+        ]
+      },
+      {
+        "title": "Grammar foundations",
+        "topics": [
+          "Core tense patterns",
+          "Question forms and short answers",
+          "Politeness"
+        ]
+      },
+      {
+        "title": "Listening labs",
+        "topics": [
+          "Dialogues",
+          "Announcements",
+          "Note-taking and fact files"
+        ]
+      },
+      {
+        "title": "Workplace phrases",
+        "topics": [
+          "Professional email structure",
+          "Meeting language and participation",
+          "Introductions"
+        ]
+      },
+      {
+        "title": "Culture notes",
+        "topics": [
+          "Etiquette",
+          "Context, benchmarks, and caveats",
+          "Register"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Dialogue",
+          "Presentation"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Dialogue Reel",
+        "problem": "Hold a two-minute conversation on a daily topic.",
+        "tools": [
+          "Recording"
+        ],
+        "outcome": "A dialogue recording."
+      },
+      {
+        "title": "Workplace Script",
+        "problem": "Introduce yourself and your role in the target language.",
+        "tools": [
+          "Docs"
+        ],
+        "outcome": "A workplace script."
+      },
+      {
+        "title": "Listening Log",
+        "problem": "Summarise short audio clips accurately.",
+        "tools": [
+          "Audio"
+        ],
+        "outcome": "A listening log."
+      }
+    ],
+    "careerRoles": [
+      "Language Associate",
+      "Customer Support Executive",
+      "Travel Desk Executive"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Foreign Languages: French, Spanish and Japanese?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Foreign Languages: French, Spanish and Japanese?",
+        "a": "Complete a language portfolio with dialogues, a short presentation, and a listening log. Capstone work includes Dialogue Reel, Workplace Script, Listening Log."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "us-uk-accent-training",
+    "schoolSlug": "media-communications",
+    "title": "US and UK Accent Training",
+    "summary": "Improve clarity, rhythm, and workplace pronunciation for US and UK English settings.",
+    "outcome": "Record before/after samples and a call-handling script with clearer delivery.",
+    "tools": [
+      "Audio recording",
+      "Phonetics charts",
+      "Call scripts"
+    ],
+    "modules": [
+      {
+        "title": "Speech foundations",
+        "topics": [
+          "Vowel targets and minimal pairs",
+          "Consonant clarity",
+          "Word stress"
+        ]
+      },
+      {
+        "title": "Rhythm and intonation",
+        "topics": [
+          "Sentence stress",
+          "Question intonation and stress",
+          "Lists"
+        ]
+      },
+      {
+        "title": "US patterns",
+        "topics": [
+          "Flaps and connected speech",
+          "R-colouring",
+          "Reductions"
+        ]
+      },
+      {
+        "title": "UK patterns",
+        "topics": [
+          "Non-rhotic notes",
+          "Vowel targets and minimal pairs",
+          "Politeness"
+        ]
+      },
+      {
+        "title": "Workplace speaking",
+        "topics": [
+          "Calls",
+          "Meeting language and participation",
+          "Presentations"
+        ]
+      },
+      {
+        "title": "Listening to accents",
+        "topics": [
+          "US media",
+          "UK media",
+          "Note-taking and fact files"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "topics": [
+          "Before/after",
+          "Call script"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Accent Baseline",
+        "problem": "Record a passage and mark clarity issues.",
+        "tools": [
+          "Recording"
+        ],
+        "outcome": "A baseline sample."
+      },
+      {
+        "title": "Call Script Delivery",
+        "problem": "Handle a support call with clear pacing.",
+        "tools": [
+          "Script"
+        ],
+        "outcome": "A call recording."
+      },
+      {
+        "title": "Presentation Sample",
+        "problem": "Deliver a short update in a target accent pattern.",
+        "tools": [
+          "Slides"
+        ],
+        "outcome": "A presentation clip."
+      }
+    ],
+    "careerRoles": [
+      "Voice Process Associate",
+      "Customer Support Executive",
+      "International Sales Associate"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join US and UK Accent Training?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in US and UK Accent Training?",
+        "a": "Record before/after samples and a call-handling script with clearer delivery. Capstone work includes Accent Baseline, Call Script Delivery, Presentation Sample."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": true,
+    "duration": "4–10 Months",
+    "slug": "data-science-for-business-decision-making",
+    "schoolSlug": "corporate-training",
+    "title": "Data Science for Business Decision Making",
+    "summary": "Help managers read models, dashboards, and experiments without becoming full-time data scientists.",
+    "outcome": "Turn a business question into a decision memo backed by a simple analysis.",
+    "tools": [
+      "Excel",
+      "SQL",
+      "Power BI",
+      "Python notebooks"
+    ],
+    "modules": [
+      {
+        "title": "Decision framing",
+        "topics": [
+          "Question framing for decisions",
+          "KPI design and performance tracking",
+          "Time, tools, and policy constraints"
+        ]
+      },
+      {
+        "title": "Data literacy",
+        "topics": [
+          "Data sources and ownership",
+          "Data quality checks",
+          "Bias, sampling, and caveats"
+        ]
+      },
+      {
+        "title": "Descriptive analytics",
+        "topics": [
+          "Trend reading and commentary",
+          "Segment comparison",
+          "Dashboards"
+        ]
+      },
+      {
+        "title": "Predictive snapshots",
+        "topics": [
+          "Rolling forecasts and updates",
+          "Scores",
+          "Model risks and caveats"
+        ]
+      },
+      {
+        "title": "Experiments",
+        "topics": [
+          "A/B tests",
+          "Readouts"
+        ]
+      },
+      {
+        "title": "Communicating results",
+        "topics": [
+          "Memos",
+          "Charts",
+          "Actions"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Decision Memo",
+        "problem": "Recommend an action from a messy extract.",
+        "tools": [
+          "Excel",
+          "Power BI"
+        ],
+        "outcome": "A one-page memo."
+      },
+      {
+        "title": "KPI Dashboard",
+        "problem": "Give a leadership team a weekly view.",
+        "tools": [
+          "Power BI"
+        ],
+        "outcome": "A dashboard."
+      },
+      {
+        "title": "Test Readout",
+        "problem": "Decide whether a pilot should scale.",
+        "tools": [
+          "Excel"
+        ],
+        "outcome": "A test note."
+      }
+    ],
+    "careerRoles": [
+      "Business Manager",
+      "Analytics Lead",
+      "Operations Manager"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Data Science for Business Decision Making?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Data Science for Business Decision Making?",
+        "a": "Turn a business question into a decision memo backed by a simple analysis. Capstone work includes Decision Memo, KPI Dashboard, Test Readout."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "mastering-data-visualization",
+    "schoolSlug": "corporate-training",
+    "title": "Mastering Data Visualization",
+    "summary": "Design clear charts and dashboards that help teams act, not just look at data.",
+    "outcome": "Rebuild a cluttered report into a decision-ready dashboard.",
+    "tools": [
+      "Power BI",
+      "Tableau",
+      "Excel"
+    ],
+    "modules": [
+      {
+        "title": "Visual encoding",
+        "topics": [
+          "Chart choice",
+          "Colour use in charts",
+          "Labels, titles, and annotations"
+        ]
+      },
+      {
+        "title": "Dashboard layout",
+        "topics": [
+          "Visual hierarchy on a dashboard",
+          "Filters, slicers, and drill-downs",
+          "Context, benchmarks, and caveats"
+        ]
+      },
+      {
+        "title": "Power BI build",
+        "topics": [
+          "Power BI data model",
+          "Chart and dashboard visuals",
+          "Publish"
+        ]
+      },
+      {
+        "title": "Tableau build",
+        "topics": [
+          "Sheets",
+          "Dashboards",
+          "User stories and acceptance criteria"
+        ]
+      },
+      {
+        "title": "Storytelling",
+        "topics": [
+          "Narrative",
+          "Annotation",
+          "Caveats"
+        ]
+      },
+      {
+        "title": "Review habits",
+        "topics": [
+          "Accessibility",
+          "Quality checks before handover",
+          "Dashboard handover notes"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Executive Dashboard",
+        "problem": "Replace a dense spreadsheet with a one-screen view.",
+        "tools": [
+          "Power BI"
+        ],
+        "outcome": "An executive dashboard."
+      },
+      {
+        "title": "Chart Critique",
+        "problem": "Fix misleading visuals in an existing report.",
+        "tools": [
+          "Tableau"
+        ],
+        "outcome": "A before/after pack."
+      },
+      {
+        "title": "Story Deck",
+        "problem": "Walk a team through a trend and a recommended action.",
+        "tools": [
+          "Slides"
+        ],
+        "outcome": "A short story deck."
+      }
+    ],
+    "careerRoles": [
+      "BI Analyst",
+      "Reporting Analyst",
+      "Operations Analyst"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Mastering Data Visualization?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Mastering Data Visualization?",
+        "a": "Rebuild a cluttered report into a decision-ready dashboard. Capstone work includes Executive Dashboard, Chart Critique, Story Deck."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": true,
+    "duration": "4–10 Months",
+    "slug": "generative-ai-for-enterprises",
+    "schoolSlug": "corporate-training",
+    "title": "Generative AI for Enterprises",
+    "summary": "Help teams use generative AI safely on documents, analysis, and internal workflows.",
+    "outcome": "Pilot one department workflow with review rules and a readout.",
+    "tools": [
+      "ChatGPT",
+      "Copilot",
+      "Internal docs",
+      "Spreadsheets"
+    ],
+    "modules": [
+      {
+        "title": "Safe AI use",
+        "topics": [
+          "Data rules",
+          "Human review of AI output",
+          "Citations and source checks"
+        ]
+      },
+      {
+        "title": "Work patterns",
+        "topics": [
+          "Drafting with AI assistance",
+          "Analysis prompts and checks",
+          "Summary prompts and verification"
+        ]
+      },
+      {
+        "title": "Prompt playbooks",
+        "topics": [
+          "Reusable prompt templates",
+          "Worked prompt examples",
+          "Prompt quality checks"
+        ]
+      },
+      {
+        "title": "Knowledge workflows",
+        "topics": [
+          "RAG awareness",
+          "Source control"
+        ]
+      },
+      {
+        "title": "Team rollout",
+        "topics": [
+          "Pilot scope",
+          "Training",
+          "Support"
+        ]
+      },
+      {
+        "title": "Measurement",
+        "topics": [
+          "Time saved",
+          "Data quality checks",
+          "Risks"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Department Playbook",
+        "problem": "Define allowed uses and review steps.",
+        "tools": [
+          "Docs"
+        ],
+        "outcome": "An AI playbook."
+      },
+      {
+        "title": "Pilot Workflow",
+        "problem": "Apply AI to one recurring document task.",
+        "tools": [
+          "Copilot",
+          "Docs"
+        ],
+        "outcome": "A pilot note."
+      },
+      {
+        "title": "Readout",
+        "problem": "Show quality, time, and remaining risks.",
+        "tools": [
+          "Slides"
+        ],
+        "outcome": "A leadership readout."
+      }
+    ],
+    "careerRoles": [
+      "Team Lead",
+      "AI-enabled Analyst",
+      "Operations Manager"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1676299081847-824916de030a?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Generative AI for Enterprises?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Generative AI for Enterprises?",
+        "a": "Pilot one department workflow with review rules and a readout. Capstone work includes Department Playbook, Pilot Workflow, Readout."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "cyber-security-for-enterprises",
+    "schoolSlug": "corporate-training",
+    "title": "Cyber Security for Enterprises",
+    "summary": "Train staff and team leads on identity, phishing, data handling, and incident reporting.",
+    "outcome": "Run a tabletop exercise and publish a team security checklist.",
+    "tools": [
+      "Security playbooks",
+      "Identity tools",
+      "Phishing samples"
+    ],
+    "modules": [
+      {
+        "title": "Threat landscape",
+        "topics": [
+          "Phishing recognition and reporting",
+          "Ransomware awareness and response",
+          "Insider risk"
+        ]
+      },
+      {
+        "title": "Identity hygiene",
+        "topics": [
+          "Multi-factor authentication hygiene",
+          "Password and passphrase hygiene",
+          "Access requests and least privilege"
+        ]
+      },
+      {
+        "title": "Data handling",
+        "topics": [
+          "Classification",
+          "Safe file sharing",
+          "Devices"
+        ]
+      },
+      {
+        "title": "Secure work habits",
+        "topics": [
+          "Professional email structure",
+          "Cloud",
+          "Remote work"
+        ]
+      },
+      {
+        "title": "Incident reporting",
+        "topics": [
+          "Detect",
+          "Report",
+          "Escalate"
+        ]
+      },
+      {
+        "title": "Tabletop exercise",
+        "topics": [
+          "Scenario",
+          "Roles",
+          "Lessons"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Team Checklist",
+        "problem": "Turn policy into daily habits.",
+        "tools": [
+          "Docs"
+        ],
+        "outcome": "A security checklist."
+      },
+      {
+        "title": "Phishing Drill Review",
+        "problem": "See where a team is most exposed.",
+        "tools": [
+          "Samples"
+        ],
+        "outcome": "A drill note."
+      },
+      {
+        "title": "Tabletop Report",
+        "problem": "Walk through a ransomware scenario.",
+        "tools": [
+          "Playbook"
+        ],
+        "outcome": "A lessons report."
+      }
+    ],
+    "careerRoles": [
+      "Team Lead",
+      "IT Coordinator",
+      "Risk Associate"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Cyber Security for Enterprises?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Cyber Security for Enterprises?",
+        "a": "Run a tabletop exercise and publish a team security checklist. Capstone work includes Team Checklist, Phishing Drill Review, Tabletop Report."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "financial-modeling-and-valuation-fundamentals",
+    "schoolSlug": "corporate-training",
+    "title": "Financial Modeling and Valuation Fundamentals",
+    "summary": "Give finance and business teams a shared modelling and valuation language.",
+    "outcome": "Build a simple forecast and valuation snapshot for a business case.",
+    "tools": [
+      "Excel",
+      "PowerPoint",
+      "Financial statements",
+      "Valuation templates"
+    ],
+    "modules": [
+      {
+        "title": "Statement literacy",
+        "topics": [
+          "Profit and loss statement structure",
+          "Balance sheet",
+          "Cash flow statement reading"
+        ]
+      },
+      {
+        "title": "Forecast drivers",
+        "topics": [
+          "Revenue drivers and pricing",
+          "Cost build-up and operating leverage",
+          "Working capital"
+        ]
+      },
+      {
+        "title": "Model structure",
+        "topics": [
+          "Input, calculation, and output separation",
+          "Calculation schedules and cross-checks",
+          "Output schedules and dashboards"
+        ]
+      },
+      {
+        "title": "Valuation basics",
+        "topics": [
+          "DCF intro",
+          "Trading and transaction multiples"
+        ]
+      },
+      {
+        "title": "Scenarios",
+        "topics": [
+          "Base-case scenario",
+          "Upside scenario",
+          "Downside scenario"
+        ]
+      },
+      {
+        "title": "Decision use",
+        "topics": [
+          "Hurdles",
+          "Commentary"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Business Case Model",
+        "problem": "Test a project with cash flows and a hurdle rate.",
+        "tools": [
+          "Excel"
+        ],
+        "outcome": "A case model."
+      },
+      {
+        "title": "Valuation Snapshot",
+        "problem": "Show a range of values for a sample firm.",
+        "tools": [
+          "Excel"
+        ],
+        "outcome": "A valuation snapshot."
+      },
+      {
+        "title": "Scenario Pack",
+        "problem": "Explain how results change under stress.",
+        "tools": [
+          "Excel",
+          "Slides"
+        ],
+        "outcome": "A scenario pack."
+      }
+    ],
+    "careerRoles": [
+      "Finance Manager",
+      "FP&A Analyst",
+      "Business Controller"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1554224154-22dec7ec8818?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Financial Modeling and Valuation Fundamentals?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Financial Modeling and Valuation Fundamentals?",
+        "a": "Build a simple forecast and valuation snapshot for a business case. Capstone work includes Business Case Model, Valuation Snapshot, Scenario Pack."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "strategic-project-management",
+    "schoolSlug": "corporate-training",
+    "title": "Strategic Project Management",
+    "summary": "Plan, run, and close projects with scope, risk, stakeholders, and delivery cadence.",
+    "outcome": "Produce a project charter, plan, and close-out report for a sample initiative.",
+    "tools": [
+      "Sheets",
+      "Gantt",
+      "Kanban",
+      "Risk register"
+    ],
+    "modules": [
+      {
+        "title": "Project framing",
+        "topics": [
+          "Outcome metrics and success criteria",
+          "Scope, inclusions, and exclusions",
+          "Stakeholder mapping and communication"
+        ]
+      },
+      {
+        "title": "Planning",
+        "topics": [
+          "Work breakdown structure",
+          "Schedule and milestones",
+          "Budget and cost control"
+        ]
+      },
+      {
+        "title": "Delivery cadence",
+        "topics": [
+          "Stand-ups",
+          "Kanban flow and WIP limits",
+          "Reviews"
+        ]
+      },
+      {
+        "title": "Risk and issues",
+        "topics": [
+          "Register",
+          "Mitigation",
+          "Escalation"
+        ]
+      },
+      {
+        "title": "Stakeholder communication",
+        "topics": [
+          "Status",
+          "Decisions",
+          "Change"
+        ]
+      },
+      {
+        "title": "Close-out",
+        "topics": [
+          "Project handover notes",
+          "Lessons",
+          "Benefits"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Project Charter",
+        "problem": "Define success, scope, and owners.",
+        "tools": [
+          "Docs"
+        ],
+        "outcome": "A charter."
+      },
+      {
+        "title": "Delivery Plan",
+        "problem": "Sequence work and surface risks.",
+        "tools": [
+          "Gantt",
+          "Risk register"
+        ],
+        "outcome": "A delivery plan."
+      },
+      {
+        "title": "Close-out Report",
+        "problem": "Show what shipped and what remains.",
+        "tools": [
+          "Slides"
+        ],
+        "outcome": "A close-out report."
+      }
+    ],
+    "careerRoles": [
+      "Project Coordinator",
+      "Project Manager",
+      "PMO Analyst"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Strategic Project Management?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      }
+    ]
+  },
+  {
+    "modes": [
+      "Online",
+      "Offline (Chennai)",
+      "Hybrid"
+    ],
+    "learningPaths": [
+      "certification",
+      "diploma",
+      "advanced"
+    ],
+    "rating": "4.9",
+    "featured": false,
+    "duration": "4–10 Months",
+    "slug": "customized-corporate-training",
+    "schoolSlug": "corporate-training",
+    "title": "Customized Corporate Training",
+    "summary": "A scoped programme built around a team’s tools, documents, and operating goals.",
+    "outcome": "Agree a cohort plan, run a pilot workshop, and hand over a playbook.",
+    "tools": [
+      "Discovery workshop",
+      "Team tools",
+      "Playbooks"
+    ],
+    "modules": [
+      {
+        "title": "Discovery",
+        "topics": [
+          "Cohort goals and success measures",
+          "Learner audience and starting level",
+          "Time, tools, and policy constraints"
+        ]
+      },
+      {
+        "title": "Curriculum design",
+        "topics": [
+          "Module outline and sequence",
+          "Lab design and datasets",
+          "Assessment and review criteria"
+        ]
+      },
+      {
+        "title": "Pilot workshop",
+        "topics": [
+          "Workshop delivery plan",
+          "Feedback capture and iteration",
+          "Pilot adjustments after feedback"
+        ]
+      },
+      {
+        "title": "Applied labs",
+        "topics": [
+          "Team data",
+          "Team documents",
+          "Team tools"
+        ]
+      },
+      {
+        "title": "Enablement",
+        "topics": [
+          "Team playbooks and checklists",
+          "Office hours",
+          "Internal champions and office hours"
+        ]
+      },
+      {
+        "title": "Measurement",
+        "topics": [
+          "Adoption",
+          "Data quality checks",
+          "Next cohort"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Cohort Brief",
+        "problem": "Align sponsors on outcomes and scope.",
+        "tools": [
+          "Docs"
+        ],
+        "outcome": "A cohort brief."
+      },
+      {
+        "title": "Pilot Workshop",
+        "problem": "Test the curriculum with a small group.",
+        "tools": [
+          "Workshop"
+        ],
+        "outcome": "A pilot note."
+      },
+      {
+        "title": "Team Playbook",
+        "problem": "Leave the team with reusable steps.",
+        "tools": [
+          "Docs"
+        ],
+        "outcome": "A playbook."
+      }
+    ],
+    "careerRoles": [
+      "L&D Partner",
+      "Team Lead",
+      "Department Sponsor"
+    ],
+    "heroImage": "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80",
+    "faqs": [
+      {
+        "q": "Who can join Customized Corporate Training?",
+        "a": "Learners from college, career-switch, and working-professional backgrounds can join. A short counsellor call confirms the right starting point."
+      },
+      {
+        "q": "Are classes online or offline?",
+        "a": "Online, Offline (Chennai), and Hybrid batches are available. Weekday and weekend options are shared during counselling."
+      },
+      {
+        "q": "How is the certificate issued?",
+        "a": "A verified project-based credential is issued after labs, mentor review, and capstone submission. Employers can ask NexCraft Academy to confirm completion."
+      },
+      {
+        "q": "Do you guarantee placement?",
+        "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Customized Corporate Training?",
+        "a": "Agree a cohort plan, run a pilot workshop, and hand over a playbook. Capstone work includes Cohort Brief, Pilot Workshop, Team Playbook."
+      }
+    ]
+  }
+];
+
+export const HUB_CAPSTONES: CapstoneProject[] = [
+  {
+    "title": "RAG Document Copilot for Manufacturing",
+    "problem": "Shop-floor teams need cited answers from drawings and SOPs.",
+    "tools": [
+      "Python",
+      "LangChain",
+      "FastAPI"
+    ],
+    "outcome": "Answers questions with cited passages.",
+    "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "title": "E-Commerce Demand Forecasting Dashboard",
+    "problem": "Merchandising teams need a weekly view of demand and stock risk.",
+    "tools": [
+      "Python",
+      "SQL",
+      "Power BI"
+    ],
+    "outcome": "Shows weekly demand, stock risk, and a reorder recommendation.",
+    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "title": "Commercial BIM Structural Model",
+    "problem": "A small commercial floor plate needs a coordinated model and sheet set.",
+    "tools": [
+      "Revit",
+      "Navisworks"
+    ],
+    "outcome": "A coordinated model and documentation set.",
+    "image": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80"
+  }
+];
+
+export { FLAGSHIP_SLUG, courseMetaDescription, resolveCourseLanding } from "./academyCourseLanding";
+
+export function getSchool(slug: string): School | undefined {
+  return SCHOOLS.find((school) => school.slug === slug);
+}
+
+export function getCourse(slug: string): Course | undefined {
+  return COURSES.find((course) => course.slug === slug);
+}
+
+export function getCoursesForSchool(slug: string): Course[] {
+  const school = getSchool(slug);
+  if (!school) return [];
+  if (school.crossListedSlugs?.length) {
+    return school.crossListedSlugs.map((courseSlug) => getCourse(courseSlug)).filter((course): course is Course => Boolean(course));
+  }
+  return COURSES.filter((course) => course.schoolSlug === slug);
+}
+
+export function getAllSchoolSlugs(): string[] {
+  return SCHOOLS.map((school) => school.slug);
+}
+
+export function getAllCourseSlugs(): string[] {
+  return COURSES.map((course) => course.slug);
+}
+
+export function getFeaturedCourses(schoolSlug = "all"): Course[] {
+  const pool = schoolSlug === "all" ? COURSES.filter((course) => course.featured) : getCoursesForSchool(schoolSlug);
+  return pool;
+}

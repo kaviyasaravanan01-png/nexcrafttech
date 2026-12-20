@@ -126,7 +126,7 @@ export default function ProductsPageClient({ products }) {
                       color: "#fff", textDecoration: "none", letterSpacing: "0.04em", textTransform: "uppercase",
                     }}
                   >
-                    Learn more
+                    View {product.name}
                   </Link>
                   <a
                     href={product.url}
