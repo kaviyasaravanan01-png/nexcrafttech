@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 
-export default function AcademyImage({ src, alt, className, sizes, eager = false, initials }) {
+export default function AcademyImage({ src, alt, className, sizes, eager = false, initials, objectPosition }) {
   const [failed, setFailed] = useState(false);
   const resolvedAlt = alt ?? "";
 
@@ -24,6 +24,8 @@ export default function AcademyImage({ src, alt, className, sizes, eager = false
       height={750}
       sizes={sizes || "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"}
       priority={eager}
+      loading={eager ? "eager" : "lazy"}
+      style={objectPosition ? { objectPosition } : undefined}
       onError={() => setFailed(true)}
     />
   );

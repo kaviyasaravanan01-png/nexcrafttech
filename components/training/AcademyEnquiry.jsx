@@ -31,16 +31,29 @@ function validPhone(value) {
   return digits.length >= 7 && digits.length <= 15;
 }
 
-export default function AcademyEnquiry({ defaultCourse = "", heading = "Tell us your goal — we will suggest the right path" }) {
+export default function AcademyEnquiry({
+  defaultCourse = "",
+  heading = "Tell us your goal — we will suggest the right path",
+  extraCourses = [],
+  defaultMessage = "",
+}) {
   const [tab, setTab] = useState("student");
-  const [student, setStudent] = useState({ ...emptyStudent, course: defaultCourse });
+  const [student, setStudent] = useState({ ...emptyStudent, course: defaultCourse, message: defaultMessage });
   const [college, setCollege] = useState(emptyCollege);
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
+  const courseOptions = [
+    ...COURSES,
+    ...extraCourses.filter((course) => !COURSES.some((item) => item.slug === course.slug)),
+  ];
 
   useEffect(() => {
-    setStudent((current) => ({ ...current, course: defaultCourse || current.course }));
-  }, [defaultCourse]);
+    setStudent((current) => ({
+      ...current,
+      course: defaultCourse || current.course,
+      message: defaultMessage || current.message,
+    }));
+  }, [defaultCourse, defaultMessage]);
 
   useEffect(() => {
     const openCollege = () => {
@@ -48,9 +61,26 @@ export default function AcademyEnquiry({ defaultCourse = "", heading = "Tell us 
       setSent(false);
       document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
+    const openTopic = (event) => {
+      const course = event.detail?.course || defaultCourse;
+      const message = event.detail?.message || "";
+      setTab("student");
+      setSent(false);
+      setErrors({});
+      setStudent((current) => ({
+        ...current,
+        course: course || current.course,
+        message: message || current.message,
+      }));
+      document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
     window.addEventListener("academy-enquire-college", openCollege);
-    return () => window.removeEventListener("academy-enquire-college", openCollege);
-  }, []);
+    window.addEventListener("academy-enquire-topic", openTopic);
+    return () => {
+      window.removeEventListener("academy-enquire-college", openCollege);
+      window.removeEventListener("academy-enquire-topic", openTopic);
+    };
+  }, [defaultCourse]);
 
   const submit = (event) => {
     event.preventDefault();
@@ -110,7 +140,7 @@ export default function AcademyEnquiry({ defaultCourse = "", heading = "Tell us 
               <label>Course interest
                 <select value={student.course} onChange={(e) => setStudent({ ...student, course: e.target.value })}>
                   <option value="">Select a course</option>
-                  {COURSES.map((course) => (
+                  {courseOptions.map((course) => (
                     <option key={course.slug} value={course.slug}>{course.title}</option>
                   ))}
                 </select>

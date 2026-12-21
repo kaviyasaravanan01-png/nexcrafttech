@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NexCraft Academy Course Brochure</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f6f1e6; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #1c1915;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 14mm 16mm 16mm;
+    position: relative;
+    overflow: hidden;
+    background: #f6f1e6;
+    break-after: page;
+    page-break-after: always;
+  }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+  .head, .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #6b6256;
+    font-size: 8pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .head { border-bottom: 0.35mm solid #d4af6a; padding-bottom: 2.2mm; }
+  .head b { color: #1c1915; letter-spacing: 0.16em; }
+  .foot {
+    position: absolute;
+    left: 16mm; right: 16mm; bottom: 8mm;
+    border-top: 0.3mm solid #d4af6a;
+    padding-top: 2.2mm;
+    letter-spacing: 0.06em;
+    text-transform: none;
+    font-weight: 600;
+  }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: 26pt; line-height: 0.98; letter-spacing: -0.03em; color: #14120f; }
+  h2 { font-size: 18pt; letter-spacing: -0.02em; color: #14120f; margin: 1.5mm 0 2mm; }
+  .gold { color: #a9782a; }
+  .eyebrow { color: #a9782a; font-size: 8.5pt; letter-spacing: 0.18em; font-weight: 750; text-transform: uppercase; }
+  .frame {
+    margin-top: 4mm;
+    border: 0.45mm solid #d4af6a;
+    border-radius: 4mm;
+    overflow: hidden;
+    background: #fff8ec;
+    line-height: 0;
+  }
+  .frame img { width: 100%; height: auto; display: block; }
+  .sub { margin-top: 3.5mm; font-size: 11.5pt; color: #3f382f; line-height: 1.35; }
+  .pills { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 3.5mm; }
+  .pill {
+    border: 0.35mm solid #1c1915;
+    border-radius: 99mm;
+    padding: 1.3mm 3.2mm;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .cta {
+    margin-top: 4mm;
+    background: #1c1915;
+    color: #f6f1e6;
+    border-radius: 3mm;
+    padding: 3.5mm 4.5mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4mm;
+  }
+  .cta strong { display: block; color: #e8c882; font-size: 8pt; letter-spacing: 0.14em; }
+  .cta span { font-size: 11pt; }
+  table { width: 100%; border-collapse: collapse; margin-top: 2mm; }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 1.8mm 2mm;
+    border-bottom: 0.25mm solid rgba(212,175,106,0.7);
+    font-size: 9pt;
+    line-height: 1.3;
+  }
+  th { color: #a9782a; font-size: 7.5pt; letter-spacing: 0.12em; text-transform: uppercase; }
+  .mods { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 5mm; margin-top: 2mm; }
+  .mods li { font-size: 9.2pt; margin: 0.6mm 0; }
+  ol { margin: 0; padding-left: 5mm; }
+  .caption { font-size: 9pt; color: #5c5348; margin-top: 2mm; }
+  .tools { display: flex; flex-wrap: wrap; gap: 1.6mm; margin-top: 2mm; }
+  .tool {
+    background: #fff;
+    border: 0.25mm solid #e2d3b4;
+    border-radius: 99mm;
+    padding: 1mm 2.4mm;
+    font-size: 8.5pt;
+    font-weight: 650;
+  }
+  .box {
+    border: 0.4mm dashed #c4a15a;
+    border-radius: 3mm;
+    padding: 3.5mm 4mm;
+    background: #fffaf2;
+    margin-top: 3mm;
+  }
+  .box h3 { font-size: 11pt; margin-bottom: 1mm; }
+  ul.clean { margin: 1mm 0 0; padding: 0; list-style: none; }
+  ul.clean li { font-size: 10pt; margin: 1.2mm 0; padding-left: 4mm; position: relative; }
+  ul.clean li:before {
+    content: "";
+    width: 1.6mm; height: 1.6mm;
+    background: #d4af6a;
+    position: absolute; left: 0; top: 1.6mm;
+    transform: rotate(45deg);
+  }
+  .qr {
+    width: 28mm; height: 28mm;
+    border: 0.4mm solid #1c1915;
+    border-radius: 2mm;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    font-size: 7pt;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    background: #fff;
+  }
+  .split { display: flex; gap: 5mm; align-items: flex-end; margin-top: 4mm; }
+  .split .grow { flex: 1; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="head"><b>NexCraft Technologies</b><span>Academy course brochure</span></div>
+  <div class="frame">
+    <img src="../public/catalog/Gemini_Generated_Image_560dfc3f83e4950e.png" alt="NexCraft Academy course catalog banner" />
+  </div>
+  <p class="eyebrow" style="margin-top:4.5mm">NexCraft Academy</p>
+  <h1>Course brochure for college cohorts.</h1>
+  <p class="sub">Labs, mentor reviews, and capstones you can show. For students, graduates, and campus training cells.</p>
+  <div class="pills">
+    <span class="pill">4–10 months</span>
+    <span class="pill">Online</span>
+    <span class="pill">Offline Chennai</span>
+    <span class="pill">Hybrid</span>
+  </div>
+  <div class="cta">
+    <div>
+      <strong>Talk to the academy</strong>
+      <span>hello@nexcrafttech.com</span>
+    </div>
+    <div>nexcrafttech.com/training</div>
+  </div>
+  <div class="foot"><span>NexCraft Technologies · Chennai · India &amp; Australia</span><span>01</span></div>
+</section>
+
+<section class="page">
+  <div class="head"><b>NexCraft Technologies</b><span>Curriculum</span></div>
+  <p class="eyebrow" style="margin-top:4mm">Course overview</p>
+  <h2>Tracks you can start this season.</h2>
+  <p class="sub">Each track runs 4–10 months. Certification is 4 months, Diploma + Internship is 6 months, Career Track is 10 months. Hiring stays with employers.</p>
+  <table>
+    <thead><tr><th>Track</th><th>You practise</th></tr></thead>
+    <tbody>
+      <tr><td>Data Science &amp; AI</td><td>Excel, SQL, Python, BI, machine learning, and RAG labs.</td></tr>
+      <tr><td>Generative &amp; Agentic AI</td><td>Prompts, retrieval, tool-using agents, and evaluation.</td></tr>
+      <tr><td>MLOps &amp; LLM Engineering</td><td>Versioned models, served APIs, drift and rollback checks.</td></tr>
+      <tr><td>Data Engineering &amp; Lakehouse</td><td>Table grain, tested transforms, and query-cost reviews.</td></tr>
+      <tr><td>Cyber Security</td><td>Authorised defensive labs and written incident notes.</td></tr>
+      <tr><td>Cloud &amp; DevOps</td><td>Linux, containers, CI, and a small deployed app.</td></tr>
+      <tr><td>Full Stack · Java &amp; JavaScript</td><td>API, interface, auth, and one portfolio slice.</td></tr>
+      <tr><td>Analytics, Product, Finance</td><td>Dashboards, a short PRD, and linked Excel models.</td></tr>
+    </tbody>
+  </table>
+  <p class="eyebrow" style="margin-top:5mm">Flagship modules · Data Science &amp; AI</p>
+  <p class="caption">Syllabus lines · DRAFT / VERIFY BEFORE PRINT</p>
+  <div class="mods">
+    <ol>
+      <li>Spreadsheets and analytics foundations</li>
+      <li>SQL and cloud databases</li>
+      <li>Python for data science</li>
+      <li>Business intelligence dashboards</li>
+      <li>Statistics and experimentation</li>
+      <li>Machine learning</li>
+    </ol>
+    <ol start="7">
+      <li>Time series and forecasting</li>
+      <li>Deep learning and NLP</li>
+      <li>Generative AI</li>
+      <li>Agentic AI</li>
+      <li>End-to-end industry projects</li>
+    </ol>
+  </div>
+  <div class="foot"><span>hello@nexcrafttech.com · nexcrafttech.com/training</span><span>02</span></div>
+</section>
+
+<section class="page">
+  <div class="head"><b>NexCraft Technologies</b><span>Projects &amp; outcomes</span></div>
+  <div class="frame" style="margin-top:4mm">
+    <img src="../public/catalog/Gemini_Generated_Image_560dfc3f83e4950e%20(1).png" alt="Why learn with NexCraft and final-year mentorship" />
+  </div>
+  <p class="caption">Academy paths, reviewed capstones, and final-year mentorship. You own the college submission. We do not submit it.</p>
+  <p class="eyebrow" style="margin-top:3.5mm">Tools on the flagship track</p>
+  <div class="tools">
+    <span class="tool">Excel</span><span class="tool">SQL</span><span class="tool">Python</span><span class="tool">Power BI</span><span class="tool">Tableau</span><span class="tool">scikit-learn</span><span class="tool">LangChain</span>
+  </div>
+  <p class="eyebrow" style="margin-top:3.5mm">Hands-on projects</p>
+  <ul class="clean">
+    <li>CO2 emission prediction on automobile data.</li>
+    <li>E-commerce success model a reviewer can rerun.</li>
+    <li>Phishing-detection notebook with a written limit.</li>
+    <li>Public-sentiment report with topic clusters.</li>
+  </ul>
+  <p class="eyebrow" style="margin-top:3.5mm">Roles learners prepare for</p>
+  <p class="sub">Data analyst, BI analyst, data scientist, machine learning engineer, and generative AI developer. Employers decide every offer.</p>
+  <div class="foot"><span>hello@nexcrafttech.com · nexcrafttech.com/training</span><span>03</span></div>
+</section>
+
+<section class="page">
+  <div class="head"><b>NexCraft Technologies</b><span>Enrolment</span></div>
+  <p class="eyebrow" style="margin-top:5mm">Next steps</p>
+  <h2>Apply, then join a batch.</h2>
+  <div class="box">
+    <h3>Prerequisites</h3>
+    <ul class="clean">
+      <li>Comfort with a laptop and regular class attendance.</li>
+      <li>No prior coding required for the analyst start.</li>
+      <li>Engineering students should bring their project brief.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Fees and batch dates · DRAFT / VERIFY BEFORE PRINT</h3>
+    <p class="sub">Leave fees, seat counts, and start dates blank until NexCraft confirms them. Do not print a guessed number.</p>
+  </div>
+  <div class="box">
+    <h3>Certification</h3>
+    <ul class="clean">
+      <li>NexCraft Academy credential after labs, review, and capstone.</li>
+      <li>A project portfolio you can open in an interview.</li>
+      <li>Exam-prep tracks do not award CFA, FRM, CPA, or CMA.</li>
+    </ul>
+  </div>
+  <div class="split">
+    <div class="grow">
+      <p class="eyebrow">Website</p>
+      <p class="sub">nexcrafttech.com/training</p>
+      <p class="sub">hello@nexcrafttech.com</p>
+      <p class="sub">Chennai, India · Serving India &amp; Australia</p>
+      <p class="caption">Online · Offline Chennai · Hybrid</p>
+    </div>
+    <div class="qr">QR<br>PLACEHOLDER</div>
+  </div>
+  <div class="foot"><span>NexCraft Technologies · NexCraft Academy</span><span>04</span></div>
+</section>
+
+</body>
+</html>

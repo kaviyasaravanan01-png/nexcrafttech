@@ -27,6 +27,7 @@ export default function AcademyCurriculum({ modules }) {
             {expanded && (
               <div className="academy-acc-body">
                 {module.summary && <p>{module.summary}</p>}
+                {module.deliverable && <p><strong>Deliverable.</strong> {module.deliverable}</p>}
                 <ul>
                   {module.topics.map((topic) => (
                     <li key={topic}>{topic}</li>

@@ -233,6 +233,7 @@ export default function Chatbot() {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 0.3, type: "spring", stiffness: 200, damping: 15 }}
         onClick={() => setIsOpen(!isOpen)}
+        className="chatbot-launcher"
         aria-label="Open chatbot"
         style={{
           position: "fixed",

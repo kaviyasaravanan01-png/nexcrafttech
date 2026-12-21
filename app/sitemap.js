@@ -4,6 +4,7 @@ const PRIORITY = {
   [SITE_URL]: 1,
   [`${SITE_URL}/training`]: 0.96,
   [`${SITE_URL}/training/schools`]: 0.9,
+  [`${SITE_URL}/training/final-year-projects`]: 0.9,
   [`${SITE_URL}/products`]: 0.9,
   [`${SITE_URL}/work`]: 0.85,
   [`${SITE_URL}/blog`]: 0.8,

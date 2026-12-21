@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NexCraft Academy — College Brochure</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #09090b; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #e4e4e7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    position: relative;
+    background: #09090b;
+    padding: 13mm 14mm 12mm;
+    break-after: page;
+    page-break-after: always;
+  }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+  .rule { height: 0.4mm; background: #d4af6a; border: 0; }
+  .eyebrow {
+    margin: 0;
+    color: #d4af6a;
+    font-size: 8.5pt;
+    letter-spacing: 0.22em;
+    font-weight: 650;
+    text-transform: uppercase;
+  }
+  .muted { color: #c4c4cc; }
+  .stamp {
+    color: #e8c882;
+    border: 0.35mm solid #d4af6a;
+    font-size: 7pt;
+    letter-spacing: 0.12em;
+    padding: 1.4mm 2.4mm;
+    font-weight: 700;
+  }
+  .foot {
+    position: absolute;
+    left: 14mm;
+    right: 14mm;
+    bottom: 7mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #a1a1aa;
+    font-size: 8pt;
+    letter-spacing: 0.04em;
+    border-top: 0.25mm solid rgba(212,175,106,0.35);
+    padding-top: 2.5mm;
+  }
+  .brandrow { display: flex; align-items: center; gap: 3mm; }
+  .mark {
+    width: 7mm; height: 7mm; flex: 0 0 7mm;
+  }
+  h1, h2, h3, p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  .pills { display: flex; gap: 2.5mm; flex-wrap: wrap; }
+  .pill {
+    border: 0.3mm solid #d4af6a;
+    color: #e8c882;
+    padding: 1.6mm 3.2mm;
+    font-size: 8.5pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 650;
+  }
+  .card {
+    background: #111113;
+    border: 0.3mm solid rgba(212,175,106,0.38);
+    padding: 4.2mm 4.4mm 3.6mm;
+  }
+  .card h3 { font-size: 13.5pt; color: #fff; font-weight: 680; letter-spacing: -0.01em; line-height: 1.2; }
+  .card li, .take li, .steps li, .who li, .college li {
+    position: relative;
+    padding-left: 4.2mm;
+    color: #c4c4cc;
+    font-size: 9.4pt;
+    line-height: 1.35;
+    margin-top: 1.5mm;
+  }
+  .card li:before, .take li:before, .steps li:before, .who li:before, .college li:before {
+    content: "";
+    position: absolute;
+    left: 0; top: 1.7mm;
+    width: 1.6mm; height: 1.6mm;
+    background: #d4af6a;
+    transform: rotate(45deg);
+  }
+  .kicker { color: #d4af6a; font-size: 8pt; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4mm; min-height: 188mm; }
+  .grid4 .card { min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; padding: 7mm 6mm; }
+
+  /* COVER */
+  .cover { padding: 16mm 16mm 14mm; }
+  .cover-top, .back-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .word { font-size: 11pt; color: #fff; font-weight: 700; letter-spacing: 0.16em; }
+  .word small { display: block; margin-top: 1mm; color: #d4af6a; letter-spacing: 0.28em; font-size: 8pt; font-weight: 650; }
+  .cover h1 {
+    margin-top: 38mm;
+    font-size: 46pt;
+    line-height: 0.92;
+    font-weight: 720;
+    letter-spacing: -0.03em;
+    color: #fff;
+    max-width: 160mm;
+  }
+  .cover .sub {
+    margin-top: 7mm;
+    font-size: 14pt;
+    color: #e8c882;
+    font-weight: 600;
+  }
+  .cover .line3 {
+    margin-top: 3mm;
+    font-size: 12pt;
+    color: #c4c4cc;
+    max-width: 140mm;
+  }
+  .cover .pills { margin-top: 10mm; }
+  .goldbar { width: 28mm; height: 0.8mm; background: #d4af6a; margin-top: 12mm; }
+  .cover-bot {
+    position: absolute;
+    left: 16mm; right: 16mm; bottom: 14mm;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .cover-bot p { font-size: 10.5pt; line-height: 1.55; color: #e4e4e7; }
+  .qr {
+    width: 28mm; height: 28mm;
+    border: 0.4mm solid #d4af6a;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    color: #e8c882;
+    font-size: 7pt;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    font-weight: 700;
+    background:
+      linear-gradient(#09090b, #09090b) center/16mm 16mm no-repeat,
+      repeating-linear-gradient(90deg, #d4af6a 0 1.2mm, transparent 1.2mm 3.2mm),
+      repeating-linear-gradient(#d4af6a 0 1.2mm, transparent 1.2mm 3.2mm);
+  }
+  .qr span { background: #09090b; padding: 1mm; }
+
+  .h-page { font-size: 22pt; color: #fff; font-weight: 700; letter-spacing: -0.02em; margin: 3mm 0 4mm; line-height: 1.05; }
+  .lead { font-size: 11pt; color: #c4c4cc; margin-bottom: 5mm; }
+
+  .hook { display: grid; gap: 3mm; }
+  .hook article {
+    display: grid;
+    grid-template-columns: 14mm 1fr;
+    gap: 3mm;
+    align-items: center;
+    background: #111113;
+    border-left: 0.8mm solid #d4af6a;
+    padding: 3.6mm 4mm;
+  }
+  .num { color: #d4af6a; font-size: 14pt; font-weight: 720; }
+  .hook strong { display: block; color: #fff; font-size: 12pt; font-weight: 680; }
+  .hook span { color: #c4c4cc; font-size: 10pt; }
+
+  .who { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; margin-top: 5mm; }
+  .who .card strong { display: block; color: #fff; font-size: 11pt; margin-bottom: 1mm; }
+  .quotes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; margin-top: 5mm; }
+  .quote {
+    min-height: 42mm;
+    border: 0.35mm dashed rgba(212,175,106,0.55);
+    padding: 4mm;
+    color: #a1a1aa;
+    font-size: 8.5pt;
+    letter-spacing: 0.06em;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 2.6mm 2.4mm;
+    border-bottom: 0.25mm solid rgba(212,175,106,0.28);
+    font-size: 9.3pt;
+    color: #e4e4e7;
+  }
+  th { color: #d4af6a; font-size: 8pt; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+  .callout {
+    margin-top: 5mm;
+    border: 0.4mm solid #d4af6a;
+    padding: 4mm 4.5mm;
+    background: #111113;
+  }
+  .callout h3 { color: #fff; font-size: 13pt; margin-bottom: 2mm; }
+  .pair { display: grid; grid-template-columns: 32mm 1fr; gap: 1.5mm 3mm; font-size: 10pt; }
+  .pair b { color: #d4af6a; font-weight: 650; }
+
+  .paths { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+  .paths .card { min-height: 52mm; }
+  .paths .time { color: #e8c882; font-size: 11pt; font-weight: 700; margin: 1.5mm 0 2mm; }
+  .steps { margin-top: 4.5mm; display: grid; gap: 2.2mm; }
+  .steps article {
+    display: grid;
+    grid-template-columns: 12mm 28mm 1fr;
+    gap: 2mm;
+    align-items: center;
+    background: #111113;
+    padding: 2.4mm 3.5mm;
+  }
+  .steps b { color: #fff; font-size: 11pt; }
+  .steps span { color: #c4c4cc; font-size: 9.5pt; }
+  .fee {
+    margin-top: 4mm;
+    border: 0.35mm dashed rgba(212,175,106,0.55);
+    min-height: 22mm;
+    padding: 3.5mm 4mm;
+    color: #a1a1aa;
+    font-size: 9pt;
+    letter-spacing: 0.04em;
+  }
+  .warn { margin-top: 3.5mm; color: #e8c882; font-size: 9.5pt; }
+
+  .meta { color: #a1a1aa; font-size: 8.5pt; margin: 1.2mm 0 2mm; }
+  .schools .card h3 { font-size: 13pt; }
+  .note {
+    margin-top: 4mm;
+    color: #c4c4cc;
+    font-size: 9.5pt;
+    border-top: 0.25mm solid rgba(212,175,106,0.35);
+    padding-top: 3mm;
+  }
+  .fyp-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 4mm; }
+  .fyp-steps article { background: #111113; padding: 3.5mm 4mm; border-left: 0.7mm solid #d4af6a; }
+  .fyp-steps b { color: #e8c882; font-size: 8.5pt; letter-spacing: 0.14em; }
+  .fyp-steps p { color: #e4e4e7; font-size: 10.5pt; margin-top: 1.2mm; }
+  .back h1 { margin-top: 16mm; font-size: 32pt; line-height: 0.95; color: #fff; letter-spacing: -0.03em; max-width: 160mm; }
+  .college { margin-top: 8mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .college .card { min-height: 28mm; }
+  .back-bot {
+    position: absolute; left: 16mm; right: 16mm; bottom: 16mm;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .back-bot p { font-size: 11pt; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="cover-top">
+    <div class="brandrow">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="8" y="8" width="16" height="16" transform="rotate(45 16 16)" fill="none" stroke="#d4af6a" stroke-width="1.6"/>
+        <rect x="12" y="12" width="8" height="8" transform="rotate(45 16 16)" fill="#d4af6a"/>
+      </svg>
+      <div class="word">NEXCRAFT TECHNOLOGIES<small>NEXCRAFT ACADEMY</small></div>
+    </div>
+    <div class="stamp">DRAFT / VERIFY BEFORE PRINT</div>
+  </div>
+  <h1>Build work you can show.</h1>
+  <p class="sub">Labs, mentor reviews, and capstones.</p>
+  <p class="line3">Career help stays honest. Employers make every hiring decision.</p>
+  <div class="pills">
+    <span class="pill">Online</span>
+    <span class="pill">Offline Chennai</span>
+    <span class="pill">Hybrid</span>
+  </div>
+  <div class="goldbar"></div>
+  <div class="cover-bot">
+    <div>
+      <p>hello@nexcrafttech.com</p>
+      <p>nexcrafttech.com/training</p>
+      <p class="muted">Chennai, India · Serving India &amp; Australia</p>
+    </div>
+    <div class="qr"><span>QR<br>PLACEHOLDER</span></div>
+  </div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Spread 1 · Quick hook</p>
+  <h2 class="h-page">Three reasons to open a track.</h2>
+  <div class="hook">
+    <article><div class="num">01</div><div><strong>Live classes</strong><span>Online, in Chennai, or hybrid. Same lab standard.</span></div></article>
+    <article><div class="num">02</div><div><strong>Reviewed capstones</strong><span>A mentor checks the work before the credential.</span></div></article>
+    <article><div class="num">03</div><div><strong>Career support</strong><span>Resume, mocks, and referrals. No job guarantee.</span></div></article>
+  </div>
+  <p class="eyebrow" style="margin-top:7mm">Who it is for</p>
+  <div class="who">
+    <div class="card"><strong>Students</strong><ul class="who"><li>Choosing a first career track.</li></ul></div>
+    <div class="card"><strong>Graduates</strong><ul class="who"><li>Moving into tech, analytics, or finance.</li></ul></div>
+    <div class="card"><strong>Colleges</strong><ul class="who"><li>Booking a workshop or a campus cohort.</li></ul></div>
+  </div>
+  <p class="eyebrow" style="margin-top:7mm">Quotes · DRAFT / VERIFY BEFORE PRINT</p>
+  <div class="quotes">
+    <div class="quote">QUOTE BOX 1<br><br>Leave empty. Do not invent a name, college, or score.</div>
+    <div class="quote">QUOTE BOX 2<br><br>Leave empty. Do not invent a name, college, or score.</div>
+    <div class="quote">QUOTE BOX 3<br><br>Leave empty. Do not invent a name, college, or score.</div>
+  </div>
+  <div class="foot"><span>NexCraft Academy · hello@nexcrafttech.com · Chennai</span><span>02</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Spread 2 · Why NexCraft</p>
+  <h2 class="h-page">How the academy teaches.</h2>
+  <table>
+    <thead><tr><th style="width:18mm"> </th><th>Takeaway</th></tr></thead>
+    <tbody>
+      <tr><td class="kicker">01</td><td>Same lab standard online, in Chennai, or hybrid.</td></tr>
+      <tr><td class="kicker">02</td><td>Projects you can open and explain in an interview.</td></tr>
+      <tr><td class="kicker">03</td><td>Mentor reviews on the work, not slide attendance.</td></tr>
+      <tr><td class="kicker">04</td><td>Credential issued only after labs and capstones.</td></tr>
+      <tr><td class="kicker">05</td><td>Doubt sessions stay with the batch recordings.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p class="kicker">Dual outcome</p>
+    <h3>Credential plus a project portfolio.</h3>
+    <div class="pair">
+      <b>Primary</b><span>NexCraft Academy credential</span>
+      <b>Plus</b><span>Project portfolio</span>
+      <b>Rule</b><span>Issued after labs, mentor review, and capstone submission.</span>
+      <b>Exams</b><span>Exam-prep tracks do not award CFA, FRM, CPA, or CMA.</span>
+    </div>
+  </div>
+  <div class="foot"><span>NexCraft Academy · hello@nexcrafttech.com · Chennai</span><span>03</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Spread 2 · Three paths</p>
+  <h2 class="h-page">Pick a length. Keep the same standard.</h2>
+  <div class="paths">
+    <article class="card">
+      <p class="kicker">Path A</p>
+      <h3>Certification</h3>
+      <p class="time">4 months</p>
+      <ul>
+        <li>Core labs with mentor review.</li>
+        <li>Two reviewed capstone projects.</li>
+        <li>NexCraft Academy credential.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <p class="kicker">Path B</p>
+      <h3>Diploma + Internship</h3>
+      <p class="time">6 months</p>
+      <ul>
+        <li>Full syllabus and labs.</li>
+        <li>Two-month internship block.</li>
+        <li>Mock interviews before applications.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <p class="kicker">Path C</p>
+      <h3>Career Track</h3>
+      <p class="time">10 months</p>
+      <ul>
+        <li>Deeper specialisation labs.</li>
+        <li>Longer applied project block.</li>
+        <li>Portfolio and referral support.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="steps">
+    <article><b class="num">01</b><b>Talk</b><span>Share your background. A counsellor suggests a track.</span></article>
+    <article><b class="num">02</b><b>Choose</b><span>Pick certification, diploma, or the career track.</span></article>
+    <article><b class="num">03</b><b>Build</b><span>Finish labs and capstones a mentor can review.</span></article>
+    <article><b class="num">04</b><b>Practise</b><span>Prepare resume, portfolio, and mock interviews.</span></article>
+    <article><b class="num">05</b><b>Apply</b><span>Use referrals. Employers make every hiring decision.</span></article>
+  </div>
+  <div class="fee">FEES, BATCH DATES, SEAT COUNTS — DRAFT / VERIFY BEFORE PRINT. Leave this box blank until verified.</div>
+  <div class="foot"><span>NexCraft Academy · hello@nexcrafttech.com · Chennai</span><span>04</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Spread 3 · Technology, AI &amp; Cloud</p>
+  <h2 class="h-page">Data and AI tracks.</h2>
+  <p class="lead">School of Technology &amp; AI · 4–10 months · Online · Offline Chennai · Hybrid</p>
+  <p class="kicker" style="margin-bottom:3mm">Syllabus lines · DRAFT / VERIFY BEFORE PRINT</p>
+  <div class="grid4">
+    <article class="card">
+      <p class="kicker">01</p>
+      <h3>Data Science and Artificial Intelligence</h3>
+      <ul>
+        <li>Excel, SQL, Python, and BI dashboards.</li>
+        <li>Machine learning, forecasting, and RAG labs.</li>
+        <li>Capstones a reviewer can rerun.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <p class="kicker">02</p>
+      <h3>Generative AI and Agentic AI Development</h3>
+      <ul>
+        <li>Prompts, retrieval, and cited answers.</li>
+        <li>Tool-using agents with call logs.</li>
+        <li>Evaluation before a feature ships.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <p class="kicker">03</p>
+      <h3>MLOps &amp; LLM Engineering</h3>
+      <ul>
+        <li>Version models, prompts, and datasets.</li>
+        <li>Serve APIs with evaluation gates.</li>
+        <li>Watch drift, cost, and rollbacks.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <p class="kicker">04</p>
+      <h3>Data Engineering &amp; Modern Lakehouse</h3>
+      <ul>
+        <li>Model tables with a stated grain.</li>
+        <li>Test transforms and safe reruns.</li>
+        <li>Audit query cost before dashboards.</li>
+      </ul>
+    </article>
+  </div>
+  <p class="note">Full syllabus: nexcrafttech.com/training</p>
+  <div class="foot"><span>NexCraft Academy · hello@nexcrafttech.com · Chennai</span><span>05</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Spread 3 · Security, cloud, and product</p>
+  <h2 class="h-page">Build, ship, and defend.</h2>
+  <p class="lead">School of Technology &amp; AI · 4–10 months · Online · Offline Chennai · Hybrid</p>
+  <p class="kicker" style="margin-bottom:3mm">Syllabus lines · DRAFT / VERIFY BEFORE PRINT</p>
+  <div class="grid4">
+    <article class="card">
+      <p class="kicker">05</p>
+      <h3>Cyber Security and Ethical Hacking</h3>
+      <ul>
+        <li>Defensive labs on authorised targets.</li>
+        <li>Web, network, and identity checks.</li>
+        <li>Findings written as incident notes.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <p class="kicker">06</p>
+      <h3>Cloud Computing and DevOps</h3>
+      <ul>
+        <li>Linux, containers, and basic CI.</li>
+        <li>Deploy a small app with a runbook.</li>
+        <li>Reliability habits before scale claims.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <p class="kicker">07</p>
+      <h3>Full Stack Web Development</h3>
+      <ul>
+        <li>Interface, API, and data layers.</li>
+        <li>Ship a product slice you can demo.</li>
+        <li>Document routes and known limits.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <p class="kicker">08</p>
+      <h3>Java and JavaScript Full Stack</h3>
+      <ul>
+        <li>Java API beside a JavaScript UI.</li>
+        <li>Auth, data, and a deploy note.</li>
+        <li>One slice ready for a portfolio.</li>
+      </ul>
+    </article>
+  </div>
+  <p class="note">Full syllabus: nexcrafttech.com/training</p>
+  <div class="foot"><span>NexCraft Academy · hello@nexcrafttech.com · Chennai</span><span>06</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Spread 4 · Management and finance</p>
+  <h2 class="h-page">Decisions, products, and models.</h2>
+  <p class="kicker" style="margin-bottom:3mm">Syllabus lines · DRAFT / VERIFY BEFORE PRINT</p>
+  <div class="grid2" style="grid-template-columns: 1fr;">
+    <article class="card">
+      <p class="kicker">Business Analytics</p>
+      <h3>Business Analytics &amp; AI</h3>
+      <p class="meta">4–10 months · Online · Offline Chennai · Hybrid</p>
+      <ul>
+        <li>KPI trees a manager can act on.</li>
+        <li>SQL, Excel, and executive dashboards.</li>
+        <li>Experiments and checked forecasts.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <p class="kicker">Product</p>
+      <h3>Product Management &amp; AI Strategy</h3>
+      <p class="meta">4–10 months · Online · Offline Chennai · Hybrid</p>
+      <ul>
+        <li>Discovery notes and a short PRD.</li>
+        <li>Funnels, guardrails, and eval rubrics.</li>
+        <li>Pricing and a week-one launch metric.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <p class="kicker">Finance</p>
+      <h3>Financial Modeling, Valuation &amp; Analytics</h3>
+      <p class="meta">4–10 months · Online · Offline Chennai · Hybrid</p>
+      <ul>
+        <li>Linked three-statement Excel model.</li>
+        <li>DCF, comps, and sensitivity tables.</li>
+        <li>FP&amp;A pack with a refresh step.</li>
+      </ul>
+    </article>
+  </div>
+  <p class="warn">Finance labs do not award CFA, FRM, CPA, or CMA.</p>
+  <div class="foot"><span>NexCraft Academy · hello@nexcrafttech.com · Chennai</span><span>07</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Spread 4 · Schools</p>
+  <h2 class="h-page">Flagship schools.</h2>
+  <p class="lead">Highlights · DRAFT / VERIFY BEFORE PRINT</p>
+  <div class="grid4 schools">
+    <article class="card">
+      <p class="kicker">Management</p>
+      <h3>Management &amp; Analytics</h3>
+      <p class="meta">SQL · Excel · Power BI</p>
+      <ul><li>Analyst and product decision work.</li></ul>
+    </article>
+    <article class="card">
+      <p class="kicker">Finance</p>
+      <h3>Finance</h3>
+      <p class="meta">Excel · Models · Power BI</p>
+      <ul><li>Models and case notes, not a licence.</li></ul>
+    </article>
+    <article class="card">
+      <p class="kicker">Design</p>
+      <h3>Animation &amp; Design</h3>
+      <p class="meta">Blender · After Effects · Unity</p>
+      <ul>
+        <li>2D, 3D, VFX, and game portfolio pieces.</li>
+        <li>Architectural scenes and sheet sets.</li>
+        <li>Fashion CAD plus a short analytics note.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <p class="kicker">Media</p>
+      <h3>Media &amp; Communications</h3>
+      <p class="meta">Premiere · Presentation labs</p>
+      <ul><li>Advertising, photo, events, and language labs.</li></ul>
+    </article>
+  </div>
+  <p class="note">Project review is the standard. Tool lists can change.</p>
+  <div class="foot"><span>NexCraft Academy · hello@nexcrafttech.com · Chennai</span><span>08</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Spread 5 · Final-year mentorship</p>
+  <h2 class="h-page">Mentor the project. You submit it.</h2>
+  <p class="lead">You own the college submission. We do not submit it.</p>
+  <p class="meta">nexcrafttech.com/training/final-year-projects</p>
+  <table>
+    <thead><tr><th>Domain</th><th>Sample topics</th></tr></thead>
+    <tbody>
+      <tr><td>Generative AI &amp; Agentic AI</td><td>Campus document RAG assistant. Prompt evaluation dashboard.</td></tr>
+      <tr><td>Data Science &amp; ML</td><td>Demand forecasting dashboard. Churn-risk classification notebook.</td></tr>
+      <tr><td>Deep Learning &amp; Vision</td><td>Visual defect check. Camera object counter.</td></tr>
+      <tr><td>Full Stack &amp; Cloud</td><td>Clinic appointment web app. Cloud deploy pipeline.</td></tr>
+      <tr><td>Security &amp; Data Engineering</td><td>Log monitoring desk. ETL quality checks.</td></tr>
+      <tr><td>Mechanical / Civil / CAD</td><td>Mechanical assembly drawings. BIM coordination model.</td></tr>
+    </tbody>
+  </table>
+  <div class="fyp-steps">
+    <article><b>SCOPE</b><p>Tighten the problem and what done means.</p></article>
+    <article><b>CODE</b><p>Review architecture and code at checkpoints.</p></article>
+    <article><b>REPORT</b><p>Structure method, results, and limits.</p></article>
+    <article><b>VIVA</b><p>Rehearse design, metrics, and the demo.</p></article>
+  </div>
+  <p class="note">Sample topics · DRAFT / VERIFY BEFORE PRINT</p>
+  <div class="foot"><span>NexCraft Academy · hello@nexcrafttech.com · Chennai</span><span>09</span></div>
+</section>
+
+<section class="page cover back">
+  <div class="back-top">
+    <div class="brandrow">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="8" y="8" width="16" height="16" transform="rotate(45 16 16)" fill="none" stroke="#d4af6a" stroke-width="1.6"/>
+        <rect x="12" y="12" width="8" height="8" transform="rotate(45 16 16)" fill="#d4af6a"/>
+      </svg>
+      <div class="word">NEXCRAFT TECHNOLOGIES<small>NEXCRAFT ACADEMY</small></div>
+    </div>
+    <div class="stamp">DRAFT / VERIFY BEFORE PRINT</div>
+  </div>
+  <h1>For colleges and training cells.</h1>
+  <div class="pills" style="margin-top:6mm">
+    <span class="pill">Online</span>
+    <span class="pill">Offline Chennai</span>
+    <span class="pill">Hybrid</span>
+  </div>
+  <div class="college">
+    <article class="card"><ul class="college"><li>Workshops, MoUs, and scheduled cohorts.</li></ul></article>
+    <article class="card"><ul class="college"><li>Same project reviews for campus batches.</li></ul></article>
+    <article class="card"><ul class="college"><li>Final-year mentorship with viva practice.</li></ul></article>
+    <article class="card"><ul class="college"><li>Corporate cohorts scoped with the sponsor.</li></ul></article>
+  </div>
+  <div class="back-bot">
+    <div>
+      <p>hello@nexcrafttech.com</p>
+      <p>nexcrafttech.com/training</p>
+      <p class="muted">Chennai, India · Serving India &amp; Australia</p>
+    </div>
+    <div class="qr" style="width:32mm;height:32mm"><span>QR<br>PLACEHOLDER</span></div>
+  </div>
+</section>
+
+</body>
+</html>

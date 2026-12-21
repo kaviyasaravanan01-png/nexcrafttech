@@ -17,7 +17,13 @@ const servicesData = [
 const pageData = [
   { title: "Home", description: "NexCraft Technologies main page", type: "page", href: "/" },
   { title: "NexCraft Academy", description: "Training in AI, software, data and engineering", type: "page", href: "/training" },
+  { title: "Final Year Projects", description: "Mentored academic projects with code reviews and viva prep", type: "page", href: "/training/final-year-projects" },
   { title: "Data Science and Artificial Intelligence", description: "Flagship NexCraft Academy course", type: "page", href: "/training/data-science-and-artificial-intelligence" },
+  { title: "MLOps & LLM Engineering", description: "NexCraft Academy production AI, evaluation, and serving track", type: "page", href: "/training/mlops-and-llm-engineering" },
+  { title: "Data Engineering & Modern Lakehouse", description: "NexCraft Academy lakehouse, ELT, and orchestration track", type: "page", href: "/training/data-engineering-and-modern-lakehouse" },
+  { title: "Business Analytics & AI", description: "NexCraft Academy decision-science and BI track", type: "page", href: "/training/business-analytics-and-ai" },
+  { title: "Product Management & AI Strategy", description: "NexCraft Academy product discovery and AI feature track", type: "page", href: "/training/product-management-and-ai-strategy" },
+  { title: "Financial Modeling, Valuation & Analytics", description: "NexCraft Academy modelling, DCF, and FP&A track", type: "page", href: "/training/financial-modeling-valuation-and-analytics" },
   { title: "School of Technology & AI", description: "NexCraft Academy technology and AI school", type: "page", href: "/training/schools/technology-ai" },
   { title: "Courses", description: "Software, AI, data, cloud and CAD/CAM courses in Chennai", type: "page", href: "/courses" },
   { title: "AI Engineer Course", description: "Machine learning, deep learning and LLM engineering", type: "page", href: "/courses/ai-engineer" },

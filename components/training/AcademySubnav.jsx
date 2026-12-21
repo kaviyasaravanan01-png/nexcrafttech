@@ -8,6 +8,7 @@ const LINKS = [
   { label: "Schools", href: "/training#schools", id: "schools" },
   { label: "Learning Paths", href: "/training#paths", id: "paths" },
   { label: "Projects", href: "/training#projects", id: "projects" },
+  { label: "Final Year", href: "/training/final-year-projects", id: "fyp" },
   { label: "Mentors", href: "/training#mentors", id: "mentors" },
   { label: "Placements", href: "/training#placements", id: "placements" },
   { label: "For Colleges", href: "/training#colleges", id: "colleges" },
@@ -25,6 +26,7 @@ export default function AcademySubnav() {
   const pathname = usePathname();
   const [hash, setHash] = useState("");
   const onHub = pathname === "/training";
+  const onFyp = pathname === "/training/final-year-projects";
   const subnavRef = useRef(null);
 
   useEffect(() => {
@@ -61,9 +63,11 @@ export default function AcademySubnav() {
         <div className="academy-subnav-links">
           {LINKS.map((link) => {
             const schoolsActive = link.id === "schools" && (!onHub || hash === "schools" || hash === "courses" || !hash);
-            const active = onHub
-              ? (link.id === "schools" ? schoolsActive : hash === link.id)
-              : link.id === "schools";
+            const active = onFyp
+              ? link.id === "fyp"
+              : onHub
+                ? (link.id === "schools" ? schoolsActive : hash === link.id)
+                : link.id === "schools";
             return (
               <Link
                 key={link.id}

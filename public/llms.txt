@@ -18,6 +18,7 @@
 
 - Academy hub: https://nexcrafttech.com/training
 - All schools: https://nexcrafttech.com/training/schools
+- Final Year Projects: https://nexcrafttech.com/training/final-year-projects
 - School of Technology & AI: https://nexcrafttech.com/training/schools/technology-ai
 - School of Management & Analytics: https://nexcrafttech.com/training/schools/management
 - School of Finance: https://nexcrafttech.com/training/schools/finance
@@ -33,6 +34,11 @@ Course pages use https://nexcrafttech.com/training/[slug]. Examples:
 - https://nexcrafttech.com/training/cyber-security-and-ethical-hacking
 - https://nexcrafttech.com/training/cloud-computing-and-devops
 - https://nexcrafttech.com/training/full-stack-web-development
+- https://nexcrafttech.com/training/mlops-and-llm-engineering
+- https://nexcrafttech.com/training/data-engineering-and-modern-lakehouse
+- https://nexcrafttech.com/training/business-analytics-and-ai
+- https://nexcrafttech.com/training/product-management-and-ai-strategy
+- https://nexcrafttech.com/training/financial-modeling-valuation-and-analytics
 
 CFA, FRM, CPA, and CMA pages describe exam-oriented preparation. NexCraft Academy does not issue those official credentials.
 

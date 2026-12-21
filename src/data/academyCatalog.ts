@@ -1,6 +1,8 @@
 // DRAFT PLACEHOLDER CURRICULUM - replace with verified NexCraft metrics, fees, and syllabi before launch
 // DRAFT PLACEHOLDER CONTENT — replace with verified NexCraft metrics, fees & outcomes before launch
 
+import { NEW_ACADEMY_COURSES } from "./academyNewCourses";
+
 export type CourseMode = "Online" | "Offline (Chennai)" | "Hybrid";
 export type LearningPathId = "certification" | "diploma" | "advanced";
 export type FaqCategory = "General" | "Academics & Curriculum" | "Placements & Internships";
@@ -10,6 +12,7 @@ export interface SyllabusModule {
   title: string;
   hours?: string;
   summary?: string;
+  deliverable?: string;
   topics: string[];
 }
 
@@ -6244,7 +6247,9 @@ export const COURSES: Course[] = [
         "a": "Agree a cohort plan, run a pilot workshop, and hand over a playbook. Capstone work includes Cohort Brief, Pilot Workshop, Team Playbook."
       }
     ]
-  }
+  },
+  // DRAFT PLACEHOLDER CONTENT — replace with verified NexCraft metrics, fees & outcomes before launch
+  ...NEW_ACADEMY_COURSES,
 ];
 
 export const HUB_CAPSTONES: CapstoneProject[] = [

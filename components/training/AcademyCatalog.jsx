@@ -33,7 +33,7 @@ export default function AcademyCatalog() {
     });
   }, [tab, query]);
 
-  const visible = query.trim() ? filtered : filtered.slice(0, 6);
+  const visible = query.trim() || tab !== "all" ? filtered : filtered.slice(0, 6);
   const school = tab === "all" ? null : getSchool(tab);
 
   return (

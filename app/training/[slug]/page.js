@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Award, CheckCircle2 } from "lucide-react";
 import AcademyBreadcrumb from "@/components/training/AcademyBreadcrumb";
-import AcademyBrochure from "@/components/training/AcademyBrochure";
+import AcademyBrochure, { BrochureTrigger } from "@/components/training/AcademyBrochure";
 import AcademyCurriculum from "@/components/training/AcademyCurriculum";
 import AcademyEnquiry from "@/components/training/AcademyEnquiry";
 import AcademyFaqGrouped from "@/components/training/AcademyFaqGrouped";
@@ -235,10 +235,23 @@ export default async function CoursePage({ params }) {
         </div>
       </section>
 
+      <section className="academy-section" aria-labelledby="course-tools-title">
+        <div className="academy-section-head">
+          <p className="academy-eyebrow">Toolkit</p>
+          <h2 id="course-tools-title">Tools you will practise</h2>
+        </div>
+        <div className="academy-tool-grid">
+          {course.tools.map((tool) => (
+            <div key={tool} className="academy-tool-badge">{tool}</div>
+          ))}
+        </div>
+      </section>
+
       <section className="academy-section" aria-labelledby="course-curriculum-title">
         <div className="academy-section-head">
           <p className="academy-eyebrow">Curriculum</p>
           <h2 id="course-curriculum-title">Module-by-module syllabus</h2>
+          <BrochureTrigger />
         </div>
         <AcademyCurriculum modules={course.modules} />
       </section>

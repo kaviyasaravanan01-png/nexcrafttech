@@ -4,6 +4,7 @@ import AcademyEnquiry from "@/components/training/AcademyEnquiry";
 import AcademyFaq from "@/components/training/AcademyFaq";
 import AcademyColleges from "@/components/training/AcademyColleges";
 import AcademyJsonLd from "@/components/training/AcademyJsonLd";
+import FinalYearProjectsBanner from "@/components/training/FinalYearProjectsBanner";
 import {
   AcademyMentors,
   AcademyPaths,
@@ -38,6 +39,7 @@ export default function TrainingPage() {
       <AcademyPaths />
       <AcademyCatalog />
       <AcademyProjects />
+      <FinalYearProjectsBanner />
       <AcademyProcess />
       <AcademyMentors />
       <AcademyStories />
