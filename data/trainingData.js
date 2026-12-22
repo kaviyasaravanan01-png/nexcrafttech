@@ -76,7 +76,7 @@ const course = (item) => ({
 
 export const ACADEMY_COURSES = [
   course({
-    slug: "generative-ai-agentic-ai",
+    slug: "generative-ai-and-agentic-ai-development",
     track: "ai-data",
     trackLabel: "AI & Data",
     title: "Generative AI & Agentic AI",
@@ -94,7 +94,7 @@ export const ACADEMY_COURSES = [
     roles: ["Generative AI Engineer", "AI Application Developer"],
   }),
   course({
-    slug: "data-science-ai",
+    slug: "data-science-and-artificial-intelligence",
     track: "ai-data",
     trackLabel: "AI & Data",
     title: "Data Science & AI",
@@ -112,7 +112,7 @@ export const ACADEMY_COURSES = [
     roles: ["Junior Data Analyst", "Data Science Associate"],
   }),
   course({
-    slug: "machine-learning-mlops",
+    slug: "mlops-and-llm-engineering",
     track: "ai-data",
     trackLabel: "AI & Data",
     title: "Machine Learning & MLOps",
@@ -130,7 +130,7 @@ export const ACADEMY_COURSES = [
     roles: ["ML Engineer", "MLOps Associate"],
   }),
   course({
-    slug: "data-engineering",
+    slug: "data-engineering-and-modern-lakehouse",
     track: "ai-data",
     trackLabel: "AI & Data",
     title: "Data Engineering",
@@ -148,7 +148,7 @@ export const ACADEMY_COURSES = [
     roles: ["Data Engineer", "Analytics Engineer"],
   }),
   course({
-    slug: "business-analytics-ai",
+    slug: "business-analytics-and-ai",
     track: "ai-data",
     trackLabel: "AI & Data",
     title: "Business Analytics & AI",
@@ -166,7 +166,7 @@ export const ACADEMY_COURSES = [
     roles: ["Business Analyst", "BI Analyst"],
   }),
   course({
-    slug: "full-stack-web",
+    slug: "full-stack-web-development",
     track: "software-cloud",
     trackLabel: "Software & Cloud",
     title: "Full Stack Web Development",
@@ -202,7 +202,7 @@ export const ACADEMY_COURSES = [
     roles: ["Backend Developer", "API Engineer"],
   }),
   course({
-    slug: "cloud-computing-devops",
+    slug: "cloud-computing-and-devops",
     track: "software-cloud",
     trackLabel: "Software & Cloud",
     title: "Cloud Computing & DevOps",
@@ -220,7 +220,7 @@ export const ACADEMY_COURSES = [
     roles: ["Cloud Associate", "DevOps Engineer"],
   }),
   course({
-    slug: "cybersecurity-fundamentals",
+    slug: "cyber-security-and-ethical-hacking",
     track: "software-cloud",
     trackLabel: "Software & Cloud",
     title: "Cybersecurity Fundamentals",
@@ -346,7 +346,7 @@ export const ACADEMY_COURSES = [
     roles: ["CNC Programmer", "CAM Engineer"],
   }),
   course({
-    slug: "product-management-analytics",
+    slug: "product-management-and-ai-strategy",
     track: "business",
     trackLabel: "Business & Corporate",
     title: "Product Management & Analytics",

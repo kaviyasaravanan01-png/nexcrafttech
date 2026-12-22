@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import BrochureToolbar from "@/components/training/BrochureToolbar";
 import { LEARNING_PATHS, getAllCourseSlugs, getCourse, getSchool } from "@/src/data/academyCatalog";
 import { resolveCourseLanding } from "@/src/data/academyCourseLanding";
+import { pageSocial } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getAllCourseSlugs().map((slug) => ({ slug }));
@@ -11,10 +12,19 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const course = getCourse(slug);
   if (!course) return { title: "Brochure not found", robots: { index: false, follow: true } };
+  const title = `${course.title} Brochure`;
+  const description = `${course.title} brochure from NexCraft Academy. Labs, mentor review, and capstones. Exam-prep tracks do not award CFA, FRM, CPA, or CMA.`;
   return {
-    title: `${course.title} Brochure`,
-    description: `${course.title} course brochure from NexCraft Academy.`,
+    title,
+    description,
     robots: { index: false, follow: true },
+    ...pageSocial({
+      title: `${title} | NexCraft Academy`,
+      description,
+      path: `/training/${course.slug}/brochure`,
+      image: course.heroImage,
+      imageAlt: `${course.title} brochure visual`,
+    }),
   };
 }
 
@@ -190,7 +200,8 @@ export default async function BrochurePage({ params, searchParams }) {
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <p className="brochure-note">Hiring decisions stay with employers.</p>
+          <p className="brochure-note">Hiring decisions stay with employers. NexCraft Academy does not guarantee a job.</p>
+          <p className="brochure-note">Exam-prep tracks do not award CFA, FRM, CPA, or CMA.</p>
 
           <div className="brochure-cta">
             <h3>Enrolment</h3>
