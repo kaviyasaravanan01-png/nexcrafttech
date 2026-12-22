@@ -184,6 +184,7 @@ Completed because the request stopped here. Source: `finalYearProjectsData.ts`.
 
 - Headline: `Mentor the project. You submit it.`
 - Rule: `You own the college submission. We do not submit it.`
+- Live course pages open a printable brochure at `/training/[slug]/brochure`. A separate static PDF per course is still TODO.
 - Path: `nexcrafttech.com/training/final-year-projects`
 
 | Domain | Sample topics |

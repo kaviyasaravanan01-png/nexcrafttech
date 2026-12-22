@@ -13,10 +13,10 @@ export const ACADEMY_EMAIL = "hello@nexcrafttech.com"; // TODO: confirm domain i
 
 // TODO: replace with verified NexCraft metrics
 export const ACADEMY_METRICS = [
-  { value: "2,400+", label: "Learners trained" },
-  { value: "18+", label: "Industry mentors" },
-  { value: "45+", label: "Hiring partners" },
-  { value: "100%", label: "Project-based" },
+  { value: "7", label: "Academy schools" },
+  { value: "4 / 6 / 10", label: "Month paths" },
+  { value: "3 modes", label: "Online, Chennai, hybrid" },
+  { value: "DRAFT", label: "Partner metrics pending" },
 ];
 
 export const ACADEMY_HERO = {
@@ -28,7 +28,7 @@ export const ACADEMY_HERO = {
     { src: img("photo-1524178232363-1fb2b075b655", 800), alt: "Classroom workshop with students and a mentor" },
     { src: img("photo-1531482615713-2afd69097998", 800), alt: "Students working through a coding exercise together" },
   ],
-  trustCard: "4.9/5 Learner Rating · Practical Labs", // TODO: replace with verified rating
+  trustCard: "Practical labs · Mentor review",
 };
 
 export const LEARNING_PATHS = [

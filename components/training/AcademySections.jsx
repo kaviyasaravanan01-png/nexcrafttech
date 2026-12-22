@@ -98,6 +98,7 @@ export function AcademyMentors() {
       <div className="academy-section-head">
         <p className="academy-eyebrow">Mentors</p>
         <h2 id="academy-mentors-title">Industry practitioners in the classroom</h2>
+        <p className="academy-draft-note">Mentor names, photos, and years: DRAFT / VERIFY BEFORE PRINT.</p>
       </div>
       <div className="academy-mentor-grid">
         {ACADEMY_MENTORS.map((mentor) => (
@@ -121,6 +122,7 @@ export function AcademyStories() {
       <div className="academy-section-head">
         <p className="academy-eyebrow">Student stories</p>
         <h2 id="academy-stories-title">Campus work, certificates, and placement support</h2>
+        <p className="academy-draft-note">Student names, quotes, and transitions: DRAFT / VERIFY BEFORE PRINT. No placement guarantee.</p>
       </div>
       <div className="academy-story-grid">
         {STUDENT_STORIES.map((story) => (

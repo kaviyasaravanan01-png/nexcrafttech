@@ -17,7 +17,7 @@ export const FYP_BANNER = {
   eyebrow: "Final Year Projects",
   title: "Need a mentor for your academic project?",
   lead:
-    "Browse domain topics, then request a scoped mentorship plan for implementation support, report structure, and viva preparation.",
+    "Browse domain topics, then request a scoped mentorship plan. You own the college submission. We do not submit it.",
   image:
     "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80",
   imageAlt: "Mentor reviewing code with a learner at a workstation",

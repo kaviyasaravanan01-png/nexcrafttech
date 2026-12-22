@@ -3960,3 +3960,31 @@ body.brochure-view .academy-page {
   .brochure-toolbar { align-items: stretch; }
   .brochure-toolbar .academy-btn { width: 100%; }
 }
+
+.academy-draft-note { margin: 0.9rem 0 0; color: #c4c4cc; font-size: 13px; }
+.academy-pdf-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 0.8rem; }
+.academy-pdf-row a { color: #e8c882; }
+.academy-pdf-row span { color: #c4c4cc; font-size: 13px; }
+.academy-get-grid .academy-highlight-card p { margin: 0; color: #c4c4cc; }
+.academy-matrix-filters { display: grid; gap: 10px; margin: 0 0 1rem; }
+.academy-matrix-wrap { overflow-x: auto; border: 1px solid rgba(212,175,106,0.28); background: #111113; }
+.academy-matrix { width: 100%; border-collapse: collapse; min-width: 860px; }
+.academy-matrix th,
+.academy-matrix td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid rgba(212,175,106,0.18); color: #e4e4e7; font-size: 14px; }
+.academy-matrix th { color: #d4af6a; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.academy-matrix td strong { display: block; color: #fff; }
+.academy-matrix td span { display: block; margin-top: 4px; color: #c4c4cc; font-size: 12px; }
+.academy-matrix a { color: #e8c882; word-break: break-all; }
+.academy-gate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.academy-gate-grid li { background: #111113; border: 1px solid rgba(212,175,106,0.28); padding: 1.1rem; }
+.academy-gate-grid span { color: #d4af6a; font-weight: 700; letter-spacing: 0.08em; }
+.academy-gate-grid h3 { margin: 0.4rem 0; color: #fff; }
+.academy-gate-grid p { margin: 0; color: #c4c4cc; }
+.academy-gate-faq { display: grid; gap: 12px; margin-top: 1rem; }
+.academy-gate-faq article { background: #111113; border: 1px solid rgba(212,175,106,0.2); padding: 1rem 1.1rem; }
+.academy-gate-faq h3 { margin: 0 0 0.35rem; color: #fff; font-size: 1rem; }
+.academy-gate-faq p { margin: 0; color: #c4c4cc; }
+@media (max-width: 700px) {
+  .academy-gate-grid { grid-template-columns: 1fr; }
+  .academy-matrix { min-width: 720px; }
+}

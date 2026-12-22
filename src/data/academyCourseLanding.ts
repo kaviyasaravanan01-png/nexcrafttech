@@ -333,7 +333,7 @@ const FLAGSHIP_FAQS: CourseFAQ[] = [
 export const FLAGSHIP_LANDING: Partial<Course> = {
   tagline: "(Generative AI & Agentic AI Integrated)",
   heroImage: FLAGSHIP_HERO_IMAGE,
-  heroBadges: ["Dual Certification", "Online & Chennai Offline", "4.9/5 Learner Rating"], // TODO: replace rating with verified figure
+  heroBadges: ["Dual Certification", "Online & Chennai Offline", "Mentor-reviewed labs"],
   heroDescription: [
     "This flagship NexCraft Academy programme takes you from spreadsheet and SQL foundations through Python, statistics, machine learning, deep learning, and NLP, then into the tools used on current AI teams. You will work with Tableau, Power BI, Transformers, Hugging Face, LLM APIs, prompt engineering, embeddings, vector databases, RAG pipelines, and agentic workflows, and you will keep every project on GitHub.",
     "Labs also cover BigQuery, AWS, FastAPI, Streamlit, and Docker so a capstone can move from a notebook to a small demo another person can run. The course is taught as live blended training with recordings, doubt-clearing, and mentor review, online or at the Chennai centre.",
@@ -341,7 +341,7 @@ export const FLAGSHIP_LANDING: Partial<Course> = {
   trustMetrics: [
     { value: "Dual Certification", label: "Data Science & AI", sublabel: "Plus Generative AI & Agentic AI" },
     { value: "3 Learning Paths", label: "4 / 6 / 10 Months", sublabel: "Certification, diploma, or master track" },
-    { value: "200+ Hours", label: "Learning", sublabel: "Live labs, recordings, and projects" }, // TODO: replace with verified hours
+    { value: "DRAFT", label: "Learning hours", sublabel: "DRAFT / VERIFY BEFORE PRINT" },
     { value: "360°", label: "Career Support", sublabel: "Portfolio, mocks, and referrals" },
   ],
   keyHighlights: [
@@ -624,7 +624,7 @@ export function resolveCourseLanding(course: Course): Course {
   return {
     ...merged,
     tagline: merged.tagline || merged.outcome,
-    heroBadges: merged.heroBadges || [merged.duration, merged.modes.join(" · "), `${merged.rating}/5 Learner Rating`],
+    heroBadges: merged.heroBadges || [merged.duration, merged.modes.join(" · "), "Mentor-reviewed labs"],
     heroDescription: merged.heroDescription || [merged.summary, merged.outcome],
     trustMetrics: merged.trustMetrics || [
       { value: merged.duration, label: "Duration", sublabel: "Path depends on counselling" },
@@ -662,5 +662,6 @@ export function resolveCourseLanding(course: Course): Course {
 
 export function courseMetaDescription(course: Course): string {
   const landing = resolveCourseLanding(course);
-  return landing.heroDescription?.[0] || `${course.summary} ${course.outcome}`;
+  const lead = landing.heroDescription?.[0] || `${course.summary} ${course.outcome}`;
+  return `${course.title} course at NexCraft Academy, ${course.duration}. ${lead}`;
 }

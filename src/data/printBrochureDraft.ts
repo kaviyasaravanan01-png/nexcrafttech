@@ -172,6 +172,7 @@ export const PRINT_SCHOOL_HIGHLIGHTS = ["management", "finance", "animation-desi
 export const PRINT_FYP = {
   path: FYP_PATH,
   rule: "You own the college submission. We do not submit it.",
+  coursePdfNote: "Printable brochure: /training/[slug]/brochure. Static per-course PDF files: TODO.",
   domains: FYP_DOMAINS.filter((domain) => domain.id !== "all").map((domain) => ({
     id: domain.id,
     label: domain.label,

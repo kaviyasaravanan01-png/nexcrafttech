@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Clock3, MonitorPlay, Star } from "lucide-react";
+import { Clock3, MonitorPlay } from "lucide-react";
 import AcademyImage from "@/components/training/AcademyImage";
 import { COURSES, SCHOOLS, getCoursesForSchool, getSchool } from "@/src/data/academyCatalog";
 
@@ -83,7 +83,6 @@ export default function AcademyCatalog() {
                   <div className="academy-course-meta">
                     <span><Clock3 size={12} aria-hidden="true" /> {course.duration}</span>
                     <span><MonitorPlay size={12} aria-hidden="true" /> {course.modes[0]}</span>
-                    <span><Star size={12} aria-hidden="true" /> {course.rating}</span>
                   </div>
                   <p>{course.outcome}</p>
                   <span className="academy-course-cta">View {course.title} syllabus</span>

@@ -7,6 +7,7 @@ import AcademyCurriculum from "@/components/training/AcademyCurriculum";
 import AcademyEnquiry from "@/components/training/AcademyEnquiry";
 import AcademyFaqGrouped from "@/components/training/AcademyFaqGrouped";
 import AcademyIcon from "@/components/training/AcademyIcon";
+import AcademyInternshipGates from "@/components/training/AcademyInternshipGates";
 import AcademyImage from "@/components/training/AcademyImage";
 import AcademyJsonLd from "@/components/training/AcademyJsonLd";
 import AcademyQuickEnquiry from "@/components/training/AcademyQuickEnquiry";
@@ -162,6 +163,11 @@ export default async function CoursePage({ params }) {
         <div className="academy-section-head">
           <p className="academy-eyebrow">Course overview</p>
           <h2 id="course-overview-title">A clear path from foundations to portfolio</h2>
+          <div className="academy-pdf-row">
+            <BrochureTrigger>Download course PDF</BrochureTrigger>
+            <a href={`/training/${course.slug}/brochure`}>Open printable brochure</a>
+            <span>Static course PDF file: TODO</span>
+          </div>
         </div>
         <div className="academy-overview-grid">
           <article className="academy-overview-card academy-overview-wide">
@@ -251,7 +257,11 @@ export default async function CoursePage({ params }) {
         <div className="academy-section-head">
           <p className="academy-eyebrow">Curriculum</p>
           <h2 id="course-curriculum-title">Module-by-module syllabus</h2>
-          <BrochureTrigger />
+          <div className="academy-pdf-row">
+            <BrochureTrigger>Download course PDF</BrochureTrigger>
+            <a href={`/training/${course.slug}/brochure`}>Open printable brochure</a>
+            <span>Static course PDF file: TODO</span>
+          </div>
         </div>
         <AcademyCurriculum modules={course.modules} />
       </section>
@@ -374,6 +384,8 @@ export default async function CoursePage({ params }) {
           </div>
         </section>
       )}
+
+      <AcademyInternshipGates />
 
       <section className="academy-section" aria-labelledby="course-faq-title">
         <div className="academy-section-head">
