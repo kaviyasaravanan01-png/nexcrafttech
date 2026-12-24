@@ -13,6 +13,16 @@ import AcademyJsonLd from "@/components/training/AcademyJsonLd";
 import AcademyQuickEnquiry from "@/components/training/AcademyQuickEnquiry";
 import { LEARNING_PATHS, getAllCourseSlugs, getCourse, getSchool } from "@/src/data/academyCatalog";
 import { courseMetaDescription, resolveCourseLanding } from "@/src/data/academyCourseLanding";
+import {
+  ACADEMY_CONTACT_EMAIL,
+  COHORT_FORMAT,
+  FYP_CONTACT_NOTE,
+  OFFER_LOCK_NOTICE,
+  OFFER_VALID_THROUGH_LABEL,
+  REFUND_POLICY,
+  formatInr,
+  getCoursePricing,
+} from "@/src/data/printBrochureDraft";
 import { courseModeValue, faqJsonLd, pageSocial, SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -46,10 +56,11 @@ export default async function CoursePage({ params }) {
   const course = resolveCourseLanding(raw);
   const school = getSchool(course.schoolSlug);
   const url = `${SITE_URL}/training/${course.slug}`;
+  const pricing = getCoursePricing(course.slug);
   const pathCards = course.pathCards || LEARNING_PATHS.filter((path) => course.learningPaths.includes(path.id)).map((path) => ({
     ...path,
     name: path.id === "certification" ? "Certification" : path.id === "diploma" ? "Diploma + 2M Internship" : "Master Track + 6M On-Job Project",
-    duration: path.id === "certification" ? "4 Months" : path.id === "diploma" ? "6 Months" : "10 Months",
+    duration: path.id === "certification" ? "Up to 3–4 Months" : path.id === "diploma" ? "6 Months" : "10 Months",
   }));
   const projectGridClass = course.projects.length >= 6 ? "academy-project-grid is-six" : course.projects.length === 4 ? "academy-project-grid is-four" : "academy-project-grid";
 
@@ -122,6 +133,13 @@ export default async function CoursePage({ params }) {
             <a href="#enquire" className="academy-btn academy-btn-gold">ENQUIRE NOW</a>
             <AcademyBrochure course={course} />
           </div>
+          {pricing && (
+            <p className="academy-offer-lock" role="status">
+              <strong>{OFFER_LOCK_NOTICE}</strong>
+              <span>{OFFER_VALID_THROUGH_LABEL} (six months from December 2026).</span>
+              <a href={`mailto:${ACADEMY_CONTACT_EMAIL}`}>{ACADEMY_CONTACT_EMAIL}</a>
+            </p>
+          )}
         </div>
         <div className="academy-course-hero-side">
           <div className="academy-course-hero-media">
@@ -130,6 +148,42 @@ export default async function CoursePage({ params }) {
           <AcademyQuickEnquiry courseTitle={course.title} />
         </div>
       </section>
+
+      {pricing && (
+        <section className="academy-section" aria-labelledby="course-fees-title">
+          <div className="academy-section-head">
+            <p className="academy-eyebrow">Fees (INR only)</p>
+            <h2 id="course-fees-title">Standard, offer, and how to lock the rate</h2>
+            <p className="academy-lead">
+              {COHORT_FORMAT.duration}. {COHORT_FORMAT.batches}. {COHORT_FORMAT.batchSize}. {COHORT_FORMAT.installments}
+            </p>
+          </div>
+          <div className="academy-price-grid">
+            <div className="academy-price-card">
+              <dt>Standard</dt>
+              <dd>{formatInr(pricing.standardInr)}</dd>
+            </div>
+            <div className="academy-price-card">
+              <dt>Offer</dt>
+              <dd><s>{formatInr(pricing.standardInr)}</s>{formatInr(pricing.offerInr)}</dd>
+            </div>
+            {pricing.studentIdInr != null ? (
+              <div className="academy-price-card">
+                <dt>Student ID</dt>
+                <dd>{formatInr(pricing.studentIdInr)}</dd>
+              </div>
+            ) : (
+              <div className="academy-price-card">
+                <dt>Student ID</dt>
+                <dd>Not offered on this track</dd>
+              </div>
+            )}
+          </div>
+          <p>{REFUND_POLICY}</p>
+          <p>{FYP_CONTACT_NOTE}</p>
+          <p>NexCraft Academy does not guarantee placement. Exam-prep tracks do not award CFA, FRM, CPA, or CMA.</p>
+        </section>
+      )}
 
       <section className="academy-section" aria-label="Course trust metrics">
         <div className="academy-metrics academy-course-metrics">

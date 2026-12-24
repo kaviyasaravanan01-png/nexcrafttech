@@ -158,7 +158,7 @@ export interface Course {
   pathCards?: CoursePathCard[];
 }
 
-export const ACADEMY_EMAIL = "hello@nexcrafttech.com"; // TODO: confirm domain inbox before launch
+export const ACADEMY_EMAIL = "nexcrafttech@gmail.com";
 
 export const ACADEMY_MODES: CourseMode[] = ["Online", "Offline (Chennai)", "Hybrid"];
 

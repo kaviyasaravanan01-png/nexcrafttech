@@ -2,6 +2,15 @@ import { notFound } from "next/navigation";
 import BrochureToolbar from "@/components/training/BrochureToolbar";
 import { LEARNING_PATHS, getAllCourseSlugs, getCourse, getSchool } from "@/src/data/academyCatalog";
 import { resolveCourseLanding } from "@/src/data/academyCourseLanding";
+import {
+  ACADEMY_CONTACT_EMAIL,
+  COHORT_FORMAT,
+  OFFER_LOCK_NOTICE,
+  OFFER_VALID_THROUGH_LABEL,
+  REFUND_POLICY,
+  formatInr,
+  getCoursePricing,
+} from "@/src/data/printBrochureDraft";
 import { pageSocial } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -64,6 +73,7 @@ export default async function BrochurePage({ params, searchParams }) {
   const paragraphs = overviewParagraphs(course);
   const modes = (course.modes || []).map((mode) => (mode === "Offline (Chennai)" ? "Offline (Chennai)" : mode)).join(" · ");
   const autoPrint = query?.print === "1";
+  const pricing = getCoursePricing(course.slug);
 
   return (
     <div className="brochure-shell">
@@ -90,7 +100,7 @@ export default async function BrochurePage({ params, searchParams }) {
             Career support is included. Hiring decisions stay with employers.
           </p>
           <footer className="brochure-cover-foot">
-            <span>hello@nexcrafttech.com</span>
+            <span>nexcrafttech@gmail.com</span>
             <span>nexcrafttech.com/training/{course.slug}</span>
             <span>Chennai, India · Serving India & Australia</span>
           </footer>
@@ -202,6 +212,21 @@ export default async function BrochurePage({ params, searchParams }) {
           </ul>
           <p className="brochure-note">Hiring decisions stay with employers. NexCraft Academy does not guarantee a job.</p>
           <p className="brochure-note">Exam-prep tracks do not award CFA, FRM, CPA, or CMA.</p>
+          {pricing && (
+            <>
+              <h3>Fees (INR only)</h3>
+              <p className="brochure-note"><strong>{OFFER_LOCK_NOTICE}</strong> {OFFER_VALID_THROUGH_LABEL} (six months from December 2026).</p>
+              <p className="brochure-note">
+                Standard {formatInr(pricing.standardInr)}. Offer {formatInr(pricing.offerInr)}.
+                {pricing.studentIdInr != null
+                  ? ` Student ID ${formatInr(pricing.studentIdInr)}.`
+                  : " Student-ID pricing is not offered on this track."}
+              </p>
+              <p className="brochure-note">{COHORT_FORMAT.duration}. {COHORT_FORMAT.batches}. {COHORT_FORMAT.batchSize}. {COHORT_FORMAT.installments}</p>
+              <p className="brochure-note">{REFUND_POLICY}</p>
+              <p className="brochure-note">Static course PDF file: TODO.</p>
+            </>
+          )}
 
           <div className="brochure-cta">
             <h3>Enrolment</h3>
@@ -210,7 +235,7 @@ export default async function BrochurePage({ params, searchParams }) {
               <li><strong>Step 2</strong> Discovery Call</li>
               <li><strong>Step 3</strong> Join Next Batch</li>
             </ol>
-            <p>Write to <a href="mailto:hello@nexcrafttech.com">hello@nexcrafttech.com</a> to start.</p>
+            <p>Write to <a href="mailto:nexcrafttech@gmail.com">nexcrafttech@gmail.com</a> to start.</p>
           </div>
         </section>
       </article>

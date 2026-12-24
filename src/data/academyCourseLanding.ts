@@ -15,6 +15,15 @@ import type {
   SyllabusModule,
   TrustMetric,
 } from "./academyCatalog";
+import {
+  ACADEMY_CONTACT_EMAIL,
+  COHORT_FORMAT,
+  OFFER_LOCK_NOTICE,
+  OFFER_VALID_THROUGH_LABEL,
+  REFUND_POLICY,
+  formatInr,
+  getCoursePricing,
+} from "./academyPricing";
 
 const img = (id: string, w = 1200) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -31,7 +40,7 @@ const FLAGSHIP_MODULES: SyllabusModule[] = [
     summary:
       "This opening module gets every learner onto the same toolchain before the analytics work begins. You will set up Python, notebooks, GitHub, and the NexCraft Learning Hub, then practise the weekly lab rhythm used across the rest of the programme.",
     topics: [
-      "Programme map across the 4, 6, and 10 month paths",
+      "Programme map for weekday and weekend batches (up to 3–4 months, max 10 learners)",
       "Laptop, Python, notebook, and GitHub setup",
       "How labs, mentor reviews, and capstone submissions work",
       "Using the NexCraft Learning Hub for notes and recordings",
@@ -271,7 +280,7 @@ const FLAGSHIP_FAQS: CourseFAQ[] = [
   {
     category: "General",
     q: "Who is this Data Science and Artificial Intelligence programme for?",
-    a: "The track is built for graduates, career switchers, and working professionals who want analyst-to-AI skills they can show in a portfolio. Commerce, arts, science, engineering, and IT or non-IT backgrounds can join. A counsellor call confirms the starting point and whether the 4, 6, or 10 month path is the better fit.",
+    a: "The track is built for graduates, career switchers, and working professionals who want analyst-to-AI skills they can show in a portfolio. Commerce, arts, science, engineering, and IT or non-IT backgrounds can join. A counsellor call confirms the starting point, weekday or weekend batch, and the current INR offer.",
   },
   {
     category: "General",
@@ -286,7 +295,12 @@ const FLAGSHIP_FAQS: CourseFAQ[] = [
   {
     category: "General",
     q: "How do fees and instalments work?",
-    a: "Fees depend on the learning path and batch. A counsellor shares the current fee note, what is included, and whether an instalment plan is available for that intake. Nothing on this page is a published fee quote.",
+    a: `This track is Standard ${formatInr(15000)}, Offer ${formatInr(7000)}, Student ID ${formatInr(5000)}. Offer pricing is time-bound and ${OFFER_VALID_THROUGH_LABEL.toLowerCase()}. ${OFFER_LOCK_NOTICE}. Installments are available. Contact us for installment terms at ${ACADEMY_CONTACT_EMAIL}.`,
+  },
+  {
+    category: "General",
+    q: "What is the refund policy?",
+    a: REFUND_POLICY,
   },
   {
     category: "Academics & Curriculum",
@@ -301,7 +315,7 @@ const FLAGSHIP_FAQS: CourseFAQ[] = [
   {
     category: "Academics & Curriculum",
     q: "How many hours of learning should I plan for?",
-    a: "The draft plan is 200+ hours of live sessions, labs, recordings, and project work across the full curriculum. Weekly load depends on the 4, 6, or 10 month path. Recordings and notes in the NexCraft Learning Hub help you catch up if a live session clashes with work or college.",
+    a: "The draft plan is 200+ hours of live sessions, labs, recordings, and project work across the full curriculum. Cohorts run up to 3–4 months, weekday or weekend, with a maximum of 10 learners per batch. Recordings and notes in the NexCraft Learning Hub help you catch up if a live session clashes with work or college.",
   },
   {
     category: "Academics & Curriculum",
@@ -326,7 +340,7 @@ const FLAGSHIP_FAQS: CourseFAQ[] = [
   {
     category: "Placements & Internships",
     q: "How can an employer verify my certificate?",
-    a: "After labs, mentor review, and capstone submission, NexCraft Academy issues a verified project-based credential. Employers can write to hello@nexcrafttech.com and ask us to confirm completion. We confirm enrolment and completion status; we do not share private learner records beyond that check.",
+    a: `After labs, mentor review, and capstone submission, NexCraft Academy issues a verified project-based credential. Employers can write to ${ACADEMY_CONTACT_EMAIL} and ask us to confirm completion. We confirm enrolment and completion status; we do not share private learner records beyond that check.`,
   },
 ];
 
@@ -340,7 +354,7 @@ export const FLAGSHIP_LANDING: Partial<Course> = {
   ],
   trustMetrics: [
     { value: "Dual Certification", label: "Data Science & AI", sublabel: "Plus Generative AI & Agentic AI" },
-    { value: "3 Learning Paths", label: "4 / 6 / 10 Months", sublabel: "Certification, diploma, or master track" },
+    { value: "3–4 months", label: "Cohort length", sublabel: "Weekday or weekend · max 10 learners" },
     { value: "DRAFT", label: "Learning hours", sublabel: "DRAFT / VERIFY BEFORE PRINT" },
     { value: "360°", label: "Career Support", sublabel: "Portfolio, mocks, and referrals" },
   ],
@@ -357,7 +371,7 @@ export const FLAGSHIP_LANDING: Partial<Course> = {
     { icon: "FolderKanban", title: "Capstone Portfolio", description: "Finish reviewed projects with READMEs, screenshots, and a GitHub trail." },
     { icon: "Network", title: "Alumni Network Access", description: "Stay connected with NexCraft Academy learners for project feedback and role leads." },
     { icon: "Award", title: "Verified Dual Certification", description: "Earn NexCraft Academy credentials after labs, mentor review, and capstone submission." },
-    { icon: "CreditCard", title: "Flexible EMI Options", description: "Ask counselling about instalment plans for the path and batch you choose." },
+    { icon: "CreditCard", title: "Installments", description: "Installments are available. Contact us for installment terms." },
     { icon: "FolderKanban", title: "GitHub Portfolio Trail", description: "Keep labs, READMEs, and capstone commits in one reviewable history." },
     { icon: "MonitorPlay", title: "Weekday and Weekend Batches", description: "Counselling shares the live timetable that fits work or college." },
     { icon: "Award", title: "Responsible AI Practice", description: "Evaluation, citation, and human review stay part of every generative AI lab." },
@@ -451,8 +465,8 @@ export const FLAGSHIP_LANDING: Partial<Course> = {
     },
   ],
   enrollmentSteps: [
-    { step: "Step 1", title: "Application Submission", description: "Share your background, preferred mode, and the path you are considering through the enquiry form or a note to hello@nexcrafttech.com." },
-    { step: "Step 2", title: "Discovery Call & Counselling", description: "A counsellor reviews your starting point, weekly availability, and whether the 4, 6, or 10 month path is realistic." },
+    { step: "Step 1", title: "Application Submission", description: `Share your background, preferred mode, and the path you are considering through the enquiry form or a note to ${ACADEMY_CONTACT_EMAIL}.` },
+    { step: "Step 2", title: "Discovery Call & Counselling", description: "A counsellor reviews your starting point, weekday or weekend availability, and locks the current INR offer if it is still valid." },
     { step: "Step 3", title: "Confirmation, Orientation & Batch Start", description: "After confirmation you receive batch details, Learning Hub access, and the orientation checklist before the first live class." },
   ],
   careerTransitions: [
@@ -465,17 +479,23 @@ export const FLAGSHIP_LANDING: Partial<Course> = {
   employerQuotes: [],
   referralBanner: {
     title: "Refer a learner to NexCraft Academy",
-    description: "If a friend is comparing data science programmes, share this course page or ask them to write to hello@nexcrafttech.com. Referral rewards, when offered for an intake, are confirmed in writing during counselling.",
+    description: `If a friend is comparing data science programmes, share this course page or ask them to write to ${ACADEMY_CONTACT_EMAIL}. Referral rewards, when offered for an intake, are confirmed in writing during counselling.`,
     cta: "Ask about referrals",
   },
   pathCards: [
     {
       id: "certification",
       name: "Certification",
-      duration: "4 Months",
+      duration: "Up to 3–4 Months",
       popular: false,
       outcome: "Portfolio + 2 Capstones",
-      points: ["Core skills and guided labs", "2 capstone projects", "Verified certificate", "Mentor-reviewed portfolio pack"],
+      points: [
+        "Weekday and weekend batches, max 10 learners",
+        "Core skills and guided labs",
+        "2 capstone projects",
+        "Verified certificate",
+        "Installments available — contact us for installment terms",
+      ],
     },
     {
       id: "diploma",
@@ -578,7 +598,7 @@ function fallbackOverview(course: Course): CourseOverview {
   return {
     intro: `${course.summary} ${course.outcome}`,
     topicsSummary: `The ${course.title} syllabus is organised as mentor-reviewed modules with labs, tools practice, and a capstone. You will use ${course.tools.slice(0, 6).join(", ")} and related tools on guided exercises.`,
-    roadmapParagraph: `You start with foundations, move through the core modules, and finish with project work. The ${course.duration} window depends on the learning path chosen during counselling.`,
+    roadmapParagraph: `You start with foundations, move through the core modules, and finish with project work. Cohorts run ${COHORT_FORMAT.duration.toLowerCase()}, with weekday and weekend batches and a maximum of 10 learners.`,
     idealCandidates: `This track suits graduates, career switchers, and working professionals who can practise every week. A counsellor call confirms whether ${course.title} matches your background.`,
     eligibility: "Eligibility is skill-first. You should be ready to attend live sessions, complete labs, and submit projects for review. Prior specialist experience is useful but not required.",
     industriesHiring: ["Technology", "Finance", "Banking", "Healthcare", "E-commerce", "Retail", "Telecom", "Marketing", "Entertainment", "Logistics"],
@@ -618,16 +638,44 @@ function fallbackFaqs(course: Course): CourseFAQ[] {
   }));
 }
 
+function pricingFaqs(slug: string): CourseFAQ[] {
+  const pricing = getCoursePricing(slug);
+  if (!pricing) return [];
+  const studentLine =
+    pricing.studentIdInr == null
+      ? "Student-ID pricing is not available on this track."
+      : `Student ID ${formatInr(pricing.studentIdInr)}.`;
+  return [
+    {
+      category: "General",
+      q: "How do fees and instalments work?",
+      a: `Standard ${formatInr(pricing.standardInr)}. Offer ${formatInr(pricing.offerInr)}. ${studentLine} Offer pricing is time-bound and ${OFFER_VALID_THROUGH_LABEL.toLowerCase()}. ${OFFER_LOCK_NOTICE}. ${COHORT_FORMAT.installments} Write to ${ACADEMY_CONTACT_EMAIL}.`,
+    },
+    {
+      category: "General",
+      q: "What is the refund policy?",
+      a: REFUND_POLICY,
+    },
+  ];
+}
+
 export function resolveCourseLanding(course: Course): Course {
   const merged = course.slug === FLAGSHIP_SLUG ? { ...course, ...FLAGSHIP_LANDING } : course;
   const overview = merged.overview || fallbackOverview(merged);
+  const priced = Boolean(getCoursePricing(course.slug));
+  const duration = priced ? "Up to 3–4 Months" : merged.duration;
+  const extraFaqs = course.slug === FLAGSHIP_SLUG ? [] : pricingFaqs(course.slug);
+  const faqs = extraFaqs.length
+    ? [...extraFaqs, ...fallbackFaqs(merged).filter((item) => !/fees|instalments|refund/i.test(item.q))]
+    : fallbackFaqs(merged);
   return {
     ...merged,
+    duration,
     tagline: merged.tagline || merged.outcome,
-    heroBadges: merged.heroBadges || [merged.duration, merged.modes.join(" · "), "Mentor-reviewed labs"],
+    heroBadges: merged.heroBadges || [duration, merged.modes.join(" · "), "Mentor-reviewed labs"],
     heroDescription: merged.heroDescription || [merged.summary, merged.outcome],
     trustMetrics: merged.trustMetrics || [
-      { value: merged.duration, label: "Duration", sublabel: "Path depends on counselling" },
+      { value: duration, label: "Duration", sublabel: "Weekday or weekend · max 10 learners" },
       { value: String(merged.modules.length), label: "Modules", sublabel: "Mentor-reviewed syllabus" },
       { value: String(merged.projects.length), label: "Projects", sublabel: "Capstone portfolio" },
       { value: "360°", label: "Career Support", sublabel: "Mocks, portfolio, referrals" },
@@ -651,17 +699,17 @@ export function resolveCourseLanding(course: Course): Course {
     employerQuotes: merged.employerQuotes || [],
     referralBanner: merged.referralBanner || {
       title: "Refer a learner to NexCraft Academy",
-      description: "Share this course page or ask a friend to write to hello@nexcrafttech.com.",
+      description: `Share this course page or ask a friend to write to ${ACADEMY_CONTACT_EMAIL}.`,
       cta: "Ask about referrals",
     },
     modules: fallbackModules(merged),
     projects: fallbackProjects(merged),
-    faqs: fallbackFaqs(merged),
+    faqs,
   };
 }
 
 export function courseMetaDescription(course: Course): string {
   const landing = resolveCourseLanding(course);
   const lead = landing.heroDescription?.[0] || `${course.summary} ${course.outcome}`;
-  return `${course.title} course at NexCraft Academy, ${course.duration}. ${lead}`;
+  return `${course.title} course at NexCraft Academy, ${landing.duration}. ${lead}`;
 }

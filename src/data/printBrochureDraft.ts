@@ -3,14 +3,37 @@
 // Course titles, schools, and final-year domains are checked against the live catalog files.
 
 import { getCourse, getSchool, type Course } from "./academyCatalog";
+import {
+  ACADEMY_CONTACT_EMAIL,
+  COHORT_FORMAT,
+  FYP_CONTACT_NOTE,
+  OFFER_LOCK_NOTICE,
+  OFFER_VALID_THROUGH_LABEL,
+  REFUND_POLICY,
+  formatInr,
+} from "./academyPricing";
 import { FYP_DOMAINS, FYP_PATH, FYP_PROJECTS } from "./finalYearProjectsData";
+
+export {
+  ACADEMY_CONTACT_EMAIL,
+  COHORT_FORMAT,
+  FYP_CONTACT_NOTE,
+  MGMT_FINANCE_TRACK_SLUGS,
+  OFFER_LOCK_NOTICE,
+  OFFER_VALID_THROUGH_LABEL,
+  REFUND_POLICY,
+  TECH_TRACK_SLUGS,
+  formatInr,
+  getCoursePricing,
+} from "./academyPricing";
+export type { CoursePricing } from "./academyPricing";
 
 export const PRINT_STATUS = "DRAFT / VERIFY BEFORE PRINT" as const;
 
 export const PRINT_BRAND = {
   academy: "NexCraft Academy",
   company: "NexCraft Technologies",
-  email: "hello@nexcrafttech.com",
+  email: ACADEMY_CONTACT_EMAIL,
   site: "nexcrafttech.com/training",
   fypPath: FYP_PATH,
   city: "Chennai, India",
@@ -59,9 +82,15 @@ export const PRINT_PATHS = [
   {
     id: "certification",
     name: "Certification",
-    duration: "4 months",
+    duration: "Up to 3–4 months",
     deliverable: "Portfolio and two capstones",
-    points: ["Core labs with mentor review", "Two reviewed capstone projects", "NexCraft Academy credential"],
+    points: [
+      "Weekday and weekend batches, max 10 learners",
+      "Core labs with mentor review",
+      "Two reviewed capstone projects",
+      "NexCraft Academy credential",
+      "Installments available — contact us for installment terms",
+    ],
   },
   {
     id: "diploma",
@@ -171,7 +200,8 @@ export const PRINT_SCHOOL_HIGHLIGHTS = ["management", "finance", "animation-desi
 
 export const PRINT_FYP = {
   path: FYP_PATH,
-  rule: "You own the college submission. We do not submit it.",
+  rule: FYP_CONTACT_NOTE,
+  contact: ACADEMY_CONTACT_EMAIL,
   coursePdfNote: "Printable brochure: /training/[slug]/brochure. Static per-course PDF files: TODO.",
   domains: FYP_DOMAINS.filter((domain) => domain.id !== "all").map((domain) => ({
     id: domain.id,
@@ -200,9 +230,31 @@ export const PRINT_COLLEGE = {
   points: [
     "Workshops, MoUs, and scheduled cohorts",
     "Same project reviews for campus batches",
-    "Final-year mentorship with viva practice",
+    "Final-year mentorship by direct contact only — you own the college submission",
     "Corporate cohorts scoped with the sponsor",
   ],
+};
+
+export const PRINT_COMMERCIAL = {
+  offerLock: OFFER_LOCK_NOTICE,
+  offerValidThrough: OFFER_VALID_THROUGH_LABEL,
+  refund: REFUND_POLICY,
+  installments: COHORT_FORMAT.installments,
+  contact: ACADEMY_CONTACT_EMAIL,
+  noPlacement: "NexCraft Academy does not guarantee placement. Hiring decisions stay with employers.",
+  examNote: PRINT_CREDENTIAL.examNote,
+  brochureLinks: "/training/[slug]/brochure",
+  coursePdfTodo: "Static per-course PDF files: TODO.",
+  techPricing: {
+    standard: formatInr(15000),
+    offer: formatInr(7000),
+    studentId: formatInr(5000),
+  },
+  mgmtPricing: {
+    standard: formatInr(20000),
+    offer: formatInr(8000),
+    studentId: null as string | null,
+  },
 };
 
 export function printBrochureCourseIndex(): Pick<Course, "slug" | "title" | "schoolSlug">[] {

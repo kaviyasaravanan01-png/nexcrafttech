@@ -2955,6 +2955,58 @@ body {
   background: #111113;
   border-radius: 16px;
 }
+.academy-offer-lock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 1rem 0 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(212,175,106,0.55);
+  background: rgba(212,175,106,0.12);
+  border-radius: 12px;
+  color: #f3e6c8;
+}
+.academy-offer-lock strong {
+  color: #e8c882;
+  font-size: 0.95rem;
+}
+.academy-offer-lock span,
+.academy-offer-lock a {
+  color: #e4e4e7;
+  font-size: 0.9rem;
+}
+.academy-price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.academy-price-card {
+  border: 1px solid rgba(255,255,255,0.08);
+  background: #111113;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+}
+.academy-price-card dt {
+  margin: 0;
+  color: #a1a1aa;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.academy-price-card dd {
+  margin: 0.25rem 0 0;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.academy-price-card dd s {
+  color: #a1a1aa;
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-right: 0.4rem;
+}
 .academy-path-card,
 .academy-mentor-card,
 .academy-story-card,
