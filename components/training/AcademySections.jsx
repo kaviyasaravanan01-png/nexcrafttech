@@ -1,6 +1,7 @@
 import AcademyImage from "@/components/training/AcademyImage";
 import { HUB_CAPSTONES, LEARNING_PATHS } from "@/src/data/academyCatalog";
 import { getConsentedMentors, getConsentedStudentStories } from "@/src/data/academyPeople";
+import { resolveAcademyPhoto } from "@/src/data/academyPeoplePhotos";
 import {
   ACADEMY_TOOLS,
   PLACEMENT_SUPPORT,
@@ -104,7 +105,7 @@ export function AcademyMentors() {
         {mentors.map((mentor) => (
           <article key={mentor.name} className="academy-mentor-card">
             <div className="academy-portrait">
-              <AcademyImage src={mentor.photo} alt={mentor.name} className="object-cover object-[50%_18%]" initials={mentor.name.split(" ").map((part) => part[0]).join("")} />
+              <AcademyImage src={resolveAcademyPhoto(mentor.photo)} alt={mentor.name} className="object-cover object-[50%_18%]" initials={mentor.name.split(" ").map((part) => part[0]).join("")} />
             </div>
             <h3>{mentor.name}</h3>
             <p className="academy-role">{mentor.role}</p>
@@ -136,12 +137,12 @@ export function AcademyStories() {
           {stories.map((story) => (
             <article key={story.name} className="academy-story-card">
               <div className="academy-portrait">
-                <AcademyImage src={story.photo} alt={story.name} className="object-cover object-[50%_18%]" initials={story.name.replace(".", "").split(" ").map((part) => part[0]).join("")} />
+                <AcademyImage src={resolveAcademyPhoto(story.photo)} alt={story.name} className="object-cover object-[50%_18%]" initials={story.name.replace(".", "").split(" ").map((part) => part[0]).join("")} />
               </div>
               <p>“{story.quote}”</p>
               <strong>{story.name}</strong>
               <span>{story.course}</span>
-              {story.transition ? <em>{story.transition}</em> : null}
+              {story.label ? <em>{story.label}</em> : null}
             </article>
           ))}
         </div>
