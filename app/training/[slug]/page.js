@@ -17,7 +17,6 @@ import {
   ACADEMY_CONTACT_EMAIL,
   COHORT_FORMAT,
   FYP_CONTACT_NOTE,
-  OFFER_LOCK_NOTICE,
   OFFER_VALID_THROUGH_LABEL,
   REFUND_POLICY,
   formatInr,
@@ -135,8 +134,7 @@ export default async function CoursePage({ params }) {
           </div>
           {pricing && (
             <p className="academy-offer-lock" role="status">
-              <strong>{OFFER_LOCK_NOTICE}</strong>
-              <span>{OFFER_VALID_THROUGH_LABEL} (six months from December 2026).</span>
+              <strong>{OFFER_VALID_THROUGH_LABEL}</strong>
               <a href={`mailto:${ACADEMY_CONTACT_EMAIL}`}>{ACADEMY_CONTACT_EMAIL}</a>
             </p>
           )}
@@ -153,7 +151,7 @@ export default async function CoursePage({ params }) {
         <section className="academy-section" aria-labelledby="course-fees-title">
           <div className="academy-section-head">
             <p className="academy-eyebrow">Fees (INR only)</p>
-            <h2 id="course-fees-title">Standard, offer, and how to lock the rate</h2>
+            <h2 id="course-fees-title">Course fees</h2>
             <p className="academy-lead">
               {COHORT_FORMAT.duration}. {COHORT_FORMAT.batches}. {COHORT_FORMAT.batchSize}. {COHORT_FORMAT.installments}
             </p>
@@ -220,7 +218,6 @@ export default async function CoursePage({ params }) {
           <div className="academy-pdf-row">
             <BrochureTrigger>Download course PDF</BrochureTrigger>
             <a href={`/training/${course.slug}/brochure`}>Open printable brochure</a>
-            <span>Static course PDF file: TODO</span>
           </div>
         </div>
         <div className="academy-overview-grid">
@@ -266,7 +263,7 @@ export default async function CoursePage({ params }) {
       <section className="academy-section" aria-labelledby="course-credential-title">
         <div className="academy-section-head">
           <p className="academy-eyebrow">Credentials and learning hub</p>
-          <h2 id="course-credential-title">Dual certification, with one place to study</h2>
+          <h2 id="course-credential-title">Credentials</h2>
         </div>
         <div className="academy-credential-grid">
           <article className="academy-certificate academy-certificate-frame academy-dual-card">
@@ -314,7 +311,6 @@ export default async function CoursePage({ params }) {
           <div className="academy-pdf-row">
             <BrochureTrigger>Download course PDF</BrochureTrigger>
             <a href={`/training/${course.slug}/brochure`}>Open printable brochure</a>
-            <span>Static course PDF file: TODO</span>
           </div>
         </div>
         <AcademyCurriculum modules={course.modules} />

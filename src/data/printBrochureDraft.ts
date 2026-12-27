@@ -121,7 +121,7 @@ export const PRINT_WHY: PrintBullet[] = [
   { icon: "FolderKanban", text: "Projects you can open and explain in an interview." },
   { icon: "Users", text: "Mentor reviews on the work, not slide attendance." },
   { icon: "Award", text: "Credential issued only after labs and capstones." },
-  { icon: "MessageCircle", text: "Doubt sessions stay with the batch recordings." },
+  { icon: "MessageCircle", text: "Doubt sessions are live with the batch. Learning Hub recordings are coming soon." },
 ];
 
 export const PRINT_TECH_TRACKS: PrintCourseCard[] = [

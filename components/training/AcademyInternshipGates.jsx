@@ -1,4 +1,4 @@
-import { PRINT_CREDENTIAL, PRINT_STATUS } from "@/src/data/printBrochureDraft";
+import { PRINT_CREDENTIAL } from "@/src/data/printBrochureDraft";
 
 const GATES = [
   {
@@ -25,7 +25,7 @@ const FAQS = [
   },
   {
     q: "Are classes and doubt sessions recorded?",
-    a: "Doubt sessions stay with the batch recordings, so you can revisit the lab later.",
+    a: "Doubt sessions are live with the batch. Learning Hub recordings are coming soon.",
   },
   {
     q: "Does this page promise a job?",
@@ -50,7 +50,6 @@ export default function AcademyInternshipGates() {
         ))}
       </ol>
       <p className="academy-draft-note">{PRINT_CREDENTIAL.primary} plus a {PRINT_CREDENTIAL.secondary.toLowerCase()}. {PRINT_CREDENTIAL.examNote}</p>
-      <p className="academy-draft-note">Internship dates and seat counts: {PRINT_STATUS}.</p>
       <div className="academy-gate-faq">
         {FAQS.map((item) => (
           <article key={item.q}>

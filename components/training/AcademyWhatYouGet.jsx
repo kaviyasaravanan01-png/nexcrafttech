@@ -1,5 +1,5 @@
 import { Award, Briefcase, FolderKanban, MessageCircle } from "lucide-react";
-import { PRINT_CREDENTIAL, PRINT_STATUS } from "@/src/data/printBrochureDraft";
+import { PRINT_CREDENTIAL } from "@/src/data/printBrochureDraft";
 
 const CARDS = [
   {
@@ -44,7 +44,6 @@ export default function AcademyWhatYouGet() {
         })}
       </div>
       <p className="academy-draft-note">{PRINT_CREDENTIAL.examNote}</p>
-      <p className="academy-draft-note">Fees, batch dates, seat counts, and partner metrics: {PRINT_STATUS}.</p>
     </section>
   );
 }

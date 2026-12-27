@@ -6,13 +6,10 @@
 const img = (id, w = 1200) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
-const portrait = (id, w = 700) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${w}&q=80`;
-
 export const ACADEMY_EMAIL = "nexcrafttech@gmail.com";
 
-export const OFFER_VALID_THROUGH_LABEL = "Valid through 30 June 2027";
-export const OFFER_LOCK_NOTICE = "Offer expires soon — contact to lock";
+export const OFFER_VALID_THROUGH_LABEL = "Offer valid through 30 June 2027";
+export const OFFER_LOCK_NOTICE = "Offer valid through 30 June 2027";
 
 export const ACADEMY_PRICING = {
   currency: "INR",
@@ -29,7 +26,6 @@ export const ACADEMY_METRICS = [
   { value: "7", label: "Academy schools" },
   { value: "4 / 6 / 10", label: "Month paths" },
   { value: "3 modes", label: "Online, Chennai, hybrid" },
-  { value: "DRAFT", label: "Partner metrics pending" },
 ];
 
 export const ACADEMY_HERO = {
@@ -436,38 +432,7 @@ export const PROCESS_STEPS = [
   { n: "05", title: "Placement Support", desc: "Referrals and application help. No placement guarantee." },
 ];
 
-// TODO: replace with verified mentor profiles and photos
-export const ACADEMY_MENTORS = [
-  { name: "Arjun Mehta", role: "Lead AI Engineer", years: "9 years", background: "Applied ML and document AI", photo: portrait("photo-1566492031773-4f4e44671857") },
-  { name: "Priya Natarajan", role: "Cloud Architect", years: "11 years", background: "AWS and platform delivery", photo: portrait("photo-1573497019940-1c28c88b4f3e") },
-  { name: "Rahul Iyer", role: "Senior BIM Specialist", years: "8 years", background: "Revit coordination for commercial projects", photo: portrait("photo-1531891437562-4301cf35b7e4") },
-  { name: "Meera Krishnan", role: "Full Stack Mentor", years: "7 years", background: "Product engineering and code review", photo: portrait("photo-1573497019236-17f8177b81e8") },
-];
-
-// TODO: replace with verified student stories
-export const STUDENT_STORIES = [
-  {
-    name: "Karthik S.",
-    quote: "The labs forced me to finish projects I could actually show in interviews.",
-    course: "Data Science & AI",
-    transition: "Fresher → Junior Data Analyst",
-    photo: portrait("photo-1615109398623-88346a601842"),
-  },
-  {
-    name: "Ananya R.",
-    quote: "Mentor reviews made my portfolio clearer than any certificate alone.",
-    course: "Full Stack Web Development",
-    transition: "Support role → Junior Developer",
-    photo: portrait("photo-1544005313-94ddf0286df2"),
-  },
-  {
-    name: "Naveen P.",
-    quote: "BIM sheets and clash notes were the part employers asked about first.",
-    course: "Revit (BIM)",
-    transition: "Diploma graduate → BIM Modeller",
-    photo: portrait("photo-1507591064344-4c6ce005b128"),
-  },
-];
+export { ACADEMY_MENTORS, STUDENT_STORIES } from "@/src/data/academyPeople";
 
 export const CAMPUS_GALLERY = [
   { src: img("photo-1522071820081-009f0129c71c", 800), alt: "Learners collaborating at a table" },
@@ -489,7 +454,7 @@ export const ACADEMY_FAQS = [
   { q: "How is the certificate verified?", a: "Certificates are issued after labs, mentor review, and capstone submission. Employers can ask us to confirm completion." },
   { q: "Is there an internship?", a: "The Diploma + Internship path includes a live internship block. Other tracks focus on capstone projects." },
   { q: "Can fees be paid in installments?", a: "Yes. Installments are available. Contact us for installment terms at nexcrafttech@gmail.com." },
-  { q: "What is the current offer and how long is it valid?", a: "Offer pricing is time-bound and valid through 30 June 2027 (six months from December 2026). Offer expires soon — contact to lock the current rate. Tracks 1–8: Standard INR 15,000, Offer INR 7,000, Student ID INR 5,000. Tracks 9–11 (Business Analytics & AI, Product Management & AI Strategy, Financial Modeling, Valuation & Analytics): Standard INR 20,000, Offer INR 8,000. Those three tracks have no student-ID discount." },
+  { q: "What is the current offer and how long is it valid?", a: "Offer valid through 30 June 2027. Tracks 1–8: Standard INR 15,000, Offer INR 7,000, Student ID INR 5,000. Tracks 9–11 (Business Analytics & AI, Product Management & AI Strategy, Financial Modeling, Valuation & Analytics): Standard INR 20,000, Offer INR 8,000. Those three tracks have no student-ID discount." },
   { q: "What is the refund policy?", a: "You may apply for a refund before batch start, after 1 month, and up to 75% course completion, subject to an approved reason and review." },
   { q: "Do you guarantee placement?", a: "No. We provide resume help, mock interviews, portfolio review, and referrals. Hiring decisions stay with employers." },
 ];

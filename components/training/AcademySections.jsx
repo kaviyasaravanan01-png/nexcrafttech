@@ -1,12 +1,10 @@
 import AcademyImage from "@/components/training/AcademyImage";
 import { HUB_CAPSTONES, LEARNING_PATHS } from "@/src/data/academyCatalog";
+import { getConsentedMentors, getConsentedStudentStories } from "@/src/data/academyPeople";
 import {
-  ACADEMY_MENTORS,
   ACADEMY_TOOLS,
-  CAMPUS_GALLERY,
   PLACEMENT_SUPPORT,
   PROCESS_STEPS,
-  STUDENT_STORIES,
 } from "@/data/trainingData";
 
 export function AcademyPaths() {
@@ -93,22 +91,27 @@ export function AcademyProcess() {
 }
 
 export function AcademyMentors() {
+  const mentors = getConsentedMentors();
+  if (!mentors.length) return null;
+
   return (
     <section id="mentors" className="academy-section" aria-labelledby="academy-mentors-title">
       <div className="academy-section-head">
         <p className="academy-eyebrow">Mentors</p>
         <h2 id="academy-mentors-title">Industry practitioners in the classroom</h2>
-        <p className="academy-draft-note">Mentor names, photos, and years: DRAFT / VERIFY BEFORE PRINT.</p>
       </div>
       <div className="academy-mentor-grid">
-        {ACADEMY_MENTORS.map((mentor) => (
+        {mentors.map((mentor) => (
           <article key={mentor.name} className="academy-mentor-card">
             <div className="academy-portrait">
               <AcademyImage src={mentor.photo} alt={mentor.name} className="object-cover object-[50%_18%]" initials={mentor.name.split(" ").map((part) => part[0]).join("")} />
             </div>
             <h3>{mentor.name}</h3>
             <p className="academy-role">{mentor.role}</p>
-            <p>{mentor.years} · {mentor.background}</p>
+            {mentor.quote ? <p>{mentor.quote}</p> : null}
+            {mentor.years || mentor.background ? (
+              <p>{[mentor.years, mentor.background].filter(Boolean).join(" · ")}</p>
+            ) : null}
           </article>
         ))}
       </div>
@@ -117,31 +120,32 @@ export function AcademyMentors() {
 }
 
 export function AcademyStories() {
+  const stories = getConsentedStudentStories();
+
   return (
     <section id="placements" className="academy-section" aria-labelledby="academy-stories-title">
       <div className="academy-section-head">
-        <p className="academy-eyebrow">Student stories</p>
-        <h2 id="academy-stories-title">Campus work, certificates, and placement support</h2>
-        <p className="academy-draft-note">Student names, quotes, and transitions: DRAFT / VERIFY BEFORE PRINT. No placement guarantee.</p>
+        <p className="academy-eyebrow">{stories.length ? "Student stories" : "Placements"}</p>
+        <h2 id="academy-stories-title">
+          {stories.length ? "Campus work, certificates, and placement support" : "Certificates and placement support"}
+        </h2>
+        <p className="academy-draft-note">No placement guarantee.</p>
       </div>
-      <div className="academy-story-grid">
-        {STUDENT_STORIES.map((story) => (
-          <article key={story.name} className="academy-story-card">
-            <div className="academy-portrait">
-              <AcademyImage src={story.photo} alt={story.name} className="object-cover object-[50%_18%]" initials={story.name.replace(".", "").split(" ").map((part) => part[0]).join("")} />
-            </div>
-            <p>“{story.quote}”</p>
-            <strong>{story.name}</strong>
-            <span>{story.course}</span>
-            <em>{story.transition}</em>
-          </article>
-        ))}
-      </div>
-      <div className="academy-gallery">
-        {CAMPUS_GALLERY.map((photo) => (
-          <AcademyImage key={photo.src} src={photo.src} alt={photo.alt} />
-        ))}
-      </div>
+      {stories.length ? (
+        <div className="academy-story-grid">
+          {stories.map((story) => (
+            <article key={story.name} className="academy-story-card">
+              <div className="academy-portrait">
+                <AcademyImage src={story.photo} alt={story.name} className="object-cover object-[50%_18%]" initials={story.name.replace(".", "").split(" ").map((part) => part[0]).join("")} />
+              </div>
+              <p>“{story.quote}”</p>
+              <strong>{story.name}</strong>
+              <span>{story.course}</span>
+              {story.transition ? <em>{story.transition}</em> : null}
+            </article>
+          ))}
+        </div>
+      ) : null}
       <div className="academy-proof">
         <div className="academy-certificate academy-certificate-frame">
           <p className="academy-eyebrow">Certificate</p>

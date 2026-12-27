@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { getConsentedMentors } from "@/src/data/academyPeople";
 
 const LINKS = [
   { label: "Schools", href: "/training#schools", id: "schools" },
   { label: "Learning Paths", href: "/training#paths", id: "paths" },
   { label: "Projects", href: "/training#projects", id: "projects" },
   { label: "Final Year", href: "/training/final-year-projects", id: "fyp" },
-  { label: "Mentors", href: "/training#mentors", id: "mentors" },
+  ...(getConsentedMentors().length ? [{ label: "Mentors", href: "/training#mentors", id: "mentors" }] : []),
   { label: "Placements", href: "/training#placements", id: "placements" },
   { label: "For Colleges", href: "/training#colleges", id: "colleges" },
 ];

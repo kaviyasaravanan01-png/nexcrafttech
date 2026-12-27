@@ -18,7 +18,6 @@ import type {
 import {
   ACADEMY_CONTACT_EMAIL,
   COHORT_FORMAT,
-  OFFER_LOCK_NOTICE,
   OFFER_VALID_THROUGH_LABEL,
   REFUND_POLICY,
   formatInr,
@@ -38,12 +37,12 @@ const FLAGSHIP_MODULES: SyllabusModule[] = [
     title: "Orientation & Setup",
     hours: "8 Hours",
     summary:
-      "This opening module gets every learner onto the same toolchain before the analytics work begins. You will set up Python, notebooks, GitHub, and the NexCraft Learning Hub, then practise the weekly lab rhythm used across the rest of the programme.",
+      "This opening module gets every learner onto the same toolchain before the analytics work begins. You will set up Python, notebooks, and GitHub, then practise the weekly lab rhythm used across the rest of the programme. NexCraft Learning Hub access is coming soon.",
     topics: [
       "Programme map for weekday and weekend batches (up to 3–4 months, max 10 learners)",
       "Laptop, Python, notebook, and GitHub setup",
       "How labs, mentor reviews, and capstone submissions work",
-      "Using the NexCraft Learning Hub for notes and recordings",
+      "NexCraft Learning Hub for notes and recordings — Coming soon",
       "Academic integrity, citation, and project documentation",
     ],
   },
@@ -285,7 +284,7 @@ const FLAGSHIP_FAQS: CourseFAQ[] = [
   {
     category: "General",
     q: "Are classes online, offline in Chennai, or hybrid?",
-    a: "NexCraft Academy runs Online, Offline (Chennai), and Hybrid batches. Weekday and weekend options are shared during counselling so you can match the timetable to work or college. Hybrid learners attend live sessions and use the same labs, recordings, and mentor reviews as campus batches.",
+    a: "NexCraft Academy runs Online, Offline (Chennai), and Hybrid batches. Weekday and weekend options are shared during counselling so you can match the timetable to work or college. Hybrid learners attend live sessions and use the same labs and mentor reviews as campus batches. Learning Hub recordings are coming soon.",
   },
   {
     category: "General",
@@ -295,7 +294,7 @@ const FLAGSHIP_FAQS: CourseFAQ[] = [
   {
     category: "General",
     q: "How do fees and instalments work?",
-    a: `This track is Standard ${formatInr(15000)}, Offer ${formatInr(7000)}, Student ID ${formatInr(5000)}. Offer pricing is time-bound and ${OFFER_VALID_THROUGH_LABEL.toLowerCase()}. ${OFFER_LOCK_NOTICE}. Installments are available. Contact us for installment terms at ${ACADEMY_CONTACT_EMAIL}.`,
+    a: `This track is Standard ${formatInr(15000)}, Offer ${formatInr(7000)}, Student ID ${formatInr(5000)}. ${OFFER_VALID_THROUGH_LABEL}. Installments are available. Contact us for installment terms at ${ACADEMY_CONTACT_EMAIL}.`,
   },
   {
     category: "General",
@@ -315,7 +314,7 @@ const FLAGSHIP_FAQS: CourseFAQ[] = [
   {
     category: "Academics & Curriculum",
     q: "How many hours of learning should I plan for?",
-    a: "The draft plan is 200+ hours of live sessions, labs, recordings, and project work across the full curriculum. Cohorts run up to 3–4 months, weekday or weekend, with a maximum of 10 learners per batch. Recordings and notes in the NexCraft Learning Hub help you catch up if a live session clashes with work or college.",
+    a: "This syllabus lists 230 hours of training. Cohorts run up to 3–4 months, weekday or weekend, with a maximum of 10 learners per batch. NexCraft Learning Hub recordings and notes are coming soon.",
   },
   {
     category: "Academics & Curriculum",
@@ -350,26 +349,25 @@ export const FLAGSHIP_LANDING: Partial<Course> = {
   heroBadges: ["Dual Certification", "Online & Chennai Offline", "Mentor-reviewed labs"],
   heroDescription: [
     "This flagship NexCraft Academy programme takes you from spreadsheet and SQL foundations through Python, statistics, machine learning, deep learning, and NLP, then into the tools used on current AI teams. You will work with Tableau, Power BI, Transformers, Hugging Face, LLM APIs, prompt engineering, embeddings, vector databases, RAG pipelines, and agentic workflows, and you will keep every project on GitHub.",
-    "Labs also cover BigQuery, AWS, FastAPI, Streamlit, and Docker so a capstone can move from a notebook to a small demo another person can run. The course is taught as live blended training with recordings, doubt-clearing, and mentor review, online or at the Chennai centre.",
+    "Labs also cover BigQuery, AWS, FastAPI, Streamlit, and Docker so a capstone can move from a notebook to a small demo another person can run. The course is taught as live blended training with doubt-clearing and mentor review, online or at the Chennai centre. Learning Hub recordings are coming soon.",
   ],
   trustMetrics: [
     { value: "Dual Certification", label: "Data Science & AI", sublabel: "Plus Generative AI & Agentic AI" },
     { value: "3–4 months", label: "Cohort length", sublabel: "Weekday or weekend · max 10 learners" },
-    { value: "DRAFT", label: "Learning hours", sublabel: "DRAFT / VERIFY BEFORE PRINT" },
     { value: "360°", label: "Career Support", sublabel: "Portfolio, mocks, and referrals" },
   ],
   keyHighlights: [
     { icon: "MonitorPlay", title: "Classroom / Live Blended", description: "Attend live sessions online or in Chennai, with the same labs and reviews in both modes." },
     { icon: "Users", title: "Practitioner Trainers", description: "Mentors teach from project work, code review, and the questions hiring teams actually ask." },
-    { icon: "Briefcase", title: "15+ Industry Case Studies", description: "Work through applied cases across analytics, machine learning, NLP, and generative AI." },
+    { icon: "Briefcase", title: "6 industry-style projects", description: "Work through applied cases across analytics, machine learning, NLP, and generative AI." },
     { icon: "Sparkles", title: "GenAI & Agentic AI Integrated", description: "LLM APIs, RAG, and tool-calling agents sit inside the core path, not as a late add-on." },
-    { icon: "Clock3", title: "200+ Hours Practical Exercises", description: "Most weeks are labs, notebooks, and dashboards rather than slide-only lectures." },
+    { icon: "Clock3", title: "230 hours of training", description: "Most weeks are labs, notebooks, and dashboards rather than slide-only lectures." },
     { icon: "MessageCircle", title: "Live Doubt-Clearing Sessions", description: "Bring stuck labs and concept questions to a scheduled live session." },
     { icon: "UserRound", title: "1:1 Career Mentorship", description: "Review portfolio choices, role targets, and the next skill gap with a mentor." },
     { icon: "Mic", title: "1:1 Mock Interviews", description: "Practise explaining projects, metrics, and trade-offs before real interviews." },
-    { icon: "Wrench", title: "30+ Tools & Technologies", description: "Move across Excel, SQL, Python, BI, ML libraries, LLM tooling, and deployment basics." },
+    { icon: "Wrench", title: "18 tools", description: "Move across Excel, SQL, Python, BI, ML libraries, LLM tooling, and deployment basics." },
     { icon: "FolderKanban", title: "Capstone Portfolio", description: "Finish reviewed projects with READMEs, screenshots, and a GitHub trail." },
-    { icon: "Network", title: "Alumni Network Access", description: "Stay connected with NexCraft Academy learners for project feedback and role leads." },
+    { icon: "Network", title: "Alumni Network Access — Coming soon", description: "Coming soon." },
     { icon: "Award", title: "Verified Dual Certification", description: "Earn NexCraft Academy credentials after labs, mentor review, and capstone submission." },
     { icon: "CreditCard", title: "Installments", description: "Installments are available. Contact us for installment terms." },
     { icon: "FolderKanban", title: "GitHub Portfolio Trail", description: "Keep labs, READMEs, and capstone commits in one reviewable history." },
@@ -405,7 +403,7 @@ export const FLAGSHIP_LANDING: Partial<Course> = {
       title: "Why Choose NexCraft Academy",
       paragraphs: [
         "NexCraft Academy is the training arm of NexCraft Technologies. Classes stay close to the way a small product team actually works: a question, a dataset, a review, and a demo. You are not asked to memorise a tool list without using it on a project.",
-        "The Chennai centre and live online batches share one curriculum, one Learning Hub, and the same mentor review standard. Career support is honest about what we can do: portfolio, mocks, and referrals, without a placement guarantee.",
+        "The Chennai centre and live online batches share one curriculum and the same mentor review standard. NexCraft Learning Hub access is coming soon. Career support is honest about what we can do: portfolio, mocks, and referrals, without a placement guarantee.",
       ],
     },
   },
@@ -416,12 +414,12 @@ export const FLAGSHIP_LANDING: Partial<Course> = {
       "Both credentials are issued by NexCraft Academy after labs, mentor review, and capstone submission. They confirm completion of the NexCraft Academy programme. They are not university degrees and not third-party vendor certificates.",
   },
   learningHub: {
-    title: "NexCraft Learning Hub",
-    subtitle: "One place for notes, recordings, doubt sessions, project reviews, and career support.",
+    title: "NexCraft Learning Hub — Coming soon",
+    subtitle: "Coming soon.",
     features: [
-      { icon: "BookOpen", title: "Study materials", description: "Module notes, lab briefs, and checklists stay available after the live class." },
-      { icon: "PlayCircle", title: "Lecture recordings", description: "Replay a session if you miss a class or want to revisit a demo." },
-      { icon: "Users", title: "Guest sessions", description: "Practitioner talks on analytics, ML, and applied AI workflows." },
+      { icon: "BookOpen", title: "Study materials — Coming soon", description: "Coming soon." },
+      { icon: "PlayCircle", title: "Lecture recordings — Coming soon", description: "Coming soon." },
+      { icon: "Users", title: "Guest sessions — Coming soon", description: "Coming soon." },
       { icon: "MessageCircle", title: "Live doubt-clearing", description: "Bring stuck labs to a scheduled session instead of waiting for the next module." },
       { icon: "Briefcase", title: "Career enhancement cell", description: "Resume, GitHub, and interview preparation sit beside the technical track." },
       { icon: "ClipboardCheck", title: "Project feedback", description: "Mentor comments on labs and capstones stay attached to your submission." },
@@ -430,7 +428,7 @@ export const FLAGSHIP_LANDING: Partial<Course> = {
   advantageItems: [
     {
       title: "Immersive Classroom & Live Blended",
-      description: "Live teaching keeps questions in the room, while recordings protect the week when work or college runs long.",
+      description: "Live teaching keeps questions in the room. Learning Hub recordings are coming soon.",
       bullets: ["Online, Chennai offline, and hybrid batches", "Same labs and mentor reviews in every mode"],
     },
     {
@@ -441,7 +439,7 @@ export const FLAGSHIP_LANDING: Partial<Course> = {
     {
       title: "Asynchronous Modules",
       description: "Selected drills and recap notes can be finished outside the live slot so the cohort can stay together.",
-      bullets: ["Hub notes and recordings", "Catch-up windows before mentor review"],
+      bullets: ["Learning Hub notes and recordings — Coming soon", "Catch-up windows before mentor review"],
     },
     {
       title: "Practitioner Faculty",
@@ -466,8 +464,8 @@ export const FLAGSHIP_LANDING: Partial<Course> = {
   ],
   enrollmentSteps: [
     { step: "Step 1", title: "Application Submission", description: `Share your background, preferred mode, and the path you are considering through the enquiry form or a note to ${ACADEMY_CONTACT_EMAIL}.` },
-    { step: "Step 2", title: "Discovery Call & Counselling", description: "A counsellor reviews your starting point, weekday or weekend availability, and locks the current INR offer if it is still valid." },
-    { step: "Step 3", title: "Confirmation, Orientation & Batch Start", description: "After confirmation you receive batch details, Learning Hub access, and the orientation checklist before the first live class." },
+    { step: "Step 2", title: "Discovery Call & Counselling", description: "A counsellor reviews your starting point, weekday or weekend availability, and explains the current fee." },
+    { step: "Step 3", title: "Confirmation, Orientation & Batch Start", description: "After confirmation you receive batch details and the orientation checklist before the first live class. NexCraft Learning Hub access is coming soon." },
   ],
   careerTransitions: [
     { metric: "Portfolio-first", label: "Projects a reviewer can open" }, // TODO: replace with verified outcome metrics
@@ -571,11 +569,12 @@ const DEFAULT_HIGHLIGHTS: IconCard[] = [
 ];
 
 const DEFAULT_HUB: LearningHub = {
-  title: "NexCraft Learning Hub",
-  subtitle: "Notes, recordings, doubt sessions, and project feedback in one place.",
+  title: "NexCraft Learning Hub — Coming soon",
+  subtitle: "Coming soon.",
   features: [
-    { icon: "BookOpen", title: "Study materials", description: "Lab briefs and module notes stay available after class." },
-    { icon: "PlayCircle", title: "Lecture recordings", description: "Replay a session when you miss a class or need a recap." },
+    { icon: "BookOpen", title: "Study materials — Coming soon", description: "Coming soon." },
+    { icon: "PlayCircle", title: "Lecture recordings — Coming soon", description: "Coming soon." },
+    { icon: "Users", title: "Guest sessions — Coming soon", description: "Coming soon." },
     { icon: "MessageCircle", title: "Live doubt-clearing", description: "Bring questions to a scheduled session." },
     { icon: "ClipboardCheck", title: "Project feedback", description: "Mentor comments stay with your submission." },
   ],
@@ -591,7 +590,7 @@ const DEFAULT_ADVANTAGES: AdvantageItem[] = [
 const DEFAULT_STEPS: EnrollmentStep[] = [
   { step: "Step 1", title: "Application Submission", description: "Send your background and preferred mode through the enquiry form." },
   { step: "Step 2", title: "Discovery Call & Counselling", description: "A counsellor confirms the path, batch, and starting point." },
-  { step: "Step 3", title: "Confirmation & Batch Start", description: "You receive orientation details and Learning Hub access before class." },
+  { step: "Step 3", title: "Confirmation & Batch Start", description: "You receive orientation details before class. NexCraft Learning Hub access is coming soon." },
 ];
 
 function fallbackOverview(course: Course): CourseOverview {
@@ -649,7 +648,7 @@ function pricingFaqs(slug: string): CourseFAQ[] {
     {
       category: "General",
       q: "How do fees and instalments work?",
-      a: `Standard ${formatInr(pricing.standardInr)}. Offer ${formatInr(pricing.offerInr)}. ${studentLine} Offer pricing is time-bound and ${OFFER_VALID_THROUGH_LABEL.toLowerCase()}. ${OFFER_LOCK_NOTICE}. ${COHORT_FORMAT.installments} Write to ${ACADEMY_CONTACT_EMAIL}.`,
+      a: `Standard ${formatInr(pricing.standardInr)}. Offer ${formatInr(pricing.offerInr)}. ${studentLine} ${OFFER_VALID_THROUGH_LABEL}. ${COHORT_FORMAT.installments} Write to ${ACADEMY_CONTACT_EMAIL}.`,
     },
     {
       category: "General",
@@ -659,15 +658,76 @@ function pricingFaqs(slug: string): CourseFAQ[] {
   ];
 }
 
+function syllabusHours(modules: SyllabusModule[]): number | null {
+  if (!modules.length) return null;
+  let total = 0;
+  for (const module of modules) {
+    const match = String(module.hours || "").match(/(\d+)/);
+    if (!match) return null;
+    total += Number(match[1]);
+  }
+  return total;
+}
+
+function withListedCounts(highlights: IconCard[] | undefined, course: Course): IconCard[] | undefined {
+  if (!highlights) return highlights;
+  const hours = syllabusHours(course.modules);
+  return highlights.flatMap((item) => {
+    if (/industry case studies|industry-style projects/i.test(item.title)) {
+      return [{ ...item, title: `${course.projects.length} industry-style projects` }];
+    }
+    if (/hours practical|hours of training/i.test(item.title)) {
+      return hours == null ? [] : [{ ...item, title: `${hours} hours of training` }];
+    }
+    if (/tools & technologies|(^|\s)\d+\s+tools$/i.test(item.title)) {
+      return [{ ...item, title: `${course.tools.length} tools` }];
+    }
+    if (/alumni/i.test(item.title)) {
+      return [{ ...item, title: "Alumni Network Access — Coming soon", description: "Coming soon." }];
+    }
+    return [item];
+  });
+}
+
+function withComingSoonHub(hub: LearningHub | undefined): LearningHub | undefined {
+  if (!hub) return hub;
+  return {
+    ...hub,
+    title: hub.title.includes("Coming soon") ? hub.title : `${hub.title} — Coming soon`,
+    subtitle: "Coming soon.",
+    features: hub.features.map((feature) => {
+      if (/guest session|study materials|lecture recordings|learning hub/i.test(feature.title)) {
+        const base = feature.title.replace(/\s+— Coming soon$/i, "");
+        return { ...feature, title: `${base} — Coming soon`, description: "Coming soon." };
+      }
+      return feature;
+    }),
+  };
+}
+
 export function resolveCourseLanding(course: Course): Course {
   const merged = course.slug === FLAGSHIP_SLUG ? { ...course, ...FLAGSHIP_LANDING } : course;
   const overview = merged.overview || fallbackOverview(merged);
   const priced = Boolean(getCoursePricing(course.slug));
   const duration = priced ? "Up to 3–4 Months" : merged.duration;
   const extraFaqs = course.slug === FLAGSHIP_SLUG ? [] : pricingFaqs(course.slug);
-  const faqs = extraFaqs.length
+  const faqs = (extraFaqs.length
     ? [...extraFaqs, ...fallbackFaqs(merged).filter((item) => !/fees|instalments|refund/i.test(item.q))]
-    : fallbackFaqs(merged);
+    : fallbackFaqs(merged)
+  ).map((item) => {
+    if (!/how many hours/i.test(item.q)) return item;
+    const hours = syllabusHours(merged.modules);
+    if (hours == null) {
+      return {
+        ...item,
+        a: `This syllabus does not list a training-hour total. Cohorts run ${COHORT_FORMAT.duration.toLowerCase()}, weekday or weekend, with a maximum of 10 learners per batch. NexCraft Learning Hub recordings and notes are coming soon.`,
+      };
+    }
+    return {
+      ...item,
+      a: `This syllabus lists ${hours} hours of training. Cohorts run ${COHORT_FORMAT.duration.toLowerCase()}, weekday or weekend, with a maximum of 10 learners per batch. NexCraft Learning Hub recordings and notes are coming soon.`,
+    };
+  });
   return {
     ...merged,
     duration,
@@ -680,14 +740,14 @@ export function resolveCourseLanding(course: Course): Course {
       { value: String(merged.projects.length), label: "Projects", sublabel: "Capstone portfolio" },
       { value: "360°", label: "Career Support", sublabel: "Mocks, portfolio, referrals" },
     ],
-    keyHighlights: merged.keyHighlights || DEFAULT_HIGHLIGHTS,
+    keyHighlights: withListedCounts(merged.keyHighlights || DEFAULT_HIGHLIGHTS, merged),
     overview,
     dualCertification: merged.dualCertification || {
       primaryTitle: merged.title,
       secondaryTitle: "Project portfolio",
       credentialNote: "NexCraft Academy issues a verified project-based credential after labs, mentor review, and capstone submission.",
     },
-    learningHub: merged.learningHub || DEFAULT_HUB,
+    learningHub: withComingSoonHub(merged.learningHub || DEFAULT_HUB),
     advantageItems: merged.advantageItems || DEFAULT_ADVANTAGES,
     enrollmentSteps: merged.enrollmentSteps || DEFAULT_STEPS,
     careerTransitions: merged.careerTransitions || [

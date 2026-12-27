@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { COURSES, SCHOOLS, getCoursesForSchool, getSchool } from "@/src/data/academyCatalog";
-import { PRINT_MGMT_FINANCE, PRINT_STATUS, PRINT_TECH_TRACKS } from "@/src/data/printBrochureDraft";
+import { PRINT_MGMT_FINANCE, PRINT_TECH_TRACKS } from "@/src/data/printBrochureDraft";
 
 const PATHS = [
   { id: "all", label: "All paths" },
@@ -115,7 +115,7 @@ export default function AcademyCourseMatrix() {
         </table>
       </div>
       {rows.length === 0 && <p className="academy-empty">No courses match that school and path.</p>}
-      <p className="academy-draft-note">Syllabus lines, fees, and batch dates: {PRINT_STATUS}. Employers decide every hire.</p>
+      <p className="academy-draft-note">Employers decide every hire.</p>
     </section>
   );
 }

@@ -20,7 +20,6 @@ import {
   ACADEMY_CONTACT_EMAIL,
   COHORT_FORMAT,
   FYP_CONTACT_NOTE,
-  OFFER_LOCK_NOTICE,
   OFFER_VALID_THROUGH_LABEL,
   PRINT_COMMERCIAL,
   PRINT_MGMT_FINANCE,
@@ -61,8 +60,7 @@ export default function TrainingPage() {
           </p>
         </div>
         <p className="academy-offer-lock" role="status">
-          <strong>{OFFER_LOCK_NOTICE}</strong>
-          <span>{OFFER_VALID_THROUGH_LABEL} (six months from December 2026).</span>
+          <strong>{OFFER_VALID_THROUGH_LABEL}</strong>
           <a href={`mailto:${ACADEMY_CONTACT_EMAIL}`}>{ACADEMY_CONTACT_EMAIL}</a>
         </p>
         <div className="academy-overview-grid">
@@ -107,7 +105,7 @@ export default function TrainingPage() {
           <article className="academy-overview-card">
             <h3>Final-year project mentorship</h3>
             <p>{FYP_CONTACT_NOTE} Write to <a href={`mailto:${ACADEMY_CONTACT_EMAIL}`}>{ACADEMY_CONTACT_EMAIL}</a>.</p>
-            <p>NexCraft Academy does not guarantee placement. Exam-prep tracks do not award CFA, FRM, CPA, or CMA. Static course PDF file: TODO.</p>
+            <p>NexCraft Academy does not guarantee placement. Exam-prep tracks do not award CFA, FRM, CPA, or CMA.</p>
           </article>
         </div>
       </section>

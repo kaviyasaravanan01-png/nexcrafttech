@@ -5,7 +5,6 @@ import { resolveCourseLanding } from "@/src/data/academyCourseLanding";
 import {
   ACADEMY_CONTACT_EMAIL,
   COHORT_FORMAT,
-  OFFER_LOCK_NOTICE,
   OFFER_VALID_THROUGH_LABEL,
   REFUND_POLICY,
   formatInr,
@@ -215,7 +214,7 @@ export default async function BrochurePage({ params, searchParams }) {
           {pricing && (
             <>
               <h3>Fees (INR only)</h3>
-              <p className="brochure-note"><strong>{OFFER_LOCK_NOTICE}</strong> {OFFER_VALID_THROUGH_LABEL} (six months from December 2026).</p>
+              <p className="brochure-note"><strong>{OFFER_VALID_THROUGH_LABEL}</strong></p>
               <p className="brochure-note">
                 Standard {formatInr(pricing.standardInr)}. Offer {formatInr(pricing.offerInr)}.
                 {pricing.studentIdInr != null
@@ -224,7 +223,6 @@ export default async function BrochurePage({ params, searchParams }) {
               </p>
               <p className="brochure-note">{COHORT_FORMAT.duration}. {COHORT_FORMAT.batches}. {COHORT_FORMAT.batchSize}. {COHORT_FORMAT.installments}</p>
               <p className="brochure-note">{REFUND_POLICY}</p>
-              <p className="brochure-note">Static course PDF file: TODO.</p>
             </>
           )}
 

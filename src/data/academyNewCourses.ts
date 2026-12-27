@@ -46,12 +46,12 @@ function sharedFaqs(title: string, build: string): Course["faqs"] {
     {
       category: "General",
       q: "Are classes online, offline in Chennai, or hybrid?",
-      a: "NexCraft Academy runs Online, Offline (Chennai), and Hybrid batches for this course. Weekday and weekend options are shared during counselling. Hybrid learners use the same labs, recordings, and mentor reviews as campus batches.",
+      a: "NexCraft Academy runs Online, Offline (Chennai), and Hybrid batches for this course. Weekday and weekend options are shared during counselling. Hybrid learners use the same labs and mentor reviews as campus batches. Learning Hub recordings are coming soon.",
     },
     {
       category: "General",
       q: "How do fees and instalments work?",
-      a: "Published fees are in INR only. Offer pricing is time-bound and valid through 30 June 2027. Offer expires soon — contact to lock. Installments are available. Contact us for installment terms at nexcrafttech@gmail.com.",
+      a: "Published fees are in INR only. Offer valid through 30 June 2027. Installments are available. Contact us for installment terms at nexcrafttech@gmail.com.",
     },
     {
       category: "Academics & Curriculum",

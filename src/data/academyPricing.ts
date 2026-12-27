@@ -2,9 +2,8 @@
 
 export const ACADEMY_CONTACT_EMAIL = "nexcrafttech@gmail.com";
 
-/** Offer window: 6 months from December 2026. */
-export const OFFER_VALID_THROUGH_LABEL = "Valid through 30 June 2027";
-export const OFFER_LOCK_NOTICE = "Offer expires soon — contact to lock";
+export const OFFER_VALID_THROUGH_LABEL = "Offer valid through 30 June 2027";
+export const OFFER_LOCK_NOTICE = "Offer valid through 30 June 2027";
 
 export const COHORT_FORMAT = {
   duration: "Up to 3–4 months",
