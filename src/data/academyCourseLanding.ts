@@ -669,15 +669,19 @@ function syllabusHours(modules: SyllabusModule[]): number | null {
   return total;
 }
 
+const COUNSELLOR_DURATION = "Duration confirmed with your counsellor";
+
 function withListedCounts(highlights: IconCard[] | undefined, course: Course): IconCard[] | undefined {
   if (!highlights) return highlights;
   const hours = syllabusHours(course.modules);
-  return highlights.flatMap((item) => {
+  const next = highlights.flatMap((item) => {
     if (/industry case studies|industry-style projects/i.test(item.title)) {
       return [{ ...item, title: `${course.projects.length} industry-style projects` }];
     }
-    if (/hours practical|hours of training/i.test(item.title)) {
-      return hours == null ? [] : [{ ...item, title: `${hours} hours of training` }];
+    if (/hours practical|hours of training|duration confirmed with your counsellor/i.test(item.title)) {
+      return hours == null
+        ? [{ ...item, title: COUNSELLOR_DURATION, description: COUNSELLOR_DURATION }]
+        : [{ ...item, title: `${hours} hours of training` }];
     }
     if (/tools & technologies|(^|\s)\d+\s+tools$/i.test(item.title)) {
       return [{ ...item, title: `${course.tools.length} tools` }];
@@ -687,6 +691,10 @@ function withListedCounts(highlights: IconCard[] | undefined, course: Course): I
     }
     return [item];
   });
+  if (hours == null && !next.some((item) => item.title === COUNSELLOR_DURATION)) {
+    return [...next, { icon: "Clock3", title: COUNSELLOR_DURATION, description: COUNSELLOR_DURATION }];
+  }
+  return next;
 }
 
 function withComingSoonHub(hub: LearningHub | undefined): LearningHub | undefined {
@@ -720,7 +728,7 @@ export function resolveCourseLanding(course: Course): Course {
     if (hours == null) {
       return {
         ...item,
-        a: `This syllabus does not list a training-hour total. Cohorts run ${COHORT_FORMAT.duration.toLowerCase()}, weekday or weekend, with a maximum of 10 learners per batch. NexCraft Learning Hub recordings and notes are coming soon.`,
+        a: `Duration confirmed with your counsellor. Cohorts run ${COHORT_FORMAT.duration.toLowerCase()}, weekday or weekend, with a maximum of 10 learners per batch. NexCraft Learning Hub recordings and notes are coming soon.`,
       };
     }
     return {
