@@ -705,7 +705,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Generative AI and Agentic AI Development?",
-        "a": "Ship a RAG assistant and a multi-step agent with evaluation notes. Capstone work includes Policy RAG Copilot, Support Agent Workflow, Knowledge Base Search."
+        "a": "Capstone work includes RAG-based chatbot, basic autonomous agent, capstone generative AI application."
       }
     ]
   },
@@ -870,7 +870,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Cyber Security and Ethical Hacking?",
-        "a": "Complete an application review and a hardening checklist with mentor feedback. Capstone work includes Web App Security Review, Network Hardening Checklist, Phishing Awareness Lab."
+        "a": "Capstone work includes Network scan and findings report, web application vulnerability review, incident-response note."
       }
     ]
   },
@@ -1036,7 +1036,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Cloud Computing and DevOps?",
-        "a": "Ship a containerised app with a simple pipeline and runbook. Capstone work includes Containerised Web App, CI Pipeline with Checks, Cloud Runbook."
+        "a": "Capstone work includes Dockerized application deployment, CI/CD pipeline setup, cloud-hosted capstone project."
       }
     ]
   },
@@ -1219,7 +1219,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Java and JavaScript Full Stack Development?",
-        "a": "Deliver a full-stack product slice with a Java API and a JavaScript UI. Capstone work includes Campus Service Portal, Inventory API, Admin Dashboard."
+        "a": "Capstone work includes REST API built with Spring Boot, CRUD application with a React frontend, full-stack capstone application."
       }
     ]
   },
@@ -1371,7 +1371,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Big Data, AWS and Hadoop?",
-        "a": "Build a batch pipeline that lands, transforms, and queries a large sample dataset. Capstone work includes Clickstream Batch Pipeline, Lake Query Layer, Data Quality Report."
+        "a": "Capstone work includes HDFS/Spark data processing task, AWS-based data pipeline, capstone data analysis project."
       }
     ]
   },
@@ -1550,7 +1550,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Full Stack Web Development?",
-        "a": "Deploy a product slice with frontend, API, and data layers. Capstone work includes Course Portal MVP, Admin Dashboard, Content API."
+        "a": "Capstone work includes E-commerce frontend, REST API backend with authentication, full-stack capstone application."
       }
     ]
   },
