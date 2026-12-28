@@ -2553,93 +2553,91 @@ export const COURSES: Course[] = [
     "outcome": "Build a valuation pack with statements, comps, and a short investment note.",
     "tools": [
       "Excel",
-      "PowerPoint",
-      "Financial modelling",
-      "Power BI"
+      "financial databases (public filings/annual reports)"
     ],
     "modules": [
       {
-        "title": "Accounting foundations",
+        "title": "Investment banking fundamentals",
+        "summary": "roles, deal types, IPOs, M&A",
         "topics": [
-          "Financial statement reading",
-          "How the three statements connect",
-          "Quality of earnings"
+          "roles",
+          "deal types",
+          "IPOs",
+          "M&A"
         ]
       },
       {
-        "title": "Financial analysis",
+        "title": "Financial statement analysis",
+        "summary": "reading and interpreting the 3 statements",
         "topics": [
-          "Profitability, liquidity, and leverage ratios",
-          "Trend reading and commentary",
-          "Peer comparison"
+          "reading and interpreting the 3 statements"
         ]
       },
       {
-        "title": "Valuation methods",
+        "title": "Valuation basics",
+        "summary": "DCF, comparable company analysis, precedent transactions",
         "topics": [
-          "Discounted cash flow valuation",
-          "Trading comps",
-          "Transaction comps"
+          "DCF",
+          "comparable company analysis",
+          "precedent transactions"
         ]
       },
       {
-        "title": "Deal process",
+        "title": "Excel for finance",
+        "summary": "financial modeling fundamentals",
         "topics": [
-          "Pitch support",
-          "Confidential information memoranda",
-          "Data rooms"
+          "financial modeling fundamentals"
         ]
       },
       {
-        "title": "Modelling labs",
+        "title": "M&A & deal structuring basics",
+        "summary": "M&A & deal structuring basics",
         "topics": [
-          "Three-statement model",
-          "Scenarios",
-          "Balance checks and error flags"
+          "M&A & deal structuring basics"
         ]
       },
       {
-        "title": "Markets and products",
+        "title": "Capital raising",
+        "summary": "equity and debt instruments",
         "topics": [
-          "Equity",
-          "Debt",
-          "M&A overview"
+          "equity and debt instruments"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "build a basic valuation model for a sample company",
         "topics": [
-          "Valuation pack",
-          "Presentation"
+          "build a basic valuation model for a sample company"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Three-Statement Model",
-        "problem": "Forecast a sample company with linked statements.",
-        "tools": [
-          "Excel"
-        ],
-        "outcome": "A working model with checks."
-      },
-      {
-        "title": "Comparable Company Pack",
-        "problem": "Value a firm against listed peers.",
+        "title": "3-statement model",
+        "problem": "3-statement model",
         "tools": [
           "Excel",
-          "Research"
+          "financial databases (public filings/annual reports)"
         ],
-        "outcome": "A comps sheet and football-field chart."
+        "outcome": "3-statement model"
       },
       {
-        "title": "Investment Note",
-        "problem": "Recommend whether a sample deal deserves a closer look.",
+        "title": "DCF valuation",
+        "problem": "DCF valuation",
         "tools": [
           "Excel",
-          "Slides"
+          "financial databases (public filings/annual reports)"
         ],
-        "outcome": "A two-page note."
+        "outcome": "DCF valuation"
+      },
+      {
+        "title": "capstone company analysis",
+        "problem": "capstone company analysis",
+        "tools": [
+          "Excel",
+          "financial databases (public filings/annual reports)"
+        ],
+        "outcome": "capstone company analysis"
       }
     ],
     "careerRoles": [
@@ -2668,7 +2666,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Investment Banking and Financial Analytics?",
-        "a": "Build a valuation pack with statements, comps, and a short investment note. Capstone work includes Three-Statement Model, Comparable Company Pack, Investment Note."
+        "a": "Capstone work includes 3-statement model, DCF valuation, capstone company analysis."
       }
     ]
   },
@@ -2693,92 +2691,90 @@ export const COURSES: Course[] = [
     "outcome": "Publish a sample equity note with model, thesis, and risks.",
     "tools": [
       "Excel",
-      "Financial statements",
-      "Power BI",
-      "Research databases"
+      "public company filings"
     ],
     "modules": [
       {
-        "title": "Equity markets",
+        "title": "Equity research fundamentals",
+        "summary": "the analyst's role, research reports",
         "topics": [
-          "Equity instruments and market structure",
-          "Market indices and benchmarks",
-          "Market participants and their roles"
+          "the analyst's role",
+          "research reports"
         ]
       },
       {
-        "title": "Industry analysis",
+        "title": "Financial statement analysis for equity research",
+        "summary": "Financial statement analysis for equity research",
         "topics": [
-          "Industry value drivers",
-          "Competitive intensity and positioning",
-          "Regulatory constraints and disclosures"
+          "Financial statement analysis for equity research"
         ]
       },
       {
-        "title": "Company analysis",
+        "title": "Valuation methods",
+        "summary": "DCF, relative valuation (P/E, EV/EBITDA)",
         "topics": [
-          "Business model",
-          "Competitive advantage and durability",
-          "Management notes"
+          "DCF",
+          "relative valuation (P/E, EV/EBITDA)"
         ]
       },
       {
-        "title": "Forecasting",
+        "title": "Industry & company analysis",
+        "summary": "competitive positioning",
         "topics": [
-          "Revenue forecasts and drivers",
-          "Margins",
-          "Cash flow"
+          "competitive positioning"
         ]
       },
       {
-        "title": "Valuation",
+        "title": "Building financial models in Excel",
+        "summary": "Building financial models in Excel",
         "topics": [
-          "Discounted cash flow valuation",
-          "Trading and transaction multiples",
-          "Sensitivity"
+          "Building financial models in Excel"
         ]
       },
       {
-        "title": "Research writing",
+        "title": "Writing a research report",
+        "summary": "structure, recommendation, risks",
         "topics": [
-          "Thesis",
-          "Risks",
-          "Notes and disclosure requirements"
+          "structure",
+          "recommendation",
+          "risks"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "a full equity research report on a chosen company",
         "topics": [
-          "Equity note",
-          "Mentor review and critique"
+          "a full equity research report on a chosen company"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Initiation Note",
-        "problem": "Cover a listed company with a clear thesis.",
+        "title": "Comparable company analysis",
+        "problem": "Comparable company analysis",
         "tools": [
           "Excel",
-          "Docs"
+          "public company filings"
         ],
-        "outcome": "A research note with valuation."
+        "outcome": "Comparable company analysis"
       },
       {
-        "title": "Earnings Preview",
-        "problem": "Set expectations before a results date.",
+        "title": "DCF model",
+        "problem": "DCF model",
         "tools": [
-          "Excel"
+          "Excel",
+          "public company filings"
         ],
-        "outcome": "A preview with key watch-items."
+        "outcome": "DCF model"
       },
       {
-        "title": "Sector Dashboard",
-        "problem": "Compare peers on growth, margin, and valuation.",
+        "title": "capstone equity research report",
+        "problem": "capstone equity research report",
         "tools": [
-          "Power BI"
+          "Excel",
+          "public company filings"
         ],
-        "outcome": "A sector dashboard."
+        "outcome": "capstone equity research report"
       }
     ],
     "careerRoles": [
@@ -2806,7 +2802,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Equity Research and Valuation Analytics?",
-        "a": "Publish a sample equity note with model, thesis, and risks. Capstone work includes Initiation Note, Earnings Preview, Sector Dashboard."
+        "a": "Capstone work includes Comparable company analysis, DCF model, capstone equity research report."
       }
     ]
   },
@@ -2831,91 +2827,86 @@ export const COURSES: Course[] = [
     "outcome": "Deliver a driver-based model and a management dashboard.",
     "tools": [
       "Excel",
-      "Power BI",
-      "SQL",
-      "Python basics"
+      "Power BI"
     ],
     "modules": [
       {
-        "title": "Modelling standards",
+        "title": "Excel fundamentals for financial modeling",
+        "summary": "Excel fundamentals for financial modeling",
         "topics": [
-          "Model structure and sheet design",
-          "Modelling formatting standards",
-          "Balance checks and error flags"
+          "Excel fundamentals for financial modeling"
         ]
       },
       {
-        "title": "Driver-based forecasts",
+        "title": "Financial statement modeling",
+        "summary": "3-statement integration",
         "topics": [
-          "Volume drivers and capacity",
-          "Price, mix, and discounting",
-          "Cost build-up and operating leverage"
+          "3-statement integration"
         ]
       },
       {
-        "title": "Three-statement models",
+        "title": "Forecasting techniques",
+        "summary": "revenue, cost, and cash flow projections",
         "topics": [
-          "Profit and loss statement structure",
-          "Balance sheet",
-          "Cash flow"
+          "revenue, cost, and cash flow projections"
         ]
       },
       {
-        "title": "Scenarios and sensitivity",
+        "title": "Valuation modeling",
+        "summary": "DCF basics",
         "topics": [
-          "Cases",
-          "Tornado",
-          "Break-even"
+          "DCF basics"
         ]
       },
       {
-        "title": "Business analytics",
+        "title": "Scenario & sensitivity analysis",
+        "summary": "Scenario & sensitivity analysis",
         "topics": [
-          "KPI design and performance tracking",
-          "Variance analysis and commentary",
-          "Dashboards"
+          "Scenario & sensitivity analysis"
         ]
       },
       {
-        "title": "Presentation",
+        "title": "Data visualization for financial reporting",
+        "summary": "Power BI/dashboards",
         "topics": [
-          "Output schedules and dashboards",
-          "Commentary",
-          "Model risks and caveats"
+          "Power BI/dashboards"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "a complete financial model with scenarios",
         "topics": [
-          "Decision model",
-          "Mentor review and critique"
+          "a complete financial model with scenarios"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Driver-Based Forecast",
-        "problem": "Link operating assumptions to cash.",
+        "title": "3-statement model",
+        "problem": "3-statement model",
         "tools": [
-          "Excel"
-        ],
-        "outcome": "A model with scenario toggles."
-      },
-      {
-        "title": "Variance Dashboard",
-        "problem": "Explain budget vs actual for a business unit.",
-        "tools": [
+          "Excel",
           "Power BI"
         ],
-        "outcome": "A monthly dashboard."
+        "outcome": "3-statement model"
       },
       {
-        "title": "Investment Case",
-        "problem": "Test whether a capex project clears a hurdle rate.",
+        "title": "sensitivity analysis",
+        "problem": "sensitivity analysis",
         "tools": [
-          "Excel"
+          "Excel",
+          "Power BI"
         ],
-        "outcome": "An NPV/IRR note."
+        "outcome": "sensitivity analysis"
+      },
+      {
+        "title": "capstone financial model",
+        "problem": "capstone financial model",
+        "tools": [
+          "Excel",
+          "Power BI"
+        ],
+        "outcome": "capstone financial model"
       }
     ],
     "careerRoles": [
@@ -2944,7 +2935,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Financial Modeling and Business Analytics?",
-        "a": "Deliver a driver-based model and a management dashboard. Capstone work includes Driver-Based Forecast, Variance Dashboard, Investment Case."
+        "a": "Capstone work includes 3-statement model, sensitivity analysis, capstone financial model."
       }
     ]
   },
@@ -3113,97 +3104,88 @@ export const COURSES: Course[] = [
     "outcome": "Complete risk labs and a mock review plan for FRM-style questions.",
     "tools": [
       "Excel",
-      "Risk notes",
-      "Calculator workflow"
+      "risk calculation templates"
     ],
     "modules": [
       {
-        "title": "Risk foundations",
+        "title": "Foundations of risk management",
+        "summary": "types of financial risk",
         "topics": [
-          "Types of risk",
-          "Risk governance and accountability",
-          "Capital, liquidity, and buffers"
+          "types of financial risk"
         ]
       },
       {
-        "title": "Quantitative analysis",
+        "title": "Quantitative methods for risk",
+        "summary": "probability, statistics for risk modeling",
         "topics": [
-          "Probability distributions used in risk",
-          "Value at Risk introduction and limits",
-          "Stress testing and scenario shocks"
+          "probability",
+          "statistics for risk modeling"
         ]
       },
       {
         "title": "Market risk",
+        "summary": "VaR concepts, measurement basics",
         "topics": [
-          "Market risk factors",
-          "Sensitivities and hedge ratios",
-          "Risk limits and escalation"
+          "VaR concepts",
+          "measurement basics"
         ]
       },
       {
-        "title": "Credit risk",
+        "title": "Credit risk fundamentals",
+        "summary": "Credit risk fundamentals",
         "topics": [
-          "Default",
-          "Exposure triangle and metering",
-          "Mitigants"
+          "Credit risk fundamentals"
         ]
       },
       {
-        "title": "Operational risk",
+        "title": "Operational risk & risk governance",
+        "summary": "Operational risk & risk governance",
         "topics": [
-          "Events",
-          "Animator controls and constraints",
-          "Findings reporting"
+          "Operational risk & risk governance"
         ]
       },
       {
-        "title": "Liquidity and treasury",
+        "title": "Case practice",
+        "summary": "applying risk frameworks to scenarios",
         "topics": [
-          "Funding",
-          "Gaps",
-          "Contingency"
-        ]
-      },
-      {
-        "title": "Investment risk",
-        "topics": [
-          "Portfolio risk",
-          "Hedges"
+          "applying risk frameworks to scenarios"
         ]
       },
       {
         "title": "Exam practice",
+        "summary": "FRM-style question practice",
         "topics": [
-          "Mocks",
-          "Weak-area plan"
+          "FRM-style question practice"
         ]
       }
     ],
     "projects": [
       {
-        "title": "VaR Lab",
-        "problem": "Estimate market risk for a sample book.",
+        "title": "Risk assessment case study",
+        "problem": "Risk assessment case study",
         "tools": [
-          "Excel"
+          "Excel",
+          "risk calculation templates"
         ],
-        "outcome": "A VaR note with limits."
+        "outcome": "Risk assessment case study"
       },
       {
-        "title": "Credit Scorecard Sketch",
-        "problem": "Rank sample borrowers with simple factors.",
+        "title": "VaR calculation exercise",
+        "problem": "VaR calculation exercise",
         "tools": [
-          "Excel"
+          "Excel",
+          "risk calculation templates"
         ],
-        "outcome": "A scorecard and commentary."
+        "outcome": "VaR calculation exercise"
       },
       {
-        "title": "Risk Dashboard",
-        "problem": "Show limit usage and exceptions.",
+        "title": "exam-practice review",
+        "problem": "exam-practice review",
         "tools": [
-          "Power BI"
+          "Excel",
+          "risk calculation templates"
         ],
-        "outcome": "A risk dashboard."
+        "outcome": "exam-practice review"
       }
     ],
     "careerRoles": [
@@ -3232,6 +3214,10 @@ export const COURSES: Course[] = [
       {
         "q": "Does NexCraft Academy issue the official credential?",
         "a": "No. NexCraft Academy provides exam-oriented training. GARP awards the FRM credential after its own exams and requirements."
+      },
+      {
+        "q": "What will I build in Financial Risk Manager (FRM) Preparation?",
+        "a": "Capstone work includes Risk assessment case study, VaR calculation exercise, exam-practice review."
       }
     ]
   },
@@ -3255,88 +3241,71 @@ export const COURSES: Course[] = [
     "summary": "Exam-oriented preparation in audit, financial accounting, regulation, and business topics.",
     "outcome": "Complete accounting labs and a CPA-style practice plan.",
     "tools": [
-      "Accounting worksheets",
       "Excel",
-      "Practice banks"
+      "accounting practice problem sets"
     ],
     "modules": [
       {
-        "title": "Financial accounting",
+        "title": "Financial accounting & reporting foundations",
+        "summary": "Financial accounting & reporting foundations",
         "topics": [
-          "Financial statement reading",
-          "Revenue recognition basics",
-          "Asset measurement and impairment"
+          "Financial accounting & reporting foundations"
         ]
       },
       {
-        "title": "Audit and attestation",
+        "title": "Auditing & attestation basics",
+        "summary": "Auditing & attestation basics",
         "topics": [
-          "Evidence handling",
-          "Audit risk and materiality",
-          "Audit reports and opinions"
+          "Auditing & attestation basics"
         ]
       },
       {
         "title": "Regulation",
+        "summary": "business law and tax fundamentals",
         "topics": [
-          "Tax basics",
-          "Business law intro"
+          "business law and tax fundamentals"
         ]
       },
       {
-        "title": "Business environment",
+        "title": "Business environment & concepts",
+        "summary": "Business environment & concepts",
         "topics": [
-          "Internal control frameworks",
-          "Business economics for accountants",
-          "IT controls"
+          "Business environment & concepts"
         ]
       },
       {
-        "title": "Reporting labs",
+        "title": "Case practice",
+        "summary": "applying accounting standards to scenarios",
         "topics": [
-          "Period-end adjustments",
-          "Notes and disclosure requirements"
-        ]
-      },
-      {
-        "title": "Ethics",
-        "topics": [
-          "Independence and objectivity",
-          "Professional duties"
+          "applying accounting standards to scenarios"
         ]
       },
       {
         "title": "Exam practice",
+        "summary": "CPA-style question practice",
         "topics": [
-          "Multiple-choice exam practice",
-          "Task-based simulations"
+          "CPA-style question practice"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Close Checklist",
-        "problem": "Prepare a month-end close pack for a sample firm.",
+        "title": "Financial statement case study",
+        "problem": "Financial statement case study",
         "tools": [
-          "Excel"
+          "Excel",
+          "accounting practice problem sets"
         ],
-        "outcome": "A close checklist and reconciliations."
+        "outcome": "Financial statement case study"
       },
       {
-        "title": "Audit Workpaper",
-        "problem": "Document a simple substantive test.",
+        "title": "practice exam review",
+        "problem": "practice exam review",
         "tools": [
-          "Workpapers"
+          "Excel",
+          "accounting practice problem sets"
         ],
-        "outcome": "A sample workpaper."
-      },
-      {
-        "title": "Practice Plan",
-        "problem": "Map weak CPA topics to a weekly schedule.",
-        "tools": [
-          "Tracker"
-        ],
-        "outcome": "A revision plan."
+        "outcome": "practice exam review"
       }
     ],
     "careerRoles": [
@@ -3365,6 +3334,10 @@ export const COURSES: Course[] = [
       {
         "q": "Does NexCraft Academy issue the official credential?",
         "a": "No. NexCraft Academy provides exam-oriented training. US state boards and NASBA administer CPA licensure."
+      },
+      {
+        "q": "What will I build in Certified Public Accountant (US CPA) Preparation?",
+        "a": "Capstone work includes Financial statement case study, practice exam review."
       }
     ]
   },
@@ -3389,89 +3362,80 @@ export const COURSES: Course[] = [
     "outcome": "Complete costing labs and a CMA-style practice plan.",
     "tools": [
       "Excel",
-      "Costing sheets",
-      "Practice banks"
+      "management accounting practice sets"
     ],
     "modules": [
       {
-        "title": "Management accounting",
+        "title": "Financial planning & analysis fundamentals",
+        "summary": "Financial planning & analysis fundamentals",
         "topics": [
-          "Cost behaviour",
-          "Job and process costing"
+          "Financial planning & analysis fundamentals"
         ]
       },
       {
-        "title": "Planning and budgeting",
+        "title": "Cost management basics",
+        "summary": "Cost management basics",
         "topics": [
-          "Operating and cash budgets",
-          "Rolling forecasts and updates",
-          "Variance analysis and commentary"
+          "Cost management basics"
         ]
       },
       {
-        "title": "Performance management",
+        "title": "Internal controls & risk management",
+        "summary": "Internal controls & risk management",
         "topics": [
-          "KPI design and performance tracking",
-          "Responsibility centres"
-        ]
-      },
-      {
-        "title": "Cost management",
-        "topics": [
-          "Activity-based costing methods",
-          "Lean notes",
-          "Quality cost"
+          "Internal controls & risk management"
         ]
       },
       {
         "title": "Decision analysis",
+        "summary": "cost-volume-profit, budgeting",
         "topics": [
-          "Make vs buy",
-          "Pricing",
-          "Cost-volume-profit analysis"
+          "cost-volume-profit",
+          "budgeting"
         ]
       },
       {
-        "title": "Ethics and controls",
+        "title": "Case practice",
+        "summary": "management accounting scenarios",
         "topics": [
-          "IMA standards",
-          "Internal controls"
+          "management accounting scenarios"
         ]
       },
       {
         "title": "Exam practice",
+        "summary": "CMA-style question practice",
         "topics": [
-          "Multiple-choice exam practice",
-          "Essays",
-          "Mentor review and critique"
+          "CMA-style question practice"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Costing Case",
-        "problem": "Compare product costs under two methods.",
-        "tools": [
-          "Excel"
-        ],
-        "outcome": "A costing workbook."
-      },
-      {
-        "title": "Budget Pack",
-        "problem": "Build an operating budget with variance notes.",
-        "tools": [
-          "Excel"
-        ],
-        "outcome": "A budget pack."
-      },
-      {
-        "title": "Decision Memo",
-        "problem": "Recommend a make-or-buy choice with numbers.",
+        "title": "Budgeting case study",
+        "problem": "Budgeting case study",
         "tools": [
           "Excel",
-          "Docs"
+          "management accounting practice sets"
         ],
-        "outcome": "A decision memo."
+        "outcome": "Budgeting case study"
+      },
+      {
+        "title": "decision-analysis exercise",
+        "problem": "decision-analysis exercise",
+        "tools": [
+          "Excel",
+          "management accounting practice sets"
+        ],
+        "outcome": "decision-analysis exercise"
+      },
+      {
+        "title": "practice exam review",
+        "problem": "practice exam review",
+        "tools": [
+          "Excel",
+          "management accounting practice sets"
+        ],
+        "outcome": "practice exam review"
       }
     ],
     "careerRoles": [
@@ -3500,6 +3464,10 @@ export const COURSES: Course[] = [
       {
         "q": "Does NexCraft Academy issue the official credential?",
         "a": "No. NexCraft Academy provides exam-oriented training. IMA awards the CMA credential after its own exams and requirements."
+      },
+      {
+        "q": "What will I build in Certified Management Accountant (CMA) Preparation?",
+        "a": "Capstone work includes Budgeting case study, decision-analysis exercise, practice exam review."
       }
     ]
   },
