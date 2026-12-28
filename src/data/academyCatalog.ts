@@ -4451,95 +4451,99 @@ export const COURSES: Course[] = [
     "schoolSlug": "media-communications",
     "title": "Advertising, PR and Corporate Communications",
     "summary": "Plan campaigns, write for media, and handle brand communication with measurement.",
-    "outcome": "Deliver a campaign plan, a press kit, and a crisis note.",
+    "outcome": "Deliver an ad campaign concept, a press release, and a capstone communications plan.",
     "tools": [
-      "Docs",
-      "Canva",
-      "Media lists",
-      "Analytics"
+      "Canva or Photoshop",
+      "a writing/documentation tool"
     ],
     "modules": [
       {
-        "title": "Communication foundations",
+        "title": "Advertising Fundamentals",
+        "summary": "Understand how an ad campaign is planned from brief to concept.",
         "topics": [
-          "Audience definition and insight",
-          "Message architecture",
-          "Channel choice and format"
+          "Campaign strategy basics",
+          "Writing a creative brief",
+          "Understanding target audiences"
         ]
       },
       {
-        "title": "Advertising craft",
+        "title": "Public Relations Basics",
+        "summary": "Write a professional press release.",
         "topics": [
-          "Creative briefs",
-          "Concept routes and territories",
-          "Headline and body copy"
+          "Media relations fundamentals",
+          "Writing a press release",
+          "Building media lists"
         ]
       },
       {
-        "title": "Public relations",
+        "title": "Corporate Communications",
+        "summary": "Draft internal and external messages for a company scenario.",
         "topics": [
-          "Media relations basics",
-          "Press releases and statements",
-          "Pitches"
+          "Internal communication basics",
+          "External stakeholder messaging",
+          "Tone and brand voice consistency"
         ]
       },
       {
-        "title": "Corporate communications",
+        "title": "Copywriting for Ads and PR",
+        "summary": "Write ad copy and PR copy for the same brand.",
         "topics": [
-          "Internal",
-          "Leadership",
-          "Issues"
+          "Headlines and taglines",
+          "Writing for different channels (print, digital, social)"
         ]
       },
       {
-        "title": "Digital and social",
+        "title": "Social Media & Digital PR",
+        "summary": "Plan a simple social media PR push.",
         "topics": [
-          "Calendars",
-          "Community",
-          "Listening"
+          "Social media basics for brand communication",
+          "Digital PR and influencer basics"
         ]
       },
       {
-        "title": "Measurement",
+        "title": "Crisis Communication Fundamentals",
+        "summary": "Draft a sample crisis communication statement.",
         "topics": [
-          "Reach",
-          "Sentiment",
-          "Outcome metrics and success criteria"
+          "Identifying a communication crisis",
+          "Basic response frameworks"
         ]
       },
       {
-        "title": "Capstone",
+        "title": "Capstone Project",
+        "summary": "A complete campaign plan for your portfolio.",
         "topics": [
-          "Campaign",
-          "Kit"
+          "Build a full campaign plan with ad creative and a press release",
+          "Present the plan"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Campaign Plan",
-        "problem": "Launch a product with a clear message and channel mix.",
+        "title": "Ad campaign concept",
+        "problem": "Ad campaign concept",
         "tools": [
-          "Docs",
-          "Canva"
+          "Canva or Photoshop",
+          "a writing/documentation tool"
         ],
-        "outcome": "A campaign plan."
+        "outcome": "Ad campaign concept"
       },
       {
-        "title": "Press Kit",
-        "problem": "Prepare a release, fact sheet, and spokesperson notes.",
+        "title": "Press release",
+        "problem": "Press release",
         "tools": [
-          "Docs"
+          "Canva or Photoshop",
+          "a writing/documentation tool"
         ],
-        "outcome": "A press kit."
+        "outcome": "Press release"
       },
       {
-        "title": "Issue Response Note",
-        "problem": "Draft a holding statement for a service outage.",
+        "title": "Capstone communications plan",
+        "problem": "Capstone communications plan",
         "tools": [
-          "Docs"
+          "Canva or Photoshop",
+          "a writing/documentation tool"
         ],
-        "outcome": "A crisis note."
+        "outcome": "Capstone communications plan"
       }
     ],
     "careerRoles": [
@@ -4568,7 +4572,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Advertising, PR and Corporate Communications?",
-        "a": "Deliver a campaign plan, a press kit, and a crisis note. Capstone work includes Campaign Plan, Press Kit, Issue Response Note."
+        "a": "Capstone work includes Ad campaign concept, Press release, Capstone communications plan."
       }
     ]
   },
@@ -4590,94 +4594,95 @@ export const COURSES: Course[] = [
     "schoolSlug": "media-communications",
     "title": "Journalism",
     "summary": "Report, write, and package news across print, digital, and short video.",
-    "outcome": "Publish a reported story pack with sources, copy, and a short video cut.",
+    "outcome": "Deliver a news report, a feature article, and a capstone article package.",
     "tools": [
-      "Docs",
-      "Recorder",
-      "Premiere Pro",
-      "CMS basics"
+      "A writing/CMS tool",
+      "basic photo/video equipment for mobile journalism"
     ],
     "modules": [
       {
-        "title": "News values",
+        "title": "Introduction to Journalism",
+        "summary": "Identify and explain news value in a story idea.",
         "topics": [
-          "News leads and story angles",
-          "Accuracy, verification, and corrections",
-          "Fairness and right of reply"
+          "News values and what makes something newsworthy",
+          "Journalism ethics basics"
         ]
       },
       {
-        "title": "Reporting",
+        "title": "Reporting & Interviewing Basics",
+        "summary": "Conduct and write up a basic interview.",
         "topics": [
-          "Source cultivation and protection",
-          "Interview technique",
-          "Note-taking and fact files"
+          "Research and fact-finding",
+          "Interview techniques and question framing"
         ]
       },
       {
-        "title": "Writing",
+        "title": "Writing for Print and Digital",
+        "summary": "Write a news report and a feature article.",
         "topics": [
-          "Hard news",
-          "Features",
-          "Explainers"
+          "News writing structure (inverted pyramid)",
+          "Feature writing basics"
         ]
       },
       {
-        "title": "Digital journalism",
+        "title": "Editing Fundamentals",
+        "summary": "Edit a raw draft into a publishable piece.",
         "topics": [
-          "Headlines",
-          "Search engine optimisation fundamentals",
-          "Updates"
+          "Copy editing basics",
+          "Headline writing"
         ]
       },
       {
-        "title": "Mobile and video",
+        "title": "Digital & Mobile Journalism",
+        "summary": "Produce a simple digital news piece with supporting media.",
         "topics": [
-          "Shooting",
-          "Voiceover",
-          "Edit cuts, pacing, and continuity"
+          "Writing for online platforms",
+          "Basic mobile photo/video for reporting"
         ]
       },
       {
-        "title": "Ethics and law awareness",
+        "title": "Media Law & Ethics Basics",
+        "summary": "Explain key legal and ethical boundaries in reporting.",
         "topics": [
-          "Defamation awareness",
-          "Attribution"
+          "Defamation basics, source protection, ethical reporting"
         ]
       },
       {
-        "title": "Capstone",
+        "title": "Capstone Project",
+        "summary": "A portfolio-ready article package.",
         "topics": [
-          "Story pack",
-          "Edit"
+          "Produce a published-style news and feature article package",
+          "Present the work"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Reported News Story",
-        "problem": "Cover a local issue with two sources.",
+        "title": "News report",
+        "problem": "News report",
         "tools": [
-          "Recorder",
-          "Docs"
+          "A writing/CMS tool",
+          "basic photo/video equipment for mobile journalism"
         ],
-        "outcome": "A published-style story."
+        "outcome": "News report"
       },
       {
-        "title": "Explainer",
-        "problem": "Make a complex topic readable.",
+        "title": "Feature article",
+        "problem": "Feature article",
         "tools": [
-          "Docs"
+          "A writing/CMS tool",
+          "basic photo/video equipment for mobile journalism"
         ],
-        "outcome": "An explainer article."
+        "outcome": "Feature article"
       },
       {
-        "title": "Video Package",
-        "problem": "Cut a 90-second news package.",
+        "title": "Capstone article package",
+        "problem": "Capstone article package",
         "tools": [
-          "Premiere Pro"
+          "A writing/CMS tool",
+          "basic photo/video equipment for mobile journalism"
         ],
-        "outcome": "A video package."
+        "outcome": "Capstone article package"
       }
     ],
     "careerRoles": [
@@ -4706,7 +4711,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Journalism?",
-        "a": "Publish a reported story pack with sources, copy, and a short video cut. Capstone work includes Reported News Story, Explainer, Video Package."
+        "a": "Capstone work includes News report, Feature article, Capstone article package."
       }
     ]
   },
@@ -4728,97 +4733,87 @@ export const COURSES: Course[] = [
     "schoolSlug": "media-communications",
     "title": "Event Management",
     "summary": "Plan, produce, and evaluate events from brief to post-event report.",
-    "outcome": "Deliver an event plan, run-of-show, and post-event report.",
+    "outcome": "Deliver an event proposal, a sponsorship deck, and a capstone event plan.",
     "tools": [
-      "Sheets",
-      "Canva",
-      "Checklists",
-      "Budget templates"
+      "Excel/budget templates",
+      "a scheduling tool"
     ],
     "modules": [
       {
-        "title": "Event types and briefs",
+        "title": "Event Planning Fundamentals",
+        "summary": "Draft a basic event brief with budget.",
         "topics": [
-          "Event objectives and success measures",
-          "Event audience and attendance goals",
-          "Event format and programme shape"
+          "Types of events and setting objectives",
+          "Budgeting basics"
         ]
       },
       {
-        "title": "Budget and vendors",
+        "title": "Vendor & Logistics Management",
+        "summary": "Build a logistics and vendor plan for an event.",
         "topics": [
-          "Costing and budget lines",
-          "Vendor quotes and comparison",
-          "Contracts awareness"
+          "Vendor selection and coordination",
+          "Logistics and timeline planning"
         ]
       },
       {
-        "title": "Venue and logistics",
+        "title": "Sponsorship & Marketing for Events",
+        "summary": "Draft a sponsorship pitch.",
         "topics": [
-          "Venue layout and flow",
-          "Audio-visual setup and run-of-show checks",
-          "Permits awareness"
+          "Sponsorship proposal basics",
+          "Promoting an event"
         ]
       },
       {
-        "title": "Programming",
+        "title": "On-Ground Event Execution",
+        "summary": "Create a run-of-show document for an event day.",
         "topics": [
-          "Agenda",
-          "Speakers",
-          "Run-of-show"
+          "Day-of-event coordination basics",
+          "Problem-solving on-site"
         ]
       },
       {
-        "title": "Marketing the event",
+        "title": "Digital Promotion for Events",
+        "summary": "Plan a simple digital promotion calendar for an event.",
         "topics": [
-          "Invites",
-          "Registration",
-          "Reminders"
+          "Social media and basic digital promotion for events"
         ]
       },
       {
-        "title": "On-site operations",
+        "title": "Capstone Project",
+        "summary": "A complete event plan for your portfolio.",
         "topics": [
-          "Teams",
-          "Contingency",
-          "Guest flow"
-        ]
-      },
-      {
-        "title": "Evaluation",
-        "topics": [
-          "Feedback capture and iteration",
-          "ROI notes",
-          "Report"
+          "Build a full event plan from concept through an execution checklist",
+          "Present the plan"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Campus Event Plan",
-        "problem": "Produce a one-day student conference.",
+        "title": "Event proposal",
+        "problem": "Event proposal",
         "tools": [
-          "Sheets",
-          "Canva"
+          "Excel/budget templates",
+          "a scheduling tool"
         ],
-        "outcome": "A full event plan."
+        "outcome": "Event proposal"
       },
       {
-        "title": "Run-of-Show",
-        "problem": "Keep a live programme on time.",
+        "title": "Sponsorship deck",
+        "problem": "Sponsorship deck",
         "tools": [
-          "Sheets"
+          "Excel/budget templates",
+          "a scheduling tool"
         ],
-        "outcome": "A minute-by-minute run-of-show."
+        "outcome": "Sponsorship deck"
       },
       {
-        "title": "Post-Event Report",
-        "problem": "Show attendance, feedback, and lessons.",
+        "title": "Capstone event plan",
+        "problem": "Capstone event plan",
         "tools": [
-          "Sheets",
-          "Slides"
+          "Excel/budget templates",
+          "a scheduling tool"
         ],
-        "outcome": "An evaluation report."
+        "outcome": "Capstone event plan"
       }
     ],
     "careerRoles": [
@@ -4846,7 +4841,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Event Management?",
-        "a": "Deliver an event plan, run-of-show, and post-event report. Capstone work includes Campus Event Plan, Run-of-Show, Post-Event Report."
+        "a": "Capstone work includes Event proposal, Sponsorship deck, Capstone event plan."
       }
     ]
   },
@@ -4868,95 +4863,92 @@ export const COURSES: Course[] = [
     "schoolSlug": "media-communications",
     "title": "Photography",
     "summary": "Control camera, light, and composition, then edit and present a photo series.",
-    "outcome": "Deliver a themed photo series with selects, edits, and captions.",
+    "outcome": "Deliver a portrait shoot, an event coverage shoot, and a capstone portfolio.",
     "tools": [
-      "DSLR or mirrorless",
+      "A DSLR/mirrorless camera or smartphone",
       "Lightroom",
       "Photoshop"
     ],
     "modules": [
       {
-        "title": "Camera foundations",
+        "title": "Camera Fundamentals",
+        "summary": "Shoot confidently in manual mode.",
         "topics": [
-          "Exposure triangle and metering",
-          "Focus, depth of field, and sharpness",
-          "Lens choice and perspective"
+          "Exposure triangle: aperture, shutter speed, ISO",
+          "Camera settings and modes"
         ]
       },
       {
-        "title": "Composition",
+        "title": "Composition & Lighting Basics",
+        "summary": "Compose and light a well-balanced photograph.",
         "topics": [
-          "Framing and composition",
-          "Lighting for mood and readability",
-          "Timing and the decisive moment"
+          "Composition rules and framing",
+          "Natural and artificial lighting basics"
         ]
       },
       {
-        "title": "Lighting",
+        "title": "Portrait & Event Photography",
+        "summary": "Shoot a portrait session and basic event coverage.",
         "topics": [
-          "Natural light direction and quality",
-          "On-camera and off-camera flash",
-          "Modifiers"
+          "Posing and directing subjects",
+          "Covering live events"
         ]
       },
       {
-        "title": "Genres",
+        "title": "Photo Editing",
+        "summary": "Edit a shoot into a polished final set.",
         "topics": [
-          "Portrait",
-          "Product",
-          "Event"
+          "Lightroom basics: exposure, color correction",
+          "Photoshop basics: retouching fundamentals"
         ]
       },
       {
-        "title": "Editing",
+        "title": "Building a Photography Portfolio",
+        "summary": "Assemble a themed portfolio.",
         "topics": [
-          "Cull",
-          "Colour correction and grading",
-          "Retouch"
+          "Selecting and sequencing your best work",
+          "Presenting a portfolio"
         ]
       },
       {
-        "title": "Story and delivery",
+        "title": "Capstone Project",
+        "summary": "A complete portfolio for client or job use.",
         "topics": [
-          "Series",
-          "Captions",
-          "Export"
-        ]
-      },
-      {
-        "title": "Capstone",
-        "topics": [
-          "Photo series",
-          "Mentor review and critique"
+          "Produce a themed photo portfolio",
+          "Present the work"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Portrait Series",
-        "problem": "Photograph three people with consistent light.",
+        "title": "Portrait shoot",
+        "problem": "Portrait shoot",
         "tools": [
-          "Camera",
-          "Lightroom"
+          "A DSLR/mirrorless camera or smartphone",
+          "Lightroom",
+          "Photoshop"
         ],
-        "outcome": "A portrait set."
+        "outcome": "Portrait shoot"
       },
       {
-        "title": "Product Set",
-        "problem": "Shoot a small product for a catalogue.",
+        "title": "Event coverage shoot",
+        "problem": "Event coverage shoot",
         "tools": [
-          "Camera",
-          "Lights"
+          "A DSLR/mirrorless camera or smartphone",
+          "Lightroom",
+          "Photoshop"
         ],
-        "outcome": "A product set."
+        "outcome": "Event coverage shoot"
       },
       {
-        "title": "Event Coverage",
-        "problem": "Cover a short event with usable selects.",
+        "title": "Capstone portfolio",
+        "problem": "Capstone portfolio",
         "tools": [
-          "Camera"
+          "A DSLR/mirrorless camera or smartphone",
+          "Lightroom",
+          "Photoshop"
         ],
-        "outcome": "An event gallery."
+        "outcome": "Capstone portfolio"
       }
     ],
     "careerRoles": [
@@ -4984,7 +4976,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Photography?",
-        "a": "Deliver a themed photo series with selects, edits, and captions. Capstone work includes Portrait Series, Product Set, Event Coverage."
+        "a": "Capstone work includes Portrait shoot, Event coverage shoot, Capstone portfolio."
       }
     ]
   },
@@ -5006,93 +4998,86 @@ export const COURSES: Course[] = [
     "schoolSlug": "media-communications",
     "title": "English Communication and Public Speaking",
     "summary": "Build workplace English, presentations, and confident speaking for interviews and meetings.",
-    "outcome": "Deliver a recorded presentation and a structured interview response set.",
+    "outcome": "Deliver group discussion practice, a presentation exercise, and a capstone recorded talk or interview.",
     "tools": [
-      "Presentation tools",
-      "Recording",
-      "Feedback rubrics"
+      "Practice recordings",
+      "presentation software"
     ],
     "modules": [
       {
-        "title": "Workplace English",
+        "title": "Grammar & Sentence Structure",
+        "summary": "Write and speak with fewer grammatical errors.",
         "topics": [
-          "Clarity in spoken and written English",
-          "Tone for workplace communication",
-          "Professional email structure"
+          "Core grammar fundamentals",
+          "Common errors and corrections"
         ]
       },
       {
-        "title": "Listening and response",
+        "title": "Vocabulary Building & Everyday Communication",
+        "summary": "Use a wider working vocabulary confidently.",
         "topics": [
-          "Meeting language and participation",
-          "Note-taking and fact files",
-          "Follow-up notes and actions"
+          "Practical vocabulary for daily and professional use"
         ]
       },
       {
-        "title": "Presentation structure",
+        "title": "Public Speaking Basics",
+        "summary": "Deliver a short structured talk.",
         "topics": [
-          "Presentation openings",
-          "Presentation body and evidence",
-          "Close"
+          "Structuring a talk",
+          "Managing nerves and body language"
         ]
       },
       {
-        "title": "Voice and presence",
+        "title": "Presentation Skills",
+        "summary": "Deliver a presentation with supporting slides.",
         "topics": [
-          "Pace",
-          "Pause",
-          "Posture"
+          "Structuring and delivering a presentation",
+          "Using visual aids effectively"
         ]
       },
       {
-        "title": "Interview speaking",
+        "title": "Interview Communication Skills",
+        "summary": "Handle a mock interview confidently.",
         "topics": [
-          "STAR",
-          "Interview questions and follow-ups",
-          "Close"
+          "Common interview questions and structured answers",
+          "Body language and tone in interviews"
         ]
       },
       {
-        "title": "Group discussion",
+        "title": "Capstone Project",
+        "summary": "A recorded sample for self-assessment and practice.",
         "topics": [
-          "Turn-taking",
-          "Disagreement",
-          "Summary"
-        ]
-      },
-      {
-        "title": "Capstone",
-        "topics": [
-          "Talk",
-          "Mentor review and critique"
+          "Deliver a recorded presentation or mock interview"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Five-Minute Talk",
-        "problem": "Present a topic with a clear structure.",
+        "title": "Group discussion practice",
+        "problem": "Group discussion practice",
         "tools": [
-          "Slides"
+          "Practice recordings",
+          "presentation software"
         ],
-        "outcome": "A recorded talk."
+        "outcome": "Group discussion practice"
       },
       {
-        "title": "Interview Set",
-        "problem": "Answer common interview questions with examples.",
+        "title": "Presentation exercise",
+        "problem": "Presentation exercise",
         "tools": [
-          "Recording"
+          "Practice recordings",
+          "presentation software"
         ],
-        "outcome": "A response reel."
+        "outcome": "Presentation exercise"
       },
       {
-        "title": "Meeting Simulation",
-        "problem": "Lead a short discussion and summarise decisions.",
+        "title": "Capstone recorded talk or interview",
+        "problem": "Capstone recorded talk or interview",
         "tools": [
-          "Agenda"
+          "Practice recordings",
+          "presentation software"
         ],
-        "outcome": "A meeting note."
+        "outcome": "Capstone recorded talk or interview"
       }
     ],
     "careerRoles": [
@@ -5120,7 +5105,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in English Communication and Public Speaking?",
-        "a": "Deliver a recorded presentation and a structured interview response set. Capstone work includes Five-Minute Talk, Interview Set, Meeting Simulation."
+        "a": "Capstone work includes Group discussion practice, Presentation exercise, Capstone recorded talk or interview."
       }
     ]
   },
@@ -5142,93 +5127,83 @@ export const COURSES: Course[] = [
     "schoolSlug": "media-communications",
     "title": "Foreign Languages: French, Spanish and Japanese",
     "summary": "Build beginner-to-intermediate speaking, listening, and workplace phrases in French, Spanish, or Japanese.",
-    "outcome": "Complete a language portfolio with dialogues, a short presentation, and a listening log.",
+    "outcome": "Deliver a vocabulary portfolio, a conversation practice recording, and a capstone conversation assessment.",
     "tools": [
-      "Audio labs",
-      "Flashcards",
-      "Conversation practice"
+      "Language workbooks",
+      "audio/video practice material"
     ],
     "modules": [
       {
-        "title": "Sounds and script",
+        "title": "Alphabet/Script & Pronunciation",
+        "summary": "Read and pronounce basic words correctly.",
         "topics": [
-          "Pronunciation and sound practice",
-          "Writing system",
-          "Classroom language"
+          "Basic script or alphabet (as applicable per language)",
+          "Pronunciation fundamentals"
         ]
       },
       {
-        "title": "Everyday conversation",
+        "title": "Everyday Vocabulary & Greetings",
+        "summary": "Hold a basic greeting exchange.",
         "topics": [
-          "Greetings and introductions",
-          "Asking for and giving directions",
-          "Shopping and everyday transactions"
+          "Common greetings and everyday words"
         ]
       },
       {
-        "title": "Grammar foundations",
+        "title": "Basic Grammar & Sentence Construction",
+        "summary": "Form simple correct sentences.",
         "topics": [
-          "Core tense patterns",
-          "Question forms and short answers",
-          "Politeness"
+          "Sentence structure fundamentals for the chosen language"
         ]
       },
       {
-        "title": "Listening labs",
+        "title": "Conversational Practice",
+        "summary": "Handle a basic everyday conversation.",
         "topics": [
-          "Dialogues",
-          "Announcements",
-          "Note-taking and fact files"
+          "Common everyday situations (shopping, directions, introductions)"
         ]
       },
       {
-        "title": "Workplace phrases",
+        "title": "Reading & Listening Practice",
+        "summary": "Understand basic written and spoken content.",
         "topics": [
-          "Professional email structure",
-          "Meeting language and participation",
-          "Introductions"
+          "Simple reading passages and listening exercises"
         ]
       },
       {
-        "title": "Culture notes",
+        "title": "Capstone Project",
+        "summary": "Demonstrate basic conversational ability.",
         "topics": [
-          "Etiquette",
-          "Context, benchmarks, and caveats",
-          "Register"
-        ]
-      },
-      {
-        "title": "Capstone",
-        "topics": [
-          "Dialogue",
-          "Presentation"
+          "Complete a basic conversation assessment"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Dialogue Reel",
-        "problem": "Hold a two-minute conversation on a daily topic.",
+        "title": "Vocabulary portfolio",
+        "problem": "Vocabulary portfolio",
         "tools": [
-          "Recording"
+          "Language workbooks",
+          "audio/video practice material"
         ],
-        "outcome": "A dialogue recording."
+        "outcome": "Vocabulary portfolio"
       },
       {
-        "title": "Workplace Script",
-        "problem": "Introduce yourself and your role in the target language.",
+        "title": "Conversation practice recording",
+        "problem": "Conversation practice recording",
         "tools": [
-          "Docs"
+          "Language workbooks",
+          "audio/video practice material"
         ],
-        "outcome": "A workplace script."
+        "outcome": "Conversation practice recording"
       },
       {
-        "title": "Listening Log",
-        "problem": "Summarise short audio clips accurately.",
+        "title": "Capstone conversation assessment",
+        "problem": "Capstone conversation assessment",
         "tools": [
-          "Audio"
+          "Language workbooks",
+          "audio/video practice material"
         ],
-        "outcome": "A listening log."
+        "outcome": "Capstone conversation assessment"
       }
     ],
     "careerRoles": [
@@ -5256,7 +5231,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Foreign Languages: French, Spanish and Japanese?",
-        "a": "Complete a language portfolio with dialogues, a short presentation, and a listening log. Capstone work includes Dialogue Reel, Workplace Script, Listening Log."
+        "a": "Capstone work includes Vocabulary portfolio, Conversation practice recording, Capstone conversation assessment."
       }
     ]
   },
@@ -5278,93 +5253,84 @@ export const COURSES: Course[] = [
     "schoolSlug": "media-communications",
     "title": "US and UK Accent Training",
     "summary": "Improve clarity, rhythm, and workplace pronunciation for US and UK English settings.",
-    "outcome": "Record before/after samples and a call-handling script with clearer delivery.",
+    "outcome": "Deliver pronunciation drills, conversation practice, and a capstone recorded before/after sample.",
     "tools": [
-      "Audio recording",
-      "Phonetics charts",
-      "Call scripts"
+      "Audio recording practice",
+      "pronunciation reference material"
     ],
     "modules": [
       {
-        "title": "Speech foundations",
+        "title": "Phonetics Basics",
+        "summary": "Recognize key phonetic differences between accents.",
         "topics": [
-          "Vowel targets and minimal pairs",
-          "Consonant clarity",
-          "Word stress"
+          "Sounds specific to US and UK accents",
+          "Identifying your current accent patterns"
         ]
       },
       {
-        "title": "Rhythm and intonation",
+        "title": "Stress & Intonation Patterns",
+        "summary": "Apply correct stress and intonation in speech.",
         "topics": [
-          "Sentence stress",
-          "Question intonation and stress",
-          "Lists"
+          "Word and sentence stress",
+          "Intonation patterns in US/UK English"
         ]
       },
       {
-        "title": "US patterns",
+        "title": "Common Pronunciation Correction",
+        "summary": "Reduce specific pronunciation errors.",
         "topics": [
-          "Flaps and connected speech",
-          "R-colouring",
-          "Reductions"
+          "Targeted correction of frequent pronunciation issues"
         ]
       },
       {
-        "title": "UK patterns",
+        "title": "Conversational Fluency Practice",
+        "summary": "Speak more fluently in everyday conversation.",
         "topics": [
-          "Non-rhotic notes",
-          "Vowel targets and minimal pairs",
-          "Politeness"
+          "Practicing natural conversational flow"
         ]
       },
       {
-        "title": "Workplace speaking",
+        "title": "Listening & Mimicry Exercises",
+        "summary": "Improve accent accuracy through guided mimicry.",
         "topics": [
-          "Calls",
-          "Meeting language and participation",
-          "Presentations"
+          "Listening to native speech and mimicry practice"
         ]
       },
       {
-        "title": "Listening to accents",
+        "title": "Capstone Project",
+        "summary": "A clear, comparable record of accent improvement.",
         "topics": [
-          "US media",
-          "UK media",
-          "Note-taking and fact files"
-        ]
-      },
-      {
-        "title": "Capstone",
-        "topics": [
-          "Before/after",
-          "Call script"
+          "Record a before/after speech sample"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Accent Baseline",
-        "problem": "Record a passage and mark clarity issues.",
+        "title": "Pronunciation drills",
+        "problem": "Pronunciation drills",
         "tools": [
-          "Recording"
+          "Audio recording practice",
+          "pronunciation reference material"
         ],
-        "outcome": "A baseline sample."
+        "outcome": "Pronunciation drills"
       },
       {
-        "title": "Call Script Delivery",
-        "problem": "Handle a support call with clear pacing.",
+        "title": "Conversation practice",
+        "problem": "Conversation practice",
         "tools": [
-          "Script"
+          "Audio recording practice",
+          "pronunciation reference material"
         ],
-        "outcome": "A call recording."
+        "outcome": "Conversation practice"
       },
       {
-        "title": "Presentation Sample",
-        "problem": "Deliver a short update in a target accent pattern.",
+        "title": "Capstone recorded before/after sample",
+        "problem": "Capstone recorded before/after sample",
         "tools": [
-          "Slides"
+          "Audio recording practice",
+          "pronunciation reference material"
         ],
-        "outcome": "A presentation clip."
+        "outcome": "Capstone recorded before/after sample"
       }
     ],
     "careerRoles": [
@@ -5392,7 +5358,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in US and UK Accent Training?",
-        "a": "Record before/after samples and a call-handling script with clearer delivery. Capstone work includes Accent Baseline, Call Script Delivery, Presentation Sample."
+        "a": "Capstone work includes Pronunciation drills, Conversation practice, Capstone recorded before/after sample."
       }
     ]
   },
@@ -5414,87 +5380,70 @@ export const COURSES: Course[] = [
     "schoolSlug": "corporate-training",
     "title": "Data Science for Business Decision Making",
     "summary": "Help managers read models, dashboards, and experiments without becoming full-time data scientists.",
-    "outcome": "Turn a business question into a decision memo backed by a simple analysis.",
+    "outcome": "Deliver a data interpretation exercise and a capstone decision case.",
     "tools": [
       "Excel",
-      "SQL",
-      "Power BI",
-      "Python notebooks"
+      "Power BI"
     ],
     "modules": [
       {
-        "title": "Decision framing",
+        "title": "Data Literacy Fundamentals for Managers",
+        "summary": "Read and question a data report confidently.",
         "topics": [
-          "Question framing for decisions",
-          "KPI design and performance tracking",
-          "Time, tools, and policy constraints"
+          "Understanding data types and basic terminology",
+          "Reading reports and dashboards critically"
         ]
       },
       {
-        "title": "Data literacy",
+        "title": "Excel & Basic SQL for Business Data",
+        "summary": "Pull and organize basic business data.",
         "topics": [
-          "Data sources and ownership",
-          "Data quality checks",
-          "Bias, sampling, and caveats"
+          "Excel fundamentals for business data",
+          "Simple SQL queries for business questions"
         ]
       },
       {
-        "title": "Descriptive analytics",
+        "title": "Interpreting Statistics & Dashboards",
+        "summary": "Interpret a business dashboard correctly.",
         "topics": [
-          "Trend reading and commentary",
-          "Segment comparison",
-          "Dashboards"
+          "Basic statistics for decision-making",
+          "Reading dashboards accurately"
         ]
       },
       {
-        "title": "Predictive snapshots",
+        "title": "Data-Driven Decision Frameworks",
+        "summary": "Apply a decision framework to a business scenario.",
         "topics": [
-          "Rolling forecasts and updates",
-          "Scores",
-          "Model risks and caveats"
+          "Frameworks for turning data into decisions"
         ]
       },
       {
-        "title": "Experiments",
+        "title": "Capstone Project",
+        "summary": "A data-driven business recommendation for your portfolio.",
         "topics": [
-          "A/B tests",
-          "Readouts"
-        ]
-      },
-      {
-        "title": "Communicating results",
-        "topics": [
-          "Memos",
-          "Charts",
-          "Actions"
+          "Analyze a business case using data",
+          "Present a data-backed recommendation"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Decision Memo",
-        "problem": "Recommend an action from a messy extract.",
+        "title": "Data interpretation exercise",
+        "problem": "Data interpretation exercise",
         "tools": [
           "Excel",
           "Power BI"
         ],
-        "outcome": "A one-page memo."
+        "outcome": "Data interpretation exercise"
       },
       {
-        "title": "KPI Dashboard",
-        "problem": "Give a leadership team a weekly view.",
+        "title": "Capstone decision case",
+        "problem": "Capstone decision case",
         "tools": [
+          "Excel",
           "Power BI"
         ],
-        "outcome": "A dashboard."
-      },
-      {
-        "title": "Test Readout",
-        "problem": "Decide whether a pilot should scale.",
-        "tools": [
-          "Excel"
-        ],
-        "outcome": "A test note."
+        "outcome": "Capstone decision case"
       }
     ],
     "careerRoles": [
@@ -5522,7 +5471,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Data Science for Business Decision Making?",
-        "a": "Turn a business question into a decision memo backed by a simple analysis. Capstone work includes Decision Memo, KPI Dashboard, Test Readout."
+        "a": "Capstone work includes Data interpretation exercise, Capstone decision case."
       }
     ]
   },
@@ -5544,86 +5493,71 @@ export const COURSES: Course[] = [
     "schoolSlug": "corporate-training",
     "title": "Mastering Data Visualization",
     "summary": "Design clear charts and dashboards that help teams act, not just look at data.",
-    "outcome": "Rebuild a cluttered report into a decision-ready dashboard.",
+    "outcome": "Deliver a chart redesign exercise and a capstone business dashboard.",
     "tools": [
-      "Power BI",
-      "Tableau",
+      "Power BI or Tableau",
       "Excel"
     ],
     "modules": [
       {
-        "title": "Visual encoding",
+        "title": "Data Visualization Principles",
+        "summary": "Select appropriate chart types for different data.",
         "topics": [
-          "Chart choice",
-          "Colour use in charts",
-          "Labels, titles, and annotations"
+          "Choosing the right chart for the data",
+          "Common visualization mistakes to avoid"
         ]
       },
       {
-        "title": "Dashboard layout",
+        "title": "Power BI / Tableau Fundamentals",
+        "summary": "Build basic visualizations in Power BI or Tableau.",
         "topics": [
-          "Visual hierarchy on a dashboard",
-          "Filters, slicers, and drill-downs",
-          "Context, benchmarks, and caveats"
+          "Building charts and visuals",
+          "Connecting and preparing data sources"
         ]
       },
       {
-        "title": "Power BI build",
+        "title": "Dashboard Design Basics",
+        "summary": "Build a functional interactive dashboard.",
         "topics": [
-          "Power BI data model",
-          "Chart and dashboard visuals",
-          "Publish"
+          "Layout and dashboard design principles",
+          "Interactivity basics (filters, slicers)"
         ]
       },
       {
-        "title": "Tableau build",
+        "title": "Storytelling with Data",
+        "summary": "Present a dashboard as a clear data story.",
         "topics": [
-          "Sheets",
-          "Dashboards",
-          "User stories and acceptance criteria"
+          "Structuring a data narrative",
+          "Presenting findings clearly"
         ]
       },
       {
-        "title": "Storytelling",
+        "title": "Capstone Project",
+        "summary": "A portfolio-ready business dashboard.",
         "topics": [
-          "Narrative",
-          "Annotation",
-          "Caveats"
-        ]
-      },
-      {
-        "title": "Review habits",
-        "topics": [
-          "Accessibility",
-          "Quality checks before handover",
-          "Dashboard handover notes"
+          "Build a complete business dashboard",
+          "Present the dashboard and its insights"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Executive Dashboard",
-        "problem": "Replace a dense spreadsheet with a one-screen view.",
+        "title": "Chart redesign exercise",
+        "problem": "Chart redesign exercise",
         "tools": [
-          "Power BI"
+          "Power BI or Tableau",
+          "Excel"
         ],
-        "outcome": "An executive dashboard."
+        "outcome": "Chart redesign exercise"
       },
       {
-        "title": "Chart Critique",
-        "problem": "Fix misleading visuals in an existing report.",
+        "title": "Capstone business dashboard",
+        "problem": "Capstone business dashboard",
         "tools": [
-          "Tableau"
+          "Power BI or Tableau",
+          "Excel"
         ],
-        "outcome": "A before/after pack."
-      },
-      {
-        "title": "Story Deck",
-        "problem": "Walk a team through a trend and a recommended action.",
-        "tools": [
-          "Slides"
-        ],
-        "outcome": "A short story deck."
+        "outcome": "Capstone business dashboard"
       }
     ],
     "careerRoles": [
@@ -5651,7 +5585,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Mastering Data Visualization?",
-        "a": "Rebuild a cluttered report into a decision-ready dashboard. Capstone work includes Executive Dashboard, Chart Critique, Story Deck."
+        "a": "Capstone work includes Chart redesign exercise, Capstone business dashboard."
       }
     ]
   },
@@ -5673,87 +5607,69 @@ export const COURSES: Course[] = [
     "schoolSlug": "corporate-training",
     "title": "Generative AI for Enterprises",
     "summary": "Help teams use generative AI safely on documents, analysis, and internal workflows.",
-    "outcome": "Pilot one department workflow with review rules and a readout.",
+    "outcome": "Deliver a prompt library exercise and a capstone AI-assisted workflow.",
     "tools": [
-      "ChatGPT",
-      "Copilot",
-      "Internal docs",
-      "Spreadsheets"
+      "An LLM-based assistant tool",
+      "your own API access where needed"
     ],
     "modules": [
       {
-        "title": "Safe AI use",
+        "title": "GenAI Fundamentals for Business Teams",
+        "summary": "Identify where GenAI fits a business workflow.",
         "topics": [
-          "Data rules",
-          "Human review of AI output",
-          "Citations and source checks"
+          "What generative AI can and can't do for business tasks",
+          "Common enterprise use cases"
         ]
       },
       {
-        "title": "Work patterns",
+        "title": "Prompt Engineering for Workplace Tasks",
+        "summary": "Write effective prompts for common office tasks.",
         "topics": [
-          "Drafting with AI assistance",
-          "Analysis prompts and checks",
-          "Summary prompts and verification"
+          "Structured prompting for business writing and analysis"
         ]
       },
       {
-        "title": "Prompt playbooks",
+        "title": "AI Tools for Productivity",
+        "summary": "Use AI tools to speed up a real work task.",
         "topics": [
-          "Reusable prompt templates",
-          "Worked prompt examples",
-          "Prompt quality checks"
+          "Using AI for document drafting, summarization, and research"
         ]
       },
       {
-        "title": "Knowledge workflows",
+        "title": "Responsible AI Use Basics",
+        "summary": "Use AI tools responsibly in a workplace setting.",
         "topics": [
-          "RAG awareness",
-          "Source control"
+          "Data privacy considerations",
+          "Checking AI outputs for accuracy"
         ]
       },
       {
-        "title": "Team rollout",
+        "title": "Capstone Project",
+        "summary": "A working AI-assisted workflow for your team.",
         "topics": [
-          "Pilot scope",
-          "Training",
-          "Support"
-        ]
-      },
-      {
-        "title": "Measurement",
-        "topics": [
-          "Time saved",
-          "Data quality checks",
-          "Risks"
+          "Build an AI-assisted workflow for a real task",
+          "Present the workflow and its results"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Department Playbook",
-        "problem": "Define allowed uses and review steps.",
+        "title": "Prompt library exercise",
+        "problem": "Prompt library exercise",
         "tools": [
-          "Docs"
+          "An LLM-based assistant tool",
+          "your own API access where needed"
         ],
-        "outcome": "An AI playbook."
+        "outcome": "Prompt library exercise"
       },
       {
-        "title": "Pilot Workflow",
-        "problem": "Apply AI to one recurring document task.",
+        "title": "Capstone AI-assisted workflow",
+        "problem": "Capstone AI-assisted workflow",
         "tools": [
-          "Copilot",
-          "Docs"
+          "An LLM-based assistant tool",
+          "your own API access where needed"
         ],
-        "outcome": "A pilot note."
-      },
-      {
-        "title": "Readout",
-        "problem": "Show quality, time, and remaining risks.",
-        "tools": [
-          "Slides"
-        ],
-        "outcome": "A leadership readout."
+        "outcome": "Capstone AI-assisted workflow"
       }
     ],
     "careerRoles": [
@@ -5781,7 +5697,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Generative AI for Enterprises?",
-        "a": "Pilot one department workflow with review rules and a readout. Capstone work includes Department Playbook, Pilot Workflow, Readout."
+        "a": "Capstone work includes Prompt library exercise, Capstone AI-assisted workflow."
       }
     ]
   },
@@ -5803,86 +5719,67 @@ export const COURSES: Course[] = [
     "schoolSlug": "corporate-training",
     "title": "Cyber Security for Enterprises",
     "summary": "Train staff and team leads on identity, phishing, data handling, and incident reporting.",
-    "outcome": "Run a tabletop exercise and publish a team security checklist.",
+    "outcome": "Deliver a phishing-recognition exercise and a capstone security awareness plan.",
     "tools": [
-      "Security playbooks",
-      "Identity tools",
-      "Phishing samples"
+      "Security awareness practice material"
     ],
     "modules": [
       {
-        "title": "Threat landscape",
+        "title": "Cybersecurity Awareness Fundamentals",
+        "summary": "Recognize common everyday security risks.",
         "topics": [
-          "Phishing recognition and reporting",
-          "Ransomware awareness and response",
-          "Insider risk"
+          "Common threats employees face",
+          "Why security awareness matters"
         ]
       },
       {
-        "title": "Identity hygiene",
+        "title": "Phishing & Social Engineering Recognition",
+        "summary": "Spot and correctly respond to a phishing attempt.",
         "topics": [
-          "Multi-factor authentication hygiene",
-          "Password and passphrase hygiene",
-          "Access requests and least privilege"
+          "Identifying phishing emails and social engineering attempts"
         ]
       },
       {
-        "title": "Data handling",
+        "title": "Password & Access Hygiene Basics",
+        "summary": "Apply good password and access hygiene.",
         "topics": [
-          "Classification",
-          "Safe file sharing",
-          "Devices"
+          "Strong password practices",
+          "Access control basics"
         ]
       },
       {
-        "title": "Secure work habits",
+        "title": "Incident Reporting Basics",
+        "summary": "Report a security incident correctly.",
         "topics": [
-          "Professional email structure",
-          "Cloud",
-          "Remote work"
+          "What to do when something looks suspicious",
+          "Basic incident reporting process"
         ]
       },
       {
-        "title": "Incident reporting",
+        "title": "Capstone Project",
+        "summary": "A practical security awareness plan.",
         "topics": [
-          "Detect",
-          "Report",
-          "Escalate"
-        ]
-      },
-      {
-        "title": "Tabletop exercise",
-        "topics": [
-          "Scenario",
-          "Roles",
-          "Lessons"
+          "Build a security awareness plan for a workplace",
+          "Present the plan"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Team Checklist",
-        "problem": "Turn policy into daily habits.",
+        "title": "Phishing-recognition exercise",
+        "problem": "Phishing-recognition exercise",
         "tools": [
-          "Docs"
+          "Security awareness practice material"
         ],
-        "outcome": "A security checklist."
+        "outcome": "Phishing-recognition exercise"
       },
       {
-        "title": "Phishing Drill Review",
-        "problem": "See where a team is most exposed.",
+        "title": "Capstone security awareness plan",
+        "problem": "Capstone security awareness plan",
         "tools": [
-          "Samples"
+          "Security awareness practice material"
         ],
-        "outcome": "A drill note."
-      },
-      {
-        "title": "Tabletop Report",
-        "problem": "Walk through a ransomware scenario.",
-        "tools": [
-          "Playbook"
-        ],
-        "outcome": "A lessons report."
+        "outcome": "Capstone security awareness plan"
       }
     ],
     "careerRoles": [
@@ -5910,7 +5807,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Cyber Security for Enterprises?",
-        "a": "Run a tabletop exercise and publish a team security checklist. Capstone work includes Team Checklist, Phishing Drill Review, Tabletop Report."
+        "a": "Capstone work includes Phishing-recognition exercise, Capstone security awareness plan."
       }
     ]
   },
@@ -5932,86 +5829,58 @@ export const COURSES: Course[] = [
     "schoolSlug": "corporate-training",
     "title": "Financial Modeling and Valuation Fundamentals",
     "summary": "Give finance and business teams a shared modelling and valuation language.",
-    "outcome": "Build a simple forecast and valuation snapshot for a business case.",
+    "outcome": "Deliver a financial statement exercise and a capstone basic financial model.",
     "tools": [
-      "Excel",
-      "PowerPoint",
-      "Financial statements",
-      "Valuation templates"
+      "Excel"
     ],
     "modules": [
       {
-        "title": "Statement literacy",
+        "title": "Excel Fundamentals for Finance",
+        "summary": "Build basic financial calculations confidently in Excel.",
         "topics": [
-          "Profit and loss statement structure",
-          "Balance sheet",
-          "Cash flow statement reading"
+          "Core Excel functions used in financial modeling"
         ]
       },
       {
-        "title": "Forecast drivers",
+        "title": "Financial Statement Basics",
+        "summary": "Interpret a company's basic financial statements.",
         "topics": [
-          "Revenue drivers and pricing",
-          "Cost build-up and operating leverage",
-          "Working capital"
+          "Reading the three financial statements"
         ]
       },
       {
-        "title": "Model structure",
+        "title": "Simple Valuation Concepts",
+        "summary": "Build a basic valuation estimate.",
         "topics": [
-          "Input, calculation, and output separation",
-          "Calculation schedules and cross-checks",
-          "Output schedules and dashboards"
+          "DCF basics",
+          "Simple comparable valuation"
         ]
       },
       {
-        "title": "Valuation basics",
+        "title": "Capstone Project",
+        "summary": "A simple financial model for your portfolio.",
         "topics": [
-          "DCF intro",
-          "Trading and transaction multiples"
-        ]
-      },
-      {
-        "title": "Scenarios",
-        "topics": [
-          "Base-case scenario",
-          "Upside scenario",
-          "Downside scenario"
-        ]
-      },
-      {
-        "title": "Decision use",
-        "topics": [
-          "Hurdles",
-          "Commentary"
+          "Build a basic financial model for a sample company",
+          "Present the model"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Business Case Model",
-        "problem": "Test a project with cash flows and a hurdle rate.",
+        "title": "Financial statement exercise",
+        "problem": "Financial statement exercise",
         "tools": [
           "Excel"
         ],
-        "outcome": "A case model."
+        "outcome": "Financial statement exercise"
       },
       {
-        "title": "Valuation Snapshot",
-        "problem": "Show a range of values for a sample firm.",
+        "title": "Capstone basic financial model",
+        "problem": "Capstone basic financial model",
         "tools": [
           "Excel"
         ],
-        "outcome": "A valuation snapshot."
-      },
-      {
-        "title": "Scenario Pack",
-        "problem": "Explain how results change under stress.",
-        "tools": [
-          "Excel",
-          "Slides"
-        ],
-        "outcome": "A scenario pack."
+        "outcome": "Capstone basic financial model"
       }
     ],
     "careerRoles": [
@@ -6039,7 +5908,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Financial Modeling and Valuation Fundamentals?",
-        "a": "Build a simple forecast and valuation snapshot for a business case. Capstone work includes Business Case Model, Valuation Snapshot, Scenario Pack."
+        "a": "Capstone work includes Financial statement exercise, Capstone basic financial model."
       }
     ]
   },
@@ -6061,88 +5930,69 @@ export const COURSES: Course[] = [
     "schoolSlug": "corporate-training",
     "title": "Strategic Project Management",
     "summary": "Plan, run, and close projects with scope, risk, stakeholders, and delivery cadence.",
-    "outcome": "Produce a project charter, plan, and close-out report for a sample initiative.",
+    "outcome": "Deliver a project charter exercise and a capstone project plan.",
     "tools": [
-      "Sheets",
-      "Gantt",
-      "Kanban",
-      "Risk register"
+      "Excel/Gantt chart tools",
+      "a project tracking tool"
     ],
     "modules": [
       {
-        "title": "Project framing",
+        "title": "Project Management Fundamentals",
+        "summary": "Define the scope and plan for a basic project.",
         "topics": [
-          "Outcome metrics and success criteria",
-          "Scope, inclusions, and exclusions",
-          "Stakeholder mapping and communication"
+          "Scope, schedule, and budget basics",
+          "Project lifecycle overview"
         ]
       },
       {
-        "title": "Planning",
+        "title": "Agile & Waterfall Basics",
+        "summary": "Choose and explain an appropriate project approach.",
         "topics": [
-          "Work breakdown structure",
-          "Schedule and milestones",
-          "Budget and cost control"
+          "Core principles of Agile and Waterfall approaches",
+          "When to use each"
         ]
       },
       {
-        "title": "Delivery cadence",
+        "title": "Risk Management Basics",
+        "summary": "Build a basic risk register.",
         "topics": [
-          "Stand-ups",
-          "Kanban flow and WIP limits",
-          "Reviews"
+          "Identifying and planning for project risks"
         ]
       },
       {
-        "title": "Risk and issues",
+        "title": "Stakeholder Communication",
+        "summary": "Draft a stakeholder communication plan.",
         "topics": [
-          "Register",
-          "Mitigation",
-          "Escalation"
+          "Managing stakeholder expectations and updates"
         ]
       },
       {
-        "title": "Stakeholder communication",
+        "title": "Capstone Project",
+        "summary": "A complete project plan for your portfolio.",
         "topics": [
-          "Status",
-          "Decisions",
-          "Change"
-        ]
-      },
-      {
-        "title": "Close-out",
-        "topics": [
-          "Project handover notes",
-          "Lessons",
-          "Benefits"
+          "Build a project plan for a real scenario",
+          "Present the plan"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Project Charter",
-        "problem": "Define success, scope, and owners.",
+        "title": "Project charter exercise",
+        "problem": "Project charter exercise",
         "tools": [
-          "Docs"
+          "Excel/Gantt chart tools",
+          "a project tracking tool"
         ],
-        "outcome": "A charter."
+        "outcome": "Project charter exercise"
       },
       {
-        "title": "Delivery Plan",
-        "problem": "Sequence work and surface risks.",
+        "title": "Capstone project plan",
+        "problem": "Capstone project plan",
         "tools": [
-          "Gantt",
-          "Risk register"
+          "Excel/Gantt chart tools",
+          "a project tracking tool"
         ],
-        "outcome": "A delivery plan."
-      },
-      {
-        "title": "Close-out Report",
-        "problem": "Show what shipped and what remains.",
-        "tools": [
-          "Slides"
-        ],
-        "outcome": "A close-out report."
+        "outcome": "Capstone project plan"
       }
     ],
     "careerRoles": [
@@ -6167,6 +6017,10 @@ export const COURSES: Course[] = [
       {
         "q": "Do you guarantee placement?",
         "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Strategic Project Management?",
+        "a": "Capstone work includes Project charter exercise, Capstone project plan."
       }
     ]
   },
@@ -6187,89 +6041,11 @@ export const COURSES: Course[] = [
     "slug": "customized-corporate-training",
     "schoolSlug": "corporate-training",
     "title": "Customized Corporate Training",
-    "summary": "A scoped programme built around a team’s tools, documents, and operating goals.",
-    "outcome": "Agree a cohort plan, run a pilot workshop, and hand over a playbook.",
-    "tools": [
-      "Discovery workshop",
-      "Team tools",
-      "Playbooks"
-    ],
-    "modules": [
-      {
-        "title": "Discovery",
-        "topics": [
-          "Cohort goals and success measures",
-          "Learner audience and starting level",
-          "Time, tools, and policy constraints"
-        ]
-      },
-      {
-        "title": "Curriculum design",
-        "topics": [
-          "Module outline and sequence",
-          "Lab design and datasets",
-          "Assessment and review criteria"
-        ]
-      },
-      {
-        "title": "Pilot workshop",
-        "topics": [
-          "Workshop delivery plan",
-          "Feedback capture and iteration",
-          "Pilot adjustments after feedback"
-        ]
-      },
-      {
-        "title": "Applied labs",
-        "topics": [
-          "Team data",
-          "Team documents",
-          "Team tools"
-        ]
-      },
-      {
-        "title": "Enablement",
-        "topics": [
-          "Team playbooks and checklists",
-          "Office hours",
-          "Internal champions and office hours"
-        ]
-      },
-      {
-        "title": "Measurement",
-        "topics": [
-          "Adoption",
-          "Data quality checks",
-          "Next cohort"
-        ]
-      }
-    ],
-    "projects": [
-      {
-        "title": "Cohort Brief",
-        "problem": "Align sponsors on outcomes and scope.",
-        "tools": [
-          "Docs"
-        ],
-        "outcome": "A cohort brief."
-      },
-      {
-        "title": "Pilot Workshop",
-        "problem": "Test the curriculum with a small group.",
-        "tools": [
-          "Workshop"
-        ],
-        "outcome": "A pilot note."
-      },
-      {
-        "title": "Team Playbook",
-        "problem": "Leave the team with reusable steps.",
-        "tools": [
-          "Docs"
-        ],
-        "outcome": "A playbook."
-      }
-    ],
+    "summary": "This course has no fixed syllabus. NexCraft runs a needs assessment with your team, agrees a tailored module plan based on your goals, delivers the training, and closes with a feedback review.",
+    "outcome": "This course has no fixed syllabus. NexCraft runs a needs assessment with your team, agrees a tailored module plan based on your goals, delivers the training, and closes with a feedback review.",
+    "tools": [],
+    "modules": [],
+    "projects": [],
     "careerRoles": [
       "L&D Partner",
       "Team Lead",
@@ -6295,7 +6071,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Customized Corporate Training?",
-        "a": "Agree a cohort plan, run a pilot workshop, and hand over a playbook. Capstone work includes Cohort Brief, Pilot Workshop, Team Playbook."
+        "a": "This course has no fixed syllabus. NexCraft runs a needs assessment with your team, agrees a tailored module plan based on your goals, delivers the training, and closes with a feedback review."
       }
     ]
   },

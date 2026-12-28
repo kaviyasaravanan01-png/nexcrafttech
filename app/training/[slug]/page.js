@@ -305,6 +305,7 @@ export default async function CoursePage({ params }) {
         </div>
       </section>
 
+      {course.tools.length > 0 && (
       <section className="academy-section" aria-labelledby="course-tools-title">
         <div className="academy-section-head">
           <p className="academy-eyebrow">Toolkit</p>
@@ -316,6 +317,7 @@ export default async function CoursePage({ params }) {
           ))}
         </div>
       </section>
+      )}
 
       {howLabsWork && (
         <section className="academy-section" aria-labelledby="course-labs-title">
@@ -329,6 +331,7 @@ export default async function CoursePage({ params }) {
         </section>
       )}
 
+      {course.modules.length > 0 && (
       <section className="academy-section" aria-labelledby="course-curriculum-title">
         <div className="academy-section-head">
           <p className="academy-eyebrow">Curriculum</p>
@@ -340,7 +343,9 @@ export default async function CoursePage({ params }) {
         </div>
         <AcademyCurriculum modules={course.modules} />
       </section>
+      )}
 
+      {course.projects.length > 0 && (
       <section className="academy-section" aria-labelledby="course-projects-title">
         <div className="academy-section-head">
           <p className="academy-eyebrow">Industry projects</p>
@@ -366,6 +371,7 @@ export default async function CoursePage({ params }) {
           ))}
         </div>
       </section>
+      )}
 
       <section className="academy-section" aria-labelledby="course-advantage-title">
         <div className="academy-section-head">

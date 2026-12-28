@@ -179,6 +179,7 @@ export default async function BrochurePage({ params, searchParams }) {
           </div>
         </section>
 
+        {(course.modules || []).length > 0 && (
         <section className="brochure-page brochure-curriculum">
           <p className="brochure-eyebrow">Curriculum</p>
           <h2>Module-by-module syllabus</h2>
@@ -199,17 +200,22 @@ export default async function BrochurePage({ params, searchParams }) {
             </article>
           ))}
         </section>
+        )}
 
         <section className="brochure-page">
           <p className="brochure-eyebrow">Projects and next steps</p>
           <h2>Tools, capstones, and enrolment</h2>
 
-          <h3>Tools and technologies</h3>
-          <div className="brochure-pills">
-            {(course.tools || []).map((tool) => (
-              <span key={tool}>{tool}</span>
-            ))}
-          </div>
+          {(course.tools || []).length > 0 && (
+            <>
+              <h3>Tools and technologies</h3>
+              <div className="brochure-pills">
+                {(course.tools || []).map((tool) => (
+                  <span key={tool}>{tool}</span>
+                ))}
+              </div>
+            </>
+          )}
 
           {howLabsWork && (
             <>
@@ -218,17 +224,21 @@ export default async function BrochurePage({ params, searchParams }) {
             </>
           )}
 
-          <h3>Featured capstone projects</h3>
-          <div className="brochure-projects">
-            {(course.projects || []).map((project) => (
-              <article key={project.title}>
-                <strong>{project.title}</strong>
-                <p><span>Problem.</span> {project.problem}</p>
-                <p><span>Stack.</span> {(project.tools || []).join(", ")}</p>
-                <p><span>Outcome.</span> {project.outcome}</p>
-              </article>
-            ))}
-          </div>
+          {(course.projects || []).length > 0 && (
+            <>
+              <h3>Featured capstone projects</h3>
+              <div className="brochure-projects">
+                {(course.projects || []).map((project) => (
+                  <article key={project.title}>
+                    <strong>{project.title}</strong>
+                    <p><span>Problem.</span> {project.problem}</p>
+                    <p><span>Stack.</span> {(project.tools || []).join(", ")}</p>
+                    <p><span>Outcome.</span> {project.outcome}</p>
+                  </article>
+                ))}
+              </div>
+            </>
+          )}
 
           <h3>Verified certificate and career support</h3>
           <p className="brochure-note">

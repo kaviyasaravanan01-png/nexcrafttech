@@ -596,9 +596,13 @@ const DEFAULT_STEPS: EnrollmentStep[] = [
 
 function fallbackOverview(course: Course): CourseOverview {
   return {
-    intro: `${course.summary} ${course.outcome}`,
-    topicsSummary: `The ${course.title} syllabus is organised as mentor-reviewed modules with labs, tools practice, and a capstone. You will use ${course.tools.slice(0, 6).join(", ")} and related tools on guided exercises.`,
-    roadmapParagraph: `You start with foundations, move through the core modules, and finish with project work. Cohorts run ${COHORT_FORMAT.duration.toLowerCase()}, with weekday and weekend batches and a maximum of 10 learners.`,
+    intro: [...new Set([course.summary, course.outcome].filter(Boolean))].join(" "),
+    topicsSummary: course.modules.length
+      ? `The ${course.title} syllabus is organised as mentor-reviewed modules with labs, tools practice, and a capstone. You will use ${course.tools.slice(0, 6).join(", ")} and related tools on guided exercises.`
+      : course.summary,
+    roadmapParagraph: course.modules.length
+      ? `You start with foundations, move through the core modules, and finish with project work. Cohorts run ${COHORT_FORMAT.duration.toLowerCase()}, with weekday and weekend batches and a maximum of 10 learners.`
+      : `A counsellor confirms the path, batch, and starting point. Weekday and weekend batches, maximum of 10 learners.`,
     idealCandidates: `This track suits graduates, career switchers, and working professionals who can practise every week. A counsellor call confirms whether ${course.title} matches your background.`,
     eligibility: "Eligibility is skill-first. You should be ready to attend live sessions, complete labs, and submit projects for review. Prior specialist experience is useful but not required.",
     industriesHiring: ["Technology", "Finance", "Banking", "Healthcare", "E-commerce", "Retail", "Telecom", "Marketing", "Entertainment", "Logistics"],
@@ -823,11 +827,11 @@ export function resolveCourseLanding(course: Course): Course {
     heroBadges: (merged.heroBadges || [duration, merged.modes.join(" · "), "Mentor-reviewed labs"]).map((badge) =>
       hours == null && /4–10 Months|Up to 3–4 Months|3–4 months/i.test(badge) ? COUNSELLOR_DURATION : badge,
     ),
-    heroDescription: merged.heroDescription || [merged.summary, merged.outcome],
+    heroDescription: merged.heroDescription || [...new Set([merged.summary, merged.outcome].filter(Boolean))],
     trustMetrics: (merged.trustMetrics || [
       { value: duration, label: "Duration", sublabel: "Weekday or weekend · max 10 learners" },
-      { value: String(merged.modules.length), label: "Modules", sublabel: "Mentor-reviewed syllabus" },
-      { value: String(merged.projects.length), label: "Projects", sublabel: "Capstone portfolio" },
+      ...(merged.modules.length ? [{ value: String(merged.modules.length), label: "Modules", sublabel: "Mentor-reviewed syllabus" }] : []),
+      ...(merged.projects.length ? [{ value: String(merged.projects.length), label: "Projects", sublabel: "Capstone portfolio" }] : []),
       { value: "360°", label: "Career Support", sublabel: "Mocks, portfolio, referrals" },
     ]).map((metric) =>
       hours == null && /duration|cohort length/i.test(metric.label)
