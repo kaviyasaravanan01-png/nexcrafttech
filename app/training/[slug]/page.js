@@ -12,7 +12,7 @@ import AcademyImage from "@/components/training/AcademyImage";
 import AcademyJsonLd from "@/components/training/AcademyJsonLd";
 import AcademyQuickEnquiry from "@/components/training/AcademyQuickEnquiry";
 import { LEARNING_PATHS, getAllCourseSlugs, getCourse, getSchool } from "@/src/data/academyCatalog";
-import { COUNSELLOR_DURATION, EXAM_PREP_NOTE, courseMetaDescription, isExamPrepCourse, resolveCourseLanding, usesCounsellorDuration } from "@/src/data/academyCourseLanding";
+import { COUNSELLOR_DURATION, EXAM_PREP_NOTE, HOW_LABS_WORK_TITLE, courseMetaDescription, getHowLabsWork, isExamPrepCourse, resolveCourseLanding, usesCounsellorDuration } from "@/src/data/academyCourseLanding";
 import {
   ACADEMY_CONTACT_ADDRESS,
   ACADEMY_CONTACT_EMAIL,
@@ -61,6 +61,7 @@ export default async function CoursePage({ params }) {
   const pricing = getCoursePricing(course.slug);
   const counsellorDuration = usesCounsellorDuration(course);
   const showExamPrepNote = isExamPrepCourse(course.slug) || counsellorDuration;
+  const howLabsWork = getHowLabsWork(course.slug);
   const pathCards = course.pathCards || LEARNING_PATHS.filter((path) => course.learningPaths.includes(path.id)).map((path) => ({
     ...path,
     name: path.id === "certification" ? "Certification" : path.id === "diploma" ? "Diploma + 2M Internship" : "Master Track + 6M On-Job Project",
@@ -315,6 +316,18 @@ export default async function CoursePage({ params }) {
           ))}
         </div>
       </section>
+
+      {howLabsWork && (
+        <section className="academy-section" aria-labelledby="course-labs-title">
+          <div className="academy-section-head">
+            <p className="academy-eyebrow">Labs</p>
+            <h2 id="course-labs-title">{HOW_LABS_WORK_TITLE}</h2>
+          </div>
+          <article className="academy-overview-card academy-overview-wide">
+            <p>{howLabsWork}</p>
+          </article>
+        </section>
+      )}
 
       <section className="academy-section" aria-labelledby="course-curriculum-title">
         <div className="academy-section-head">

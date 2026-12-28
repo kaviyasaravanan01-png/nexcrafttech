@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import BrochureToolbar from "@/components/training/BrochureToolbar";
 import { LEARNING_PATHS, getAllCourseSlugs, getCourse, getSchool } from "@/src/data/academyCatalog";
-import { COUNSELLOR_DURATION, EXAM_PREP_NOTE, isExamPrepCourse, resolveCourseLanding, usesCounsellorDuration } from "@/src/data/academyCourseLanding";
+import { COUNSELLOR_DURATION, EXAM_PREP_NOTE, HOW_LABS_WORK_TITLE, getHowLabsWork, isExamPrepCourse, resolveCourseLanding, usesCounsellorDuration } from "@/src/data/academyCourseLanding";
 import {
   ACADEMY_CONTACT_ADDRESS,
   ACADEMY_CONTACT_EMAIL,
@@ -87,6 +87,7 @@ export default async function BrochurePage({ params, searchParams }) {
   const school = getSchool(course.schoolSlug);
   const counsellorDuration = usesCounsellorDuration(course);
   const showExamPrepNote = isExamPrepCourse(course.slug) || counsellorDuration;
+  const howLabsWork = getHowLabsWork(course.slug);
   const paths = pathCardsFor(course);
   const paragraphs = overviewParagraphs(course);
   const modes = (course.modes || []).map((mode) => (mode === "Offline (Chennai)" ? "Offline (Chennai)" : mode)).join(" · ");
@@ -209,6 +210,13 @@ export default async function BrochurePage({ params, searchParams }) {
               <span key={tool}>{tool}</span>
             ))}
           </div>
+
+          {howLabsWork && (
+            <>
+              <h3>{HOW_LABS_WORK_TITLE}</h3>
+              <p className="brochure-note">{howLabsWork}</p>
+            </>
+          )}
 
           <h3>Featured capstone projects</h3>
           <div className="brochure-projects">

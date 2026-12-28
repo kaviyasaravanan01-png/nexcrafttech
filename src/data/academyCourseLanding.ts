@@ -683,6 +683,29 @@ export function isExamPrepCourse(slug: string): boolean {
   return (EXAM_PREP_SLUGS as readonly string[]).includes(slug);
 }
 
+export const HOW_LABS_WORK_TITLE = "How labs work";
+
+const CYBER_LABS_COPY =
+  "Labs run on NexCraft-provided vulnerable practice systems. No testing of real-world or third-party systems is permitted.";
+const CLOUD_LABS_COPY =
+  "You will use your own free-tier cloud account, set up with guidance in class.";
+const DATA_SCIENCE_AI_LABS_COPY =
+  "Labs use public, licensed datasets such as Kaggle and UCI.";
+
+const DATA_SCIENCE_AI_LAB_SLUGS = [
+  "data-science-and-artificial-intelligence",
+  "generative-ai-and-agentic-ai-development",
+  "mlops-and-llm-engineering",
+  "data-science-for-business-decision-making",
+] as const;
+
+export function getHowLabsWork(slug: string): string | null {
+  if (slug === "cyber-security-and-ethical-hacking") return CYBER_LABS_COPY;
+  if (slug === "cloud-computing-and-devops") return CLOUD_LABS_COPY;
+  if ((DATA_SCIENCE_AI_LAB_SLUGS as readonly string[]).includes(slug)) return DATA_SCIENCE_AI_LABS_COPY;
+  return null;
+}
+
 export function usesCounsellorDuration(course: Course): boolean {
   return syllabusHours(course.modules) == null;
 }
