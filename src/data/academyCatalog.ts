@@ -576,111 +576,106 @@ export const COURSES: Course[] = [
     "outcome": "Ship a RAG assistant and a multi-step agent with evaluation notes.",
     "tools": [
       "Python",
-      "LangChain",
-      "OpenAI APIs",
-      "Vector DBs",
-      "FastAPI"
+      "a framework such as LangChain",
+      "a vector database (e.g. FAISS or Chroma)",
+      "an LLM provider API (your own API access)"
     ],
     "modules": [
       {
-        "title": "Generative AI foundations",
+        "title": "LLM Foundations",
+        "summary": "Outcome: Explain how an LLM processes and generates text.",
         "topics": [
-          "LLM capabilities",
-          "Tokens and context",
-          "Safety limits",
-          "Use-case framing"
+          "How transformers and large language models work (conceptually)",
+          "Tokens, embeddings, and context windows",
+          "Strengths and limitations of LLMs"
         ]
       },
       {
-        "title": "Prompt engineering",
+        "title": "Prompt Engineering",
+        "summary": "Outcome: Write effective, reliable prompts for a given task.",
         "topics": [
-          "Instruction design",
-          "Few-shot patterns",
-          "Structured outputs",
-          "Prompt evaluation"
+          "Structured prompting techniques",
+          "Few-shot and zero-shot prompting",
+          "Common failure modes and how to avoid them"
         ]
       },
       {
-        "title": "Embeddings and retrieval",
+        "title": "Retrieval-Augmented Generation (RAG)",
+        "summary": "Outcome: Build a system that answers questions from your own documents.",
         "topics": [
-          "Document chunking for retrieval",
-          "Vector search",
-          "Metadata filters",
-          "Grounded answers"
+          "Vector embeddings and vector databases",
+          "Document chunking and retrieval",
+          "Building a basic RAG pipeline"
         ]
       },
       {
-        "title": "RAG applications",
+        "title": "Agentic AI",
+        "summary": "Outcome: Build a simple agent that can use tools to complete a task.",
         "topics": [
-          "Ingestion pipelines",
-          "Citation patterns",
-          "Guardrails",
-          "Latency and cost"
+          "What makes an AI system \"agentic\" (tool use, multi-step reasoning)",
+          "Agent frameworks and architecture patterns",
+          "Giving an agent access to tools/functions"
         ]
       },
       {
-        "title": "Tool calling",
+        "title": "Fine-Tuning & Evaluation Basics",
+        "summary": "Outcome: Understand how to evaluate whether an AI system is performing well.",
         "topics": [
-          "Function schemas",
-          "API tools",
-          "Error handling",
-          "Human review"
+          "When fine-tuning is (and isn't) the right approach",
+          "Basic evaluation methods for LLM outputs"
         ]
       },
       {
-        "title": "Agent workflows",
+        "title": "APIs & Integration",
+        "summary": "Outcome: Call an LLM API from your own code and handle responses correctly.",
         "topics": [
-          "Planning loops",
-          "Multi-step tasks",
-          "Memory basics",
-          "Observability"
+          "Working with LLM provider APIs",
+          "Handling API keys, rate limits, and costs responsibly",
+          "Integrating an LLM into a simple application"
         ]
       },
       {
-        "title": "Evaluation and responsible AI",
+        "title": "Capstone Project",
+        "summary": "Outcome: A deployed generative AI application for your portfolio.",
         "topics": [
-          "Test sets",
-          "Hallucination checks",
-          "Access control",
-          "Review habits"
-        ]
-      },
-      {
-        "title": "Capstone delivery",
-        "topics": [
-          "Document copilot",
-          "Agent demo",
-          "Handover notes"
+          "Build a working RAG chatbot or a simple autonomous agent",
+          "Present the working application"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Policy RAG Copilot",
-        "problem": "Answer staff questions from internal PDFs with cited passages.",
+        "title": "A RAG-based chatbot answering questions from a document set",
+        "problem": "A RAG-based chatbot answering questions from a document set",
         "tools": [
           "Python",
-          "LangChain"
+          "a framework such as LangChain",
+          "a vector database (e.g. FAISS or Chroma)",
+          "an LLM provider API (your own API access)"
         ],
-        "outcome": "A working copilot with retrieval notes and sample evaluations."
+        "outcome": "A RAG-based chatbot answering questions from a document set"
       },
       {
-        "title": "Support Agent Workflow",
-        "problem": "Route and draft replies using tools and a review step.",
+        "title": "A basic autonomous agent that performs a multi-step task",
+        "problem": "A basic autonomous agent that performs a multi-step task",
         "tools": [
           "Python",
-          "FastAPI"
+          "a framework such as LangChain",
+          "a vector database (e.g. FAISS or Chroma)",
+          "an LLM provider API (your own API access)"
         ],
-        "outcome": "A multi-step agent demo with logged tool calls."
+        "outcome": "A basic autonomous agent that performs a multi-step task"
       },
       {
-        "title": "Knowledge Base Search",
-        "problem": "Make scattered SOPs searchable for a small operations team.",
+        "title": "Capstone generative AI application combining both",
+        "problem": "Capstone generative AI application combining both",
         "tools": [
-          "Vector DB",
-          "Python"
+          "Python",
+          "a framework such as LangChain",
+          "a vector database (e.g. FAISS or Chroma)",
+          "an LLM provider API (your own API access)"
         ],
-        "outcome": "A search UI with relevance checks."
+        "outcome": "Capstone generative AI application combining both"
       }
     ],
     "careerRoles": [
@@ -735,110 +730,118 @@ export const COURSES: Course[] = [
     "outcome": "Complete an application review and a hardening checklist with mentor feedback.",
     "tools": [
       "Linux",
-      "OWASP",
+      "Nmap",
       "Wireshark",
-      "Burp Suite basics",
-      "Nmap"
+      "Burp Suite",
+      "OWASP ZAP"
     ],
     "modules": [
       {
-        "title": "Security foundations",
+        "title": "Foundations",
+        "summary": "Outcome: Understand the legal and technical groundwork before any hands-on testing.",
         "topics": [
-          "Threat models",
-          "Identity, access, and account ownership",
-          "Least privilege",
-          "Security hygiene"
+          "Networking fundamentals (TCP/IP, ports, protocols)",
+          "Linux command-line basics",
+          "Authorization, scope, and legal boundaries of ethical hacking"
         ]
       },
       {
-        "title": "Networking for security",
+        "title": "Reconnaissance",
+        "summary": "Outcome: Gather information about a system using ethical, authorized methods only.",
         "topics": [
-          "TCP/IP networking for security reviews",
-          "DNS resolution and common failure modes",
-          "Firewalls",
-          "Packet capture"
+          "Passive and active information gathering",
+          "OSINT (open-source intelligence) techniques",
+          "Footprinting a target system (within an authorized lab)"
         ]
       },
       {
-        "title": "Linux and scripting",
+        "title": "Scanning & Enumeration",
+        "summary": "Outcome: Perform a structured network scan and interpret the results.",
         "topics": [
-          "Shell basics",
-          "Permissions",
-          "Log review",
-          "Automation snippets"
+          "Network scanning with Nmap",
+          "Service and version detection",
+          "Identifying open ports and running services"
         ]
       },
       {
-        "title": "Web application security",
+        "title": "System & Web Application Attacks",
+        "summary": "Outcome: Recognize and explain common web application vulnerabilities.",
         "topics": [
-          "OWASP Top 10",
-          "Input handling",
-          "Auth flaws",
-          "Secure headers"
+          "OWASP Top 10 vulnerabilities explained",
+          "Common web attack types (SQL injection, XSS, etc.) in a lab setting",
+          "Basic vulnerability identification"
         ]
       },
       {
-        "title": "Ethical hacking labs",
+        "title": "Wireless & Network Security",
+        "summary": "Outcome: Understand common wireless security risks and mitigations.",
         "topics": [
-          "Reconnaissance in an authorised lab",
-          "Service scanning and documentation",
-          "Safe lab rules",
-          "Findings reporting"
+          "Wireless security basics and common weaknesses",
+          "Network segmentation and defensive basics"
         ]
       },
       {
-        "title": "Cloud and identity",
+        "title": "Tools Practice",
+        "summary": "Outcome: Use industry-standard tools to analyze traffic and test web applications.",
         "topics": [
-          "Account hardening",
-          "Secrets handling",
-          "Access reviews"
+          "Packet analysis with Wireshark",
+          "Intercepting and inspecting requests with Burp Suite",
+          "Basic use of OWASP ZAP"
         ]
       },
       {
-        "title": "Incident notes",
+        "title": "Reporting",
+        "summary": "Outcome: Write a professional security findings report.",
         "topics": [
-          "Detection signals and alerts",
-          "Containment steps",
-          "Evidence handling",
-          "Incident handover notes"
+          "Structuring a vulnerability findings report",
+          "Communicating technical risk clearly"
         ]
       },
       {
-        "title": "Capstone review",
+        "title": "Capstone Project",
+        "summary": "Outcome: A complete vulnerability assessment report for your portfolio.",
         "topics": [
-          "App assessment",
-          "Hardening checklist",
-          "Presentation"
+          "Conduct a vulnerability assessment on a provided lab environment",
+          "Document findings in a formal report"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Web App Security Review",
-        "problem": "Find and document common web risks in a lab application.",
+        "title": "Network scan and findings report",
+        "problem": "Network scan and findings report",
         "tools": [
-          "OWASP",
-          "Burp Suite basics"
-        ],
-        "outcome": "A findings report with severity and fix notes."
-      },
-      {
-        "title": "Network Hardening Checklist",
-        "problem": "Review a small office network for exposed services.",
-        "tools": [
+          "Linux",
           "Nmap",
-          "Linux"
+          "Wireshark",
+          "Burp Suite",
+          "OWASP ZAP"
         ],
-        "outcome": "A prioritised hardening list."
+        "outcome": "Network scan and findings report"
       },
       {
-        "title": "Phishing Awareness Lab",
-        "problem": "Show how social-engineering messages are spotted and reported.",
+        "title": "Web application vulnerability review",
+        "problem": "Web application vulnerability review",
         "tools": [
-          "Email samples",
-          "Playbooks"
+          "Linux",
+          "Nmap",
+          "Wireshark",
+          "Burp Suite",
+          "OWASP ZAP"
         ],
-        "outcome": "A short awareness pack for a team."
+        "outcome": "Web application vulnerability review"
+      },
+      {
+        "title": "Incident-response note documenting a simulated issue",
+        "problem": "Incident-response note documenting a simulated issue",
+        "tools": [
+          "Linux",
+          "Nmap",
+          "Wireshark",
+          "Burp Suite",
+          "OWASP ZAP"
+        ],
+        "outcome": "Incident-response note documenting a simulated issue"
       }
     ],
     "careerRoles": [
@@ -891,100 +894,120 @@ export const COURSES: Course[] = [
     "summary": "Deploy and operate applications with Linux, containers, CI, and cloud basics.",
     "outcome": "Ship a containerised app with a simple pipeline and runbook.",
     "tools": [
-      "Linux",
+      "AWS/Azure/GCP (your own free-tier account)",
       "Docker",
-      "GitHub Actions",
-      "AWS",
-      "Nginx"
+      "Kubernetes",
+      "Jenkins or GitHub Actions",
+      "Terraform"
     ],
     "modules": [
       {
-        "title": "Linux and networking",
+        "title": "Cloud Fundamentals",
+        "summary": "Outcome: Navigate a cloud console and understand core service categories.",
         "topics": [
-          "Linux shell navigation and commands",
-          "Secure shell access and key hygiene",
-          "User accounts, groups, and permissions",
-          "Network ports and service exposure"
+          "IaaS, PaaS, and SaaS models explained",
+          "Overview of AWS, Azure, and GCP",
+          "Setting up and securing your own free-tier cloud account"
         ]
       },
       {
-        "title": "Cloud foundations",
+        "title": "Core Compute & Storage",
+        "summary": "Outcome: Launch and secure a virtual machine and storage bucket.",
         "topics": [
-          "Cloud compute instances and sizing",
-          "Cloud storage types and lifecycle",
-          "Identity and access management",
-          "Billing awareness"
+          "Virtual machines (EC2 or equivalent)",
+          "Object storage (S3 or equivalent)",
+          "Basic networking: VPCs, subnets, security groups"
         ]
       },
       {
-        "title": "Containers",
+        "title": "Containers (Docker)",
+        "summary": "Outcome: Containerize an application and run it locally.",
         "topics": [
-          "Dockerfiles",
-          "Compose",
-          "Registries",
-          "Image hygiene"
+          "Images, containers, and Dockerfiles",
+          "Building and running your own container images",
+          "Docker Compose for multi-container setups"
         ]
       },
       {
-        "title": "CI/CD",
+        "title": "Orchestration (Kubernetes Basics)",
+        "summary": "Outcome: Deploy a containerized application using Kubernetes fundamentals.",
         "topics": [
-          "Pipelines",
-          "Balance checks and error flags",
-          "Environments",
-          "Rollback"
+          "Pods, deployments, and services",
+          "Scaling and basic configuration",
+          "Running a containerized app on a Kubernetes cluster"
         ]
       },
       {
-        "title": "Infrastructure basics",
+        "title": "CI/CD Pipelines",
+        "summary": "Outcome: Set up a working CI/CD pipeline for a sample project.",
         "topics": [
-          "Nginx",
-          "TLS",
-          "Logs",
-          "Monitoring intro"
+          "Continuous integration concepts",
+          "Building a pipeline with Jenkins or GitHub Actions",
+          "Automated build, test, and deploy stages"
         ]
       },
       {
-        "title": "Reliability habits",
+        "title": "Infrastructure as Code",
+        "summary": "Outcome: Provision cloud infrastructure using code instead of manual setup.",
         "topics": [
-          "Backups",
-          "Alerts",
-          "Runbooks"
+          "Introduction to Terraform",
+          "Writing basic infrastructure definitions",
+          "Applying and managing infrastructure changes"
         ]
       },
       {
-        "title": "Capstone deploy",
+        "title": "Monitoring & Cost Basics",
+        "summary": "Outcome: Monitor a deployed application and avoid unexpected cloud charges.",
         "topics": [
-          "Ship a sample app",
-          "Document the path"
+          "Basic monitoring and logging concepts",
+          "Understanding and managing cloud cost in a free-tier account"
+        ]
+      },
+      {
+        "title": "Capstone Project",
+        "summary": "Outcome: A live, containerized, CI/CD-deployed project for your portfolio.",
+        "topics": [
+          "Deploy a containerized application with a working CI/CD pipeline",
+          "Present the deployment setup and pipeline"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Containerised Web App",
-        "problem": "Package a small app so another engineer can run it the same way.",
+        "title": "Dockerized application deployment",
+        "problem": "Dockerized application deployment",
         "tools": [
+          "AWS/Azure/GCP (your own free-tier account)",
           "Docker",
-          "Nginx"
+          "Kubernetes",
+          "Jenkins or GitHub Actions",
+          "Terraform"
         ],
-        "outcome": "A Compose stack with start notes."
+        "outcome": "Dockerized application deployment"
       },
       {
-        "title": "CI Pipeline with Checks",
-        "problem": "Stop broken builds before they reach a shared environment.",
+        "title": "CI/CD pipeline connecting GitHub to a cloud deployment",
+        "problem": "CI/CD pipeline connecting GitHub to a cloud deployment",
         "tools": [
-          "GitHub Actions"
+          "AWS/Azure/GCP (your own free-tier account)",
+          "Docker",
+          "Kubernetes",
+          "Jenkins or GitHub Actions",
+          "Terraform"
         ],
-        "outcome": "A pipeline with test and deploy stages."
+        "outcome": "CI/CD pipeline connecting GitHub to a cloud deployment"
       },
       {
-        "title": "Cloud Runbook",
-        "problem": "Make a first cloud deployment repeatable for a junior team.",
+        "title": "Cloud-hosted capstone project with monitoring basics",
+        "problem": "Cloud-hosted capstone project with monitoring basics",
         "tools": [
-          "AWS",
-          "Linux"
+          "AWS/Azure/GCP (your own free-tier account)",
+          "Docker",
+          "Kubernetes",
+          "Jenkins or GitHub Actions",
+          "Terraform"
         ],
-        "outcome": "A runbook covering deploy, logs, and rollback."
+        "outcome": "Cloud-hosted capstone project with monitoring basics"
       }
     ],
     "careerRoles": [
@@ -1037,101 +1060,137 @@ export const COURSES: Course[] = [
     "summary": "Build browser apps and Java services with shared data models, auth, and deployment habits.",
     "outcome": "Deliver a full-stack product slice with a Java API and a JavaScript UI.",
     "tools": [
-      "Java",
+      "IntelliJ IDEA / Eclipse",
       "Spring Boot",
-      "JavaScript",
+      "MySQL",
+      "PostgreSQL",
       "React",
-      "PostgreSQL"
+      "Postman",
+      "Git & GitHub",
+      "JUnit"
     ],
     "modules": [
       {
-        "title": "Java foundations",
+        "title": "Core Java",
+        "summary": "Outcome: Write clean, object-oriented Java programs.",
         "topics": [
-          "Language syntax and program structure",
-          "Object-oriented programming in Java",
-          "Collections, lists, and maps",
-          "Exception handling and debugging"
+          "Variables, data types, and control structures",
+          "Object-oriented programming: classes, inheritance, polymorphism",
+          "Collections framework (List, Set, Map)",
+          "Exception handling"
         ]
       },
       {
-        "title": "Spring Boot APIs",
+        "title": "Advanced Java",
+        "summary": "Outcome: Build a Java program that reads/writes to a database.",
         "topics": [
-          "REST API design and HTTP methods",
-          "Validation",
-          "Java persistence and entity mapping",
-          "Error handling"
+          "Multithreading basics",
+          "JDBC for database connectivity",
+          "Java 8+ features: streams, lambda expressions, Optional"
         ]
       },
       {
-        "title": "JavaScript and React",
+        "title": "Spring & Spring Boot",
+        "summary": "Outcome: Build a working REST API using Spring Boot.",
         "topics": [
-          "DOM",
-          "Reusable UI components",
-          "Component state and data flow",
-          "Forms, validation, and submission"
+          "Spring core concepts: dependency injection, beans",
+          "Building REST APIs with Spring Boot",
+          "Spring Data JPA for database access",
+          "Exception handling and validation in Spring"
         ]
       },
       {
-        "title": "Data and auth",
+        "title": "SQL & Database Design",
+        "summary": "Outcome: Design and query a relational database confidently.",
         "topics": [
-          "SQL queries, joins, and aggregations",
-          "Sessions",
-          "Roles",
-          "CORS"
+          "Relational schema design and normalization",
+          "Joins, aggregate functions, subqueries",
+          "Indexing and basic query optimization",
+          "Transactions and data integrity"
         ]
       },
       {
-        "title": "Integration",
+        "title": "Frontend (JavaScript & React)",
+        "summary": "Outcome: Build a React frontend that consumes your own API.",
         "topics": [
-          "API clients",
-          "Loading states",
-          "Environment config"
+          "JavaScript ES6+ fundamentals",
+          "DOM manipulation and events",
+          "React components, hooks, and state",
+          "Connecting a React frontend to a REST API"
         ]
       },
       {
-        "title": "Testing and deploy",
+        "title": "Full-Stack Integration",
+        "summary": "Outcome: A working full-stack app with frontend and backend talking to each other.",
         "topics": [
-          "Unit tests",
-          "Build",
-          "Hosting notes"
+          "Connecting Spring Boot backend with React frontend",
+          "CORS, API contracts, and data flow between layers",
+          "Handling authentication across frontend and backend"
         ]
       },
       {
-        "title": "Capstone",
+        "title": "Engineering Practice",
+        "summary": "Outcome: Follow a professional development workflow end-to-end.",
         "topics": [
-          "Product slice",
-          "Demo",
-          "Mentor review and critique"
+          "Git branching and code review workflow",
+          "Unit testing with JUnit",
+          "Debugging and logging practices"
+        ]
+      },
+      {
+        "title": "Capstone Project",
+        "summary": "Outcome: A deployed full-stack Java/React project for your portfolio.",
+        "topics": [
+          "Plan, build, and deploy a full Java + React application",
+          "Trainer review and portfolio presentation"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Campus Service Portal",
-        "problem": "Let learners submit requests and track status.",
+        "title": "REST API built with Spring Boot and connected to a database",
+        "problem": "REST API built with Spring Boot and connected to a database",
         "tools": [
+          "IntelliJ IDEA / Eclipse",
           "Spring Boot",
-          "React"
-        ],
-        "outcome": "A working portal with auth and CRUD."
-      },
-      {
-        "title": "Inventory API",
-        "problem": "Keep stock records consistent across a small warehouse UI.",
-        "tools": [
-          "Java",
-          "PostgreSQL"
-        ],
-        "outcome": "A documented API with sample clients."
-      },
-      {
-        "title": "Admin Dashboard",
-        "problem": "Give staff a clear view of users, orders, and exceptions.",
-        "tools": [
+          "MySQL",
+          "PostgreSQL",
           "React",
-          "SQL"
+          "Postman",
+          "Git & GitHub",
+          "JUnit"
         ],
-        "outcome": "A dashboard with filters and role checks."
+        "outcome": "REST API built with Spring Boot and connected to a database"
+      },
+      {
+        "title": "CRUD application with a React frontend",
+        "problem": "CRUD application with a React frontend",
+        "tools": [
+          "IntelliJ IDEA / Eclipse",
+          "Spring Boot",
+          "MySQL",
+          "PostgreSQL",
+          "React",
+          "Postman",
+          "Git & GitHub",
+          "JUnit"
+        ],
+        "outcome": "CRUD application with a React frontend"
+      },
+      {
+        "title": "Full-stack capstone application combining Java backend and React frontend",
+        "problem": "Full-stack capstone application combining Java backend and React frontend",
+        "tools": [
+          "IntelliJ IDEA / Eclipse",
+          "Spring Boot",
+          "MySQL",
+          "PostgreSQL",
+          "React",
+          "Postman",
+          "Git & GitHub",
+          "JUnit"
+        ],
+        "outcome": "Full-stack capstone application combining Java backend and React frontend"
       }
     ],
     "careerRoles": [
@@ -1186,97 +1245,104 @@ export const COURSES: Course[] = [
     "tools": [
       "Hadoop",
       "Spark",
-      "AWS S3",
-      "Glue",
-      "SQL",
-      "Python"
+      "AWS (S3, EMR — your own free-tier account)",
+      "Hive"
     ],
     "modules": [
       {
-        "title": "Big data foundations",
+        "title": "Big Data Fundamentals",
+        "summary": "Outcome: Explain where and why big data tools are used.",
         "topics": [
-          "Volume and variety",
-          "Batch vs stream",
-          "Storage patterns"
+          "The 3 Vs: volume, velocity, variety",
+          "Real-world big data use cases across industries",
+          "Overview of the big data ecosystem"
         ]
       },
       {
-        "title": "Hadoop ecosystem",
+        "title": "Hadoop Ecosystem",
+        "summary": "Outcome: Understand how distributed storage and processing work in Hadoop.",
         "topics": [
-          "Hadoop Distributed File System",
-          "Cluster resource management with YARN",
-          "MapReduce concepts"
+          "HDFS architecture and file storage",
+          "MapReduce programming model basics",
+          "Hadoop cluster concepts"
         ]
       },
       {
-        "title": "Spark processing",
+        "title": "Spark Fundamentals",
+        "summary": "Outcome: Process a dataset using Spark's core abstractions.",
         "topics": [
-          "RDDs and DataFrames",
-          "Transforms",
-          "Jobs"
+          "RDDs (Resilient Distributed Datasets)",
+          "DataFrames and Spark SQL basics",
+          "Transformations and actions"
         ]
       },
       {
-        "title": "AWS data services",
+        "title": "AWS for Big Data",
+        "summary": "Outcome: Run a data processing job on AWS using your own free-tier account.",
         "topics": [
-          "Object storage on Amazon S3",
-          "Glue",
-          "Athena",
-          "Identity and access management"
+          "S3 for data storage",
+          "EMR (Elastic MapReduce) basics",
+          "Running Spark jobs on AWS infrastructure"
         ]
       },
       {
-        "title": "Warehousing",
+        "title": "Data Pipelines",
+        "summary": "Outcome: Design a simple batch data pipeline.",
         "topics": [
-          "Schemas",
-          "Partitions",
-          "Query cost"
+          "Batch processing concepts",
+          "Pipeline design basics (ingestion, transformation, output)"
         ]
       },
       {
-        "title": "Orchestration",
+        "title": "Querying with Hive & Spark SQL",
+        "summary": "Outcome: Query large datasets using Hive or Spark SQL.",
         "topics": [
-          "Schedules",
-          "Retries",
-          "Data quality"
+          "Writing SQL-style queries over big data",
+          "Table structures in Hive"
         ]
       },
       {
-        "title": "Capstone pipeline",
+        "title": "Capstone Project",
+        "summary": "Outcome: A complete big-data processing project for your portfolio.",
         "topics": [
-          "Ingest",
-          "Transform",
-          "Serve"
+          "Process a public dataset end-to-end: ingest, transform, analyze",
+          "Present findings and pipeline design"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Clickstream Batch Pipeline",
-        "problem": "Turn raw event files into daily usage tables.",
+        "title": "HDFS/Spark data processing task on a public dataset",
+        "problem": "HDFS/Spark data processing task on a public dataset",
         "tools": [
+          "Hadoop",
           "Spark",
-          "S3"
+          "AWS (S3, EMR — your own free-tier account)",
+          "Hive"
         ],
-        "outcome": "A scheduled job with quality checks."
+        "outcome": "HDFS/Spark data processing task on a public dataset"
       },
       {
-        "title": "Lake Query Layer",
-        "problem": "Let analysts query landed files without copying them into spreadsheets.",
+        "title": "AWS-based data pipeline",
+        "problem": "AWS-based data pipeline",
         "tools": [
-          "Athena",
-          "Glue"
+          "Hadoop",
+          "Spark",
+          "AWS (S3, EMR — your own free-tier account)",
+          "Hive"
         ],
-        "outcome": "A documented query set."
+        "outcome": "AWS-based data pipeline"
       },
       {
-        "title": "Data Quality Report",
-        "problem": "Catch missing keys and late files before dashboards refresh.",
+        "title": "Capstone data analysis project with findings summary",
+        "problem": "Capstone data analysis project with findings summary",
         "tools": [
-          "Python",
-          "SQL"
+          "Hadoop",
+          "Spark",
+          "AWS (S3, EMR — your own free-tier account)",
+          "Hive"
         ],
-        "outcome": "A daily quality note."
+        "outcome": "Capstone data analysis project with findings summary"
       }
     ],
     "careerRoles": [
@@ -1329,99 +1395,134 @@ export const COURSES: Course[] = [
     "summary": "Ship React and Next.js apps with APIs, auth, and a database.",
     "outcome": "Deploy a product slice with frontend, API, and data layers.",
     "tools": [
+      "VS Code",
+      "Git & GitHub",
       "React",
-      "Next.js",
       "Node.js",
+      "Express",
+      "MongoDB",
       "PostgreSQL",
-      "Python"
+      "Postman"
     ],
     "modules": [
       {
-        "title": "Web foundations",
+        "title": "HTML5 & CSS Foundations",
+        "summary": "Outcome: Build a fully responsive static webpage from scratch.",
         "topics": [
-          "HTML structure and semantic markup",
-          "CSS layout, type, and responsive styling",
-          "JavaScript",
-          "Git commits, branches, and collaboration"
+          "Semantic HTML structure and accessibility basics",
+          "CSS box model, positioning, and responsive units",
+          "Flexbox and Grid layout systems",
+          "Mobile-first responsive design"
         ]
       },
       {
-        "title": "React interfaces",
+        "title": "JavaScript Fundamentals",
+        "summary": "Outcome: Build an interactive, data-driven page without a framework.",
         "topics": [
-          "Reusable UI components",
-          "Component state and data flow",
-          "Forms, validation, and submission",
-          "Client-side routing and layouts"
+          "Variables, functions, and control flow",
+          "DOM selection and manipulation",
+          "Events and event delegation",
+          "ES6+ features: arrow functions, destructuring, modules",
+          "Asynchronous JS: promises, async/await, fetch API"
         ]
       },
       {
-        "title": "Next.js apps",
+        "title": "Frontend Framework (React)",
+        "summary": "Outcome: Build a multi-page single-page application in React.",
         "topics": [
-          "App Router",
-          "Data fetching",
-          "Layouts"
+          "Components, props, and JSX",
+          "State management with hooks (useState, useEffect)",
+          "Component composition and reusability",
+          "Routing with React Router",
+          "Consuming REST APIs from the frontend"
         ]
       },
       {
-        "title": "APIs",
+        "title": "Backend Development (Node.js & Express)",
+        "summary": "Outcome: Build a working REST API with multiple endpoints.",
         "topics": [
-          "REST API design and HTTP methods",
-          "Validation",
-          "Auth",
-          "Errors"
+          "Node.js runtime and module system",
+          "Express routing and middleware",
+          "REST API design principles (resources, status codes, versioning)",
+          "Request validation and error handling"
         ]
       },
       {
         "title": "Databases",
+        "summary": "Outcome: Connect an API to a real database with working CRUD operations.",
         "topics": [
-          "SQL queries, joins, and aggregations",
-          "CRUD",
-          "Migrations"
+          "Relational modeling with SQL (tables, relationships, joins)",
+          "Introduction to MongoDB and document modeling",
+          "CRUD operations from the backend",
+          "Basic indexing and query performance"
         ]
       },
       {
-        "title": "Deployment",
+        "title": "Authentication & Deployment",
+        "summary": "Outcome: Deploy a live, authenticated full-stack application.",
         "topics": [
-          "Env vars",
-          "Build",
-          "Hosting"
+          "Authentication strategies: sessions vs JWT",
+          "Password hashing and basic security practices",
+          "Git branching workflow and pull requests",
+          "Deploying frontend and backend (e.g. Vercel, Render)"
         ]
       },
       {
-        "title": "Capstone",
+        "title": "Capstone Project",
+        "summary": "Outcome: A complete, deployed, presentable full-stack application for your portfolio.",
         "topics": [
-          "Full product slice",
-          "Mentor review and critique"
+          "Plan a complete application (scope, data model, user flows)",
+          "Build frontend, backend, and database layer end-to-end",
+          "Trainer code review and feedback",
+          "Present the finished project"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Course Portal MVP",
-        "problem": "Let learners browse tracks and submit an enquiry.",
+        "title": "E-commerce frontend with product listing and cart",
+        "problem": "E-commerce frontend with product listing and cart",
         "tools": [
-          "Next.js",
-          "PostgreSQL"
-        ],
-        "outcome": "A deployed MVP with form validation."
-      },
-      {
-        "title": "Admin Dashboard",
-        "problem": "Give staff a filterable view of requests.",
-        "tools": [
+          "VS Code",
+          "Git & GitHub",
           "React",
-          "Node.js"
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "PostgreSQL",
+          "Postman"
         ],
-        "outcome": "A dashboard with role checks."
+        "outcome": "E-commerce frontend with product listing and cart"
       },
       {
-        "title": "Content API",
-        "problem": "Serve structured pages to a frontend without hard-coding copy.",
+        "title": "REST API backend with authentication and a connected database",
+        "problem": "REST API backend with authentication and a connected database",
         "tools": [
+          "VS Code",
+          "Git & GitHub",
+          "React",
           "Node.js",
-          "SQL"
+          "Express",
+          "MongoDB",
+          "PostgreSQL",
+          "Postman"
         ],
-        "outcome": "A documented API and sample client."
+        "outcome": "REST API backend with authentication and a connected database"
+      },
+      {
+        "title": "Full-stack capstone application of your choice, deployed live",
+        "problem": "Full-stack capstone application of your choice, deployed live",
+        "tools": [
+          "VS Code",
+          "Git & GitHub",
+          "React",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "PostgreSQL",
+          "Postman"
+        ],
+        "outcome": "Full-stack capstone application of your choice, deployed live"
       }
     ],
     "careerRoles": [
