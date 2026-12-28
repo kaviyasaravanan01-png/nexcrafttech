@@ -66,7 +66,7 @@ function sharedFaqs(title: string, build: string): Course["faqs"] {
     {
       category: "Placements & Internships",
       q: "How can an employer verify the credential?",
-      a: "After labs, mentor review, and capstone submission, NexCraft Academy issues a verified project-based credential. Employers can write to hello@nexcrafttech.com and ask us to confirm completion. The credential is issued by NexCraft Academy. It is not a university degree and not a third-party vendor certificate.",
+      a: "After labs, mentor review, and capstone submission, NexCraft Academy issues a verified project-based credential. Employers can email hello@nexcrafttech.com with the learner's name and course to confirm completion. We verify against our own enrolment records. The credential is issued by NexCraft Academy. It is not a university degree and not a third-party vendor certificate.",
     },
   ];
 }

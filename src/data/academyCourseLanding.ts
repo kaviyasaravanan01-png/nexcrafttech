@@ -17,6 +17,7 @@ import type {
 } from "./academyCatalog";
 import {
   ACADEMY_CONTACT_EMAIL,
+  CERTIFICATE_VERIFY,
   COHORT_FORMAT,
   OFFER_VALID_THROUGH_LABEL,
   REFUND_POLICY,
@@ -339,7 +340,7 @@ const FLAGSHIP_FAQS: CourseFAQ[] = [
   {
     category: "Placements & Internships",
     q: "How can an employer verify my certificate?",
-    a: `After labs, mentor review, and capstone submission, NexCraft Academy issues a verified project-based credential. Employers can write to ${ACADEMY_CONTACT_EMAIL} and ask us to confirm completion. We confirm enrolment and completion status; we do not share private learner records beyond that check.`,
+    a: `After labs, mentor review, and capstone submission, NexCraft Academy issues a verified project-based credential. Employers can email ${ACADEMY_CONTACT_EMAIL} with the learner's name and course to confirm completion. We verify against our own enrolment records.`,
   },
 ];
 
@@ -411,7 +412,7 @@ export const FLAGSHIP_LANDING: Partial<Course> = {
     primaryTitle: "Data Science & Artificial Intelligence",
     secondaryTitle: "Generative AI & Agentic AI",
     credentialNote:
-      "Both credentials are issued by NexCraft Academy after labs, mentor review, and capstone submission. They confirm completion of the NexCraft Academy programme. They are not university degrees and not third-party vendor certificates.",
+      "Both credentials are issued by NexCraft Academy after labs, mentor review, and capstone submission. They confirm completion of the NexCraft Academy programme. They are not university degrees and not third-party vendor certificates. Employers can email hello@nexcrafttech.com with the learner's name and course to confirm completion. We verify against our own enrolment records.",
   },
   learningHub: {
     title: "NexCraft Learning Hub — Coming soon",
@@ -750,6 +751,9 @@ export function resolveCourseLanding(course: Course): Course {
     ? [...extraFaqs, ...fallbackFaqs(merged).filter((item) => !/fees|instalments|refund/i.test(item.q))]
     : fallbackFaqs(merged)
   ).map((item) => {
+    if (/certificate|credential/i.test(item.q) && !item.a.includes(CERTIFICATE_VERIFY)) {
+      return { ...item, a: `${item.a} ${CERTIFICATE_VERIFY}` };
+    }
     if (!/how many hours/i.test(item.q)) return item;
     if (hours == null) {
       return {
@@ -785,10 +789,15 @@ export function resolveCourseLanding(course: Course): Course {
     pathCards: hours == null && merged.pathCards
       ? merged.pathCards.map((path) => ({ ...path, duration: COUNSELLOR_DURATION }))
       : merged.pathCards,
-    dualCertification: merged.dualCertification || {
-      primaryTitle: merged.title,
-      secondaryTitle: "Project portfolio",
-      credentialNote: "NexCraft Academy issues a verified project-based credential after labs, mentor review, and capstone submission.",
+    dualCertification: {
+      ...(merged.dualCertification || {
+        primaryTitle: merged.title,
+        secondaryTitle: "Project portfolio",
+        credentialNote: "NexCraft Academy issues a verified project-based credential after labs, mentor review, and capstone submission.",
+      }),
+      credentialNote: (merged.dualCertification?.credentialNote || "NexCraft Academy issues a verified project-based credential after labs, mentor review, and capstone submission.").includes(CERTIFICATE_VERIFY)
+        ? (merged.dualCertification?.credentialNote || "NexCraft Academy issues a verified project-based credential after labs, mentor review, and capstone submission.")
+        : `${merged.dualCertification?.credentialNote || "NexCraft Academy issues a verified project-based credential after labs, mentor review, and capstone submission."} ${CERTIFICATE_VERIFY}`,
     },
     learningHub: withComingSoonHub(merged.learningHub || DEFAULT_HUB),
     advantageItems: merged.advantageItems || DEFAULT_ADVANTAGES,

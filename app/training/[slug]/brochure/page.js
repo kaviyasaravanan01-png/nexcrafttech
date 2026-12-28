@@ -7,6 +7,7 @@ import {
   ACADEMY_CONTACT_EMAIL,
   ACADEMY_CONTACT_PHONE,
   COHORT_FORMAT,
+  CERTIFICATE_VERIFY,
   OFFER_VALID_THROUGH_LABEL,
   REFUND_POLICY,
   formatInr,
@@ -223,7 +224,7 @@ export default async function BrochurePage({ params, searchParams }) {
 
           <h3>Verified certificate and career support</h3>
           <p className="brochure-note">
-            NexCraft Academy issues a verified project-based credential after labs, mentor review, and capstone submission.
+            NexCraft Academy issues a verified project-based credential after labs, mentor review, and capstone submission. {CERTIFICATE_VERIFY}
           </p>
           <ul className="brochure-checks">
             {CAREER_SUPPORT.map((item) => (

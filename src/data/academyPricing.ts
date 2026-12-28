@@ -16,7 +16,10 @@ export const COHORT_FORMAT = {
 } as const;
 
 export const REFUND_POLICY =
-  "You may apply for a refund before batch start, after 1 month, and up to 75% course completion, subject to an approved reason and review.";
+  "Refund before your batch starts: 100%. Refund within the first week after your batch starts: 50%. No refund after the first week. You may move to a later batch at no extra fee.";
+
+export const CERTIFICATE_VERIFY =
+  "Employers can email hello@nexcrafttech.com with the learner's name and course to confirm completion. We verify against our own enrolment records.";
 
 export const FYP_CONTACT_NOTE =
   "Final-year project mentorship is arranged by direct contact only. You own the college submission. We do not submit it.";
@@ -47,7 +50,7 @@ export type CoursePricing = {
 };
 
 export function formatInr(amount: number): string {
-  return `INR ${amount.toLocaleString("en-IN")}`;
+  return `INR ${amount.toLocaleString("en-IN")} + GST`;
 }
 
 export function getCoursePricing(slug: string): CoursePricing | null {

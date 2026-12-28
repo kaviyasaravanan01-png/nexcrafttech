@@ -151,7 +151,7 @@ export function AcademyStories() {
         <div className="academy-certificate academy-certificate-frame">
           <p className="academy-eyebrow">Certificate</p>
           <h3>Verified Project-Based Credential</h3>
-          <p>Issued after labs, mentor review, and capstone submission. Employers can ask us to confirm completion.</p>
+          <p>Issued after labs, mentor review, and capstone submission. Employers can email hello@nexcrafttech.com with the learner's name and course to confirm completion. We verify against our own enrolment records.</p>
         </div>
         <div className="academy-support">
           <p className="academy-eyebrow">360° career support</p>

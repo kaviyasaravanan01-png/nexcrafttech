@@ -18,7 +18,7 @@ export const ACADEMY_PRICING = {
   cohort: "Up to 3–4 months. Weekday and weekend batches. Maximum 10 learners per batch.",
   installments: "Installments are available. Contact us for installment terms.",
   refund:
-    "You may apply for a refund before batch start, after 1 month, and up to 75% course completion, subject to an approved reason and review.",
+    "Refund before your batch starts: 100%. Refund within the first week after your batch starts: 50%. No refund after the first week. You may move to a later batch at no extra fee.",
 };
 
 // TODO: replace with verified NexCraft metrics
@@ -451,11 +451,11 @@ export const PLACEMENT_SUPPORT = [
 export const ACADEMY_FAQS = [
   { q: "Do I need prior coding or CAD experience?", a: "No. Foundation labs start from the basics. We recommend a short counsellor call so the track matches your background." },
   { q: "Are classes online or offline in Chennai?", a: "Both. Live online batches and offline sessions at our Chennai centre. Weekday and weekend options are available." },
-  { q: "How is the certificate verified?", a: "Certificates are issued after labs, mentor review, and capstone submission. Employers can ask us to confirm completion." },
+  { q: "How is the certificate verified?", a: "Certificates are issued after labs, mentor review, and capstone submission. Employers can email hello@nexcrafttech.com with the learner's name and course to confirm completion. We verify against our own enrolment records." },
   { q: "Is there an internship?", a: "The Diploma + Internship path includes a live internship block. Other tracks focus on capstone projects." },
   { q: "Can fees be paid in installments?", a: "Yes. Installments are available. Contact us for installment terms at hello@nexcrafttech.com." },
-  { q: "What is the current offer and how long is it valid?", a: "Offer valid through 30 June 2027. Tracks 1–8: Standard INR 15,000, Offer INR 7,000, Student ID INR 5,000. Tracks 9–11 (Business Analytics & AI, Product Management & AI Strategy, Financial Modeling, Valuation & Analytics): Standard INR 20,000, Offer INR 8,000. Those three tracks have no student-ID discount." },
-  { q: "What is the refund policy?", a: "You may apply for a refund before batch start, after 1 month, and up to 75% course completion, subject to an approved reason and review." },
+  { q: "What is the current offer and how long is it valid?", a: "Offer valid through 30 June 2027. Tracks 1–8: Standard INR 15,000 + GST, Offer INR 7,000 + GST, Student ID INR 5,000 + GST. Tracks 9–11 (Business Analytics & AI, Product Management & AI Strategy, Financial Modeling, Valuation & Analytics): Standard INR 20,000 + GST, Offer INR 8,000 + GST. Those three tracks have no student-ID discount." },
+  { q: "What is the refund policy?", a: "Refund before your batch starts: 100%. Refund within the first week after your batch starts: 50%. No refund after the first week. You may move to a later batch at no extra fee." },
   { q: "Do you guarantee placement?", a: "No. We provide resume help, mock interviews, portfolio review, and referrals. Hiring decisions stay with employers." },
 ];
 
