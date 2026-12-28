@@ -23,14 +23,18 @@ export default function WorkCard({ project }) {
         <p className="work-summary">{project.summary}</p>
         <p className="work-proof">{project.proof}</p>
         <div className="work-footer">
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="work-domain"
-          >
-            {domainLabel(project.url)}
-          </a>
+          {project.paused ? (
+            <span className="work-domain work-status">{project.statusLabel || "Project paused — site currently offline."}</span>
+          ) : (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="work-domain"
+            >
+              {domainLabel(project.url)}
+            </a>
+          )}
           <Link href={`/portfolio/${project.slug}`} className="work-case-link">
             Case Study →
           </Link>

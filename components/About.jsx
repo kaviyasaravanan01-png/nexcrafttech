@@ -6,6 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { getAllProducts } from "@/lib/productsData";
+import { workProjects } from "@/lib/workProjects";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,7 +26,7 @@ const stats = [
     href: "/#contact",
   },
   {
-    value: "8",
+    value: String(workProjects.filter((project) => !project.paused).length),
     label: "Live sites",
     proof: "Open the work",
     href: "/#portfolio",

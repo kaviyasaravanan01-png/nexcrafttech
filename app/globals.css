@@ -629,6 +629,11 @@ body {
   text-decoration: none;
 }
 
+.work-status {
+  white-space: normal;
+  color: rgba(255, 255, 255, 0.62);
+}
+
 .work-case-link {
   flex-shrink: 0;
   color: #c9a96e;

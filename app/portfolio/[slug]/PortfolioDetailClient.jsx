@@ -151,34 +151,39 @@ export default function PortfolioDetailClient({ project, slug }) {
             ))}
           </div>
 
-          {/* Live link */}
-          <motion.a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.04, boxShadow: `0 0 28px ${project.color}40` }}
-            whileTap={{ scale: 0.97 }}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              padding: "11px 24px",
-              borderRadius: 100,
-              background: `linear-gradient(135deg, ${project.color}, ${project.color}cc)`,
-              color: "#fff",
-              fontSize: 12.5,
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              textDecoration: "none",
-              boxShadow: `0 4px 20px ${project.color}30`,
-            }}
-          >
-            View Live Site
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" />
-            </svg>
-          </motion.a>
+          {project.paused ? (
+            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.7)", margin: 0 }}>
+              {project.statusLabel || "Project paused — site currently offline."}
+            </p>
+          ) : (
+            <motion.a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.04, boxShadow: `0 0 28px ${project.color}40` }}
+              whileTap={{ scale: 0.97 }}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "11px 24px",
+                borderRadius: 100,
+                background: `linear-gradient(135deg, ${project.color}, ${project.color}cc)`,
+                color: "#fff",
+                fontSize: 12.5,
+                fontWeight: 700,
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+                textDecoration: "none",
+                boxShadow: `0 4px 20px ${project.color}30`,
+              }}
+            >
+              View Live Site
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+            </motion.a>
+          )}
         </motion.div>
 
         {/* Project Screenshot */}
@@ -278,6 +283,7 @@ export default function PortfolioDetailClient({ project, slug }) {
         </div>
 
         {/* Results */}
+        {project.results?.length ? (
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -325,6 +331,7 @@ export default function PortfolioDetailClient({ project, slug }) {
             ))}
           </div>
         </motion.div>
+        ) : null}
 
         {/* Features */}
         <motion.div
