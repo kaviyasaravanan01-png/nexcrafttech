@@ -8,6 +8,7 @@ import {
   getAllCourseSlugs,
   getCourseBySlug,
   getCourseOptions,
+  getHowLabsWork,
   getRelatedCourses,
 } from "@/lib/coursesData";
 import { CATEGORIES, CONTACT, DELIVERY, SITE_URL, whatsappLink } from "@/lib/trainingConfig";
@@ -91,6 +92,7 @@ export default async function CourseDetailPage({ params }) {
   const category = CATEGORIES.find((c) => c.id === course.category);
   const faqs = buildFaqs(course);
   const related = getRelatedCourses(slug, 3);
+  const howLabsWork = getHowLabsWork(slug);
 
   const jsonLd = [
     {
@@ -216,6 +218,13 @@ export default async function CourseDetailPage({ params }) {
                 {course.tools.map((t) => <span key={t} className="tc-chip">{t}</span>)}
               </div>
             </section>
+
+            {howLabsWork && (
+              <section className="tc-section" aria-labelledby="labs" style={{ paddingTop: "1.5rem", paddingBottom: "1.5rem" }}>
+                <h2 id="labs" className="tc-h2" style={{ marginBottom: "0.8rem" }}>How labs work</h2>
+                <p className="tc-body" style={{ fontSize: 15 }}>{howLabsWork}</p>
+              </section>
+            )}
 
             <section className="tc-section" aria-labelledby="projects" style={{ paddingTop: "1.5rem", paddingBottom: "1.5rem" }}>
               <h2 id="projects" className="tc-h2" style={{ marginBottom: "1rem" }}>Projects you will build</h2>

@@ -699,10 +699,37 @@ const DATA_SCIENCE_AI_LAB_SLUGS = [
   "data-science-for-business-decision-making",
 ] as const;
 
+const CLOUD_DATA_ENGINEERING_LABS_COPY =
+  "Labs use your own free-tier cloud account (AWS/Azure/GCP), set up with guidance in class. No real client or production systems are used.";
+const AI_GENAI_LABS_COPY =
+  "Labs use public datasets (such as Kaggle or UCI) and your own API access where a tool requires it. No real client data is used.";
+const ANALYTICS_BUSINESS_LABS_COPY =
+  "Labs use public sample datasets and case studies. No real client or confidential business data is used.";
+
+const CLOUD_DATA_ENGINEERING_LAB_SLUGS = [
+  "data-engineering-and-modern-lakehouse",
+  "big-data-aws-and-hadoop",
+  "cyber-security-for-enterprises",
+] as const;
+const AI_GENAI_LAB_SLUGS = [
+  "generative-ai-for-enterprises",
+] as const;
+const ANALYTICS_BUSINESS_LAB_SLUGS = [
+  "business-analytics-and-artificial-intelligence",
+  "business-analytics-and-ai",
+  "digital-marketing-and-artificial-intelligence",
+  "marketing-analytics-and-ai",
+  "product-management-and-ai-strategy",
+  "mastering-data-visualization",
+] as const;
+
 export function getHowLabsWork(slug: string): string | null {
   if (slug === "cyber-security-and-ethical-hacking") return CYBER_LABS_COPY;
   if (slug === "cloud-computing-and-devops") return CLOUD_LABS_COPY;
   if ((DATA_SCIENCE_AI_LAB_SLUGS as readonly string[]).includes(slug)) return DATA_SCIENCE_AI_LABS_COPY;
+  if ((CLOUD_DATA_ENGINEERING_LAB_SLUGS as readonly string[]).includes(slug)) return CLOUD_DATA_ENGINEERING_LABS_COPY;
+  if ((AI_GENAI_LAB_SLUGS as readonly string[]).includes(slug)) return AI_GENAI_LABS_COPY;
+  if ((ANALYTICS_BUSINESS_LAB_SLUGS as readonly string[]).includes(slug)) return ANALYTICS_BUSINESS_LABS_COPY;
   return null;
 }
 
