@@ -1576,94 +1576,98 @@ export const COURSES: Course[] = [
     "tools": [
       "Excel",
       "SQL",
-      "Power BI",
-      "Python basics"
+      "Power BI"
     ],
     "modules": [
       {
-        "title": "Management foundations",
+        "title": "Business fundamentals",
+        "summary": "strategy basics, business models, KPIs",
         "topics": [
-          "Planning cycles and operating goals",
-          "Organising teams, roles, and work",
-          "KPI design and performance tracking",
-          "Stakeholder mapping and communication"
+          "strategy basics",
+          "business models",
+          "KPIs"
         ]
       },
       {
-        "title": "Business questions",
+        "title": "Excel for analytics",
+        "summary": "formulas, pivot tables, data cleaning",
         "topics": [
-          "Problem framing",
-          "Requirements",
-          "Data sources"
+          "formulas",
+          "pivot tables",
+          "data cleaning"
         ]
       },
       {
-        "title": "Spreadsheet analysis",
+        "title": "SQL fundamentals",
+        "summary": "querying business data, joins, aggregates",
         "topics": [
-          "Models",
-          "Scenarios",
-          "Charts"
+          "querying business data",
+          "joins",
+          "aggregates"
         ]
       },
       {
-        "title": "SQL for managers",
+        "title": "Statistics for business",
+        "summary": "descriptive stats, hypothesis testing",
         "topics": [
-          "SQL queries for business questions",
-          "Joins",
-          "Filters, slicers, and drill-downs"
+          "descriptive stats",
+          "hypothesis testing"
         ]
       },
       {
-        "title": "Dashboards",
+        "title": "Data visualization",
+        "summary": "Power BI dashboards, storytelling with data",
         "topics": [
-          "Power BI",
-          "Scorecards",
-          "Readouts"
+          "Power BI dashboards",
+          "storytelling with data"
         ]
       },
       {
-        "title": "Decision cases",
+        "title": "Forecasting basics",
+        "summary": "trend analysis, simple forecasting models",
         "topics": [
-          "Operations",
-          "People",
-          "Finance snapshots"
+          "trend analysis",
+          "simple forecasting models"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "analyze a business problem and present recommendations",
         "topics": [
-          "Business case",
-          "Presentation"
+          "analyze a business problem and present recommendations"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Operations KPI Pack",
-        "problem": "Give a plant or store manager a weekly view of delays and cost.",
+        "title": "Sales performance dashboard",
+        "problem": "Sales performance dashboard",
         "tools": [
           "Excel",
+          "SQL",
           "Power BI"
         ],
-        "outcome": "A scorecard with commentary."
+        "outcome": "Sales performance dashboard"
       },
       {
-        "title": "Market Entry Brief",
-        "problem": "Compare two expansion options with simple financial and demand signals.",
+        "title": "business problem case study",
+        "problem": "business problem case study",
         "tools": [
           "Excel",
-          "SQL"
-        ],
-        "outcome": "A recommendation memo."
-      },
-      {
-        "title": "Process Improvement Case",
-        "problem": "Find a bottleneck and propose a measurable change.",
-        "tools": [
-          "Process map",
+          "SQL",
           "Power BI"
         ],
-        "outcome": "A before/after case deck."
+        "outcome": "business problem case study"
+      },
+      {
+        "title": "capstone recommendation report",
+        "problem": "capstone recommendation report",
+        "tools": [
+          "Excel",
+          "SQL",
+          "Power BI"
+        ],
+        "outcome": "capstone recommendation report"
       }
     ],
     "careerRoles": [
@@ -1692,7 +1696,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Business Management and Analytics?",
-        "a": "Present a business case with KPIs, a dashboard, and a recommended action. Capstone work includes Operations KPI Pack, Market Entry Brief, Process Improvement Case."
+        "a": "Capstone work includes Sales performance dashboard, business problem case study, capstone recommendation report."
       }
     ]
   },
@@ -1716,98 +1720,110 @@ export const COURSES: Course[] = [
     "summary": "Plan campaigns, read performance data, and use AI tools with review habits.",
     "outcome": "Launch a sample campaign plan with tracking, creative tests, and an AI-assisted content workflow.",
     "tools": [
+      "Google Ads",
+      "Meta Ads Manager",
       "Google Analytics",
-      "Meta Ads basics",
-      "SEO tools",
-      "Canva",
-      "ChatGPT"
+      "an AI writing tool"
     ],
     "modules": [
       {
-        "title": "Digital marketing map",
+        "title": "Digital marketing fundamentals",
+        "summary": "channels, audience, funnels",
         "topics": [
-          "Marketing and conversion funnels",
-          "Channel selection and mix",
-          "Offer design and messaging",
-          "Audience segments and targeting"
+          "channels",
+          "audience",
+          "funnels"
         ]
       },
       {
-        "title": "SEO and content",
+        "title": "SEO",
+        "summary": "on-page, off-page, technical SEO, keyword research",
         "topics": [
-          "Search intent",
-          "On-page",
-          "Content briefs"
+          "on-page",
+          "off-page",
+          "technical SEO",
+          "keyword research"
         ]
       },
       {
-        "title": "Paid media",
+        "title": "Social media marketing",
+        "summary": "platform strategy, content calendars",
         "topics": [
-          "Campaign structure",
-          "Audience segments and targeting",
-          "Operating and cash budgets"
+          "platform strategy",
+          "content calendars"
         ]
       },
       {
-        "title": "Analytics",
+        "title": "Paid advertising",
+        "summary": "Google Ads and Meta Ads basics",
         "topics": [
-          "UTM campaign tracking",
-          "Conversions",
-          "Dashboards"
+          "Google Ads and Meta Ads basics"
         ]
       },
       {
-        "title": "AI for marketers",
+        "title": "Email marketing & automation",
+        "summary": "Email marketing & automation",
         "topics": [
-          "Drafting with AI assistance",
-          "Research",
-          "Human review of AI output",
-          "Brand voice"
+          "Email marketing & automation"
         ]
       },
       {
-        "title": "Experimentation",
+        "title": "AI tools for marketing",
+        "summary": "AI-assisted content creation, campaign optimization",
         "topics": [
-          "A/B tests",
-          "Creative variants",
-          "Readouts"
+          "AI-assisted content creation",
+          "campaign optimization"
+        ]
+      },
+      {
+        "title": "Marketing analytics",
+        "summary": "campaign performance tracking, basic reporting",
+        "topics": [
+          "campaign performance tracking",
+          "basic reporting"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "plan and present a digital marketing campaign",
         "topics": [
-          "Campaign plan",
-          "Report"
+          "plan and present a digital marketing campaign"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Lead Gen Campaign Plan",
-        "problem": "Design a 30-day campaign for a local service business.",
+        "title": "SEO audit",
+        "problem": "SEO audit",
         "tools": [
+          "Google Ads",
+          "Meta Ads Manager",
           "Google Analytics",
-          "Canva"
+          "an AI writing tool"
         ],
-        "outcome": "A channel plan with tracking notes."
+        "outcome": "SEO audit"
       },
       {
-        "title": "SEO Content Cluster",
-        "problem": "Map search intent to a small set of useful pages.",
+        "title": "social media content calendar",
+        "problem": "social media content calendar",
         "tools": [
-          "SEO tools",
-          "Docs"
+          "Google Ads",
+          "Meta Ads Manager",
+          "Google Analytics",
+          "an AI writing tool"
         ],
-        "outcome": "A content brief pack."
+        "outcome": "social media content calendar"
       },
       {
-        "title": "AI Content Workflow",
-        "problem": "Draft, review, and publish posts without skipping human checks.",
+        "title": "capstone campaign plan",
+        "problem": "capstone campaign plan",
         "tools": [
-          "ChatGPT",
-          "Canva"
+          "Google Ads",
+          "Meta Ads Manager",
+          "Google Analytics",
+          "an AI writing tool"
         ],
-        "outcome": "A playbook and sample calendar."
+        "outcome": "capstone campaign plan"
       }
     ],
     "careerRoles": [
@@ -1836,7 +1852,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Digital Marketing and Artificial Intelligence?",
-        "a": "Launch a sample campaign plan with tracking, creative tests, and an AI-assisted content workflow. Capstone work includes Lead Gen Campaign Plan, SEO Content Cluster, AI Content Workflow."
+        "a": "Capstone work includes SEO audit, social media content calendar, capstone campaign plan."
       }
     ]
   },
@@ -1860,96 +1876,96 @@ export const COURSES: Course[] = [
     "summary": "Use SQL, dashboards, and AI assists to support operating decisions.",
     "outcome": "Deliver an ops dashboard and an insight brief a manager can use.",
     "tools": [
-      "SQL",
       "Excel",
-      "Power BI",
-      "Python basics",
-      "ChatGPT"
+      "SQL",
+      "Python (pandas)",
+      "Power BI"
     ],
     "modules": [
       {
-        "title": "Analytics questions",
+        "title": "Business analytics fundamentals",
+        "summary": "problem framing, analytics lifecycle",
         "topics": [
-          "KPI design and performance tracking",
-          "Requirements",
-          "Data sources"
+          "problem framing",
+          "analytics lifecycle"
         ]
       },
       {
-        "title": "SQL and spreadsheets",
+        "title": "Excel & SQL for analytics",
+        "summary": "Excel & SQL for analytics",
         "topics": [
-          "SQL queries for business questions",
-          "Data cleaning and quality checks",
-          "Lookups, joins, and reference tables"
+          "Excel & SQL for analytics"
         ]
       },
       {
-        "title": "Dashboards",
+        "title": "Statistics and data interpretation",
+        "summary": "Statistics and data interpretation",
         "topics": [
-          "Chart and dashboard visuals",
-          "Filters, slicers, and drill-downs",
-          "Scorecards"
+          "Statistics and data interpretation"
         ]
       },
       {
-        "title": "AI for analysts",
+        "title": "Python basics for data analysis",
+        "summary": "pandas fundamentals",
         "topics": [
-          "Drafting insights",
-          "Checking outputs",
-          "Citations and source checks"
+          "pandas fundamentals"
         ]
       },
       {
-        "title": "Forecast snapshots",
+        "title": "Data visualization",
+        "summary": "Power BI/Tableau",
         "topics": [
-          "Trend reading and commentary",
-          "Seasonality",
-          "Caveats"
+          "Power BI/Tableau"
         ]
       },
       {
-        "title": "Stakeholder readouts",
+        "title": "AI-assisted analytics",
+        "summary": "using AI tools for faster insight generation",
         "topics": [
-          "Story",
-          "Recommendation",
-          "Caveats, risks, and next actions"
+          "using AI tools for faster insight generation"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "a full business analytics case study",
         "topics": [
-          "Ops dashboard",
-          "Brief"
+          "a full business analytics case study"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Operations KPI Dashboard",
-        "problem": "Show weekly volume, delay, and cost in one view.",
-        "tools": [
-          "SQL",
-          "Power BI"
-        ],
-        "outcome": "A dashboard with commentary."
-      },
-      {
-        "title": "Weekly Insight Brief",
-        "problem": "Turn messy extracts into three decisions for a manager.",
+        "title": "Sales/retention case study",
+        "problem": "Sales/retention case study",
         "tools": [
           "Excel",
-          "ChatGPT"
-        ],
-        "outcome": "A one-page brief with sources."
-      },
-      {
-        "title": "Demand Snapshot",
-        "problem": "Flag stock risk from recent sales.",
-        "tools": [
-          "Python basics",
+          "SQL",
+          "Python (pandas)",
           "Power BI"
         ],
-        "outcome": "A simple reorder note."
+        "outcome": "Sales/retention case study"
+      },
+      {
+        "title": "dashboard build",
+        "problem": "dashboard build",
+        "tools": [
+          "Excel",
+          "SQL",
+          "Python (pandas)",
+          "Power BI"
+        ],
+        "outcome": "dashboard build"
+      },
+      {
+        "title": "capstone analytics report",
+        "problem": "capstone analytics report",
+        "tools": [
+          "Excel",
+          "SQL",
+          "Python (pandas)",
+          "Power BI"
+        ],
+        "outcome": "capstone analytics report"
       }
     ],
     "careerRoles": [
@@ -1978,7 +1994,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Business Analytics and Artificial Intelligence?",
-        "a": "Deliver an ops dashboard and an insight brief a manager can use. Capstone work includes Operations KPI Dashboard, Weekly Insight Brief, Demand Snapshot."
+        "a": "Capstone work includes Sales/retention case study, dashboard build, capstone analytics report."
       }
     ]
   },
@@ -2002,96 +2018,97 @@ export const COURSES: Course[] = [
     "summary": "Measure campaigns, attribution, and customer response with analytics and AI assists.",
     "outcome": "Build a marketing performance dashboard and a test readout.",
     "tools": [
-      "SQL",
       "Google Analytics",
-      "Power BI",
       "Excel",
-      "Python"
+      "Power BI",
+      "an AI analytics tool"
     ],
     "modules": [
       {
-        "title": "Marketing metrics",
+        "title": "Marketing metrics & KPIs fundamentals",
+        "summary": "Marketing metrics & KPIs fundamentals",
         "topics": [
-          "Customer acquisition cost",
-          "Return on advertising spend",
-          "Conversion tracking and drop-off",
-          "Retention and repeat behaviour"
+          "Marketing metrics & KPIs fundamentals"
         ]
       },
       {
-        "title": "Tracking setup",
+        "title": "Data collection",
+        "summary": "Google Analytics, UTM tracking",
         "topics": [
-          "UTM campaign tracking",
-          "Events",
-          "Marketing and conversion funnels"
+          "Google Analytics",
+          "UTM tracking"
         ]
       },
       {
-        "title": "SQL for marketers",
+        "title": "Customer segmentation basics",
+        "summary": "Customer segmentation basics",
         "topics": [
-          "Cohorts",
-          "Campaign tables",
-          "Joins"
+          "Customer segmentation basics"
         ]
       },
       {
-        "title": "Dashboards",
+        "title": "Campaign performance analysis",
+        "summary": "Campaign performance analysis",
         "topics": [
-          "Channel mix",
-          "Creative performance"
+          "Campaign performance analysis"
         ]
       },
       {
-        "title": "Experimentation",
+        "title": "Predictive basics",
+        "summary": "simple forecasting for marketing",
         "topics": [
-          "A/B tests",
-          "Holdouts",
-          "Readouts"
+          "simple forecasting for marketing"
         ]
       },
       {
-        "title": "AI for insights",
+        "title": "AI tools for marketing analytics",
+        "summary": "automated reporting, insight generation",
         "topics": [
-          "Comment themes",
-          "Draft reports",
-          "Human review of AI output"
+          "automated reporting",
+          "insight generation"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "analyze a marketing dataset and present findings",
         "topics": [
-          "Performance pack",
-          "Recommendation"
+          "analyze a marketing dataset and present findings"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Channel Mix Dashboard",
-        "problem": "Show which channels actually produce qualified leads.",
+        "title": "Campaign performance report",
+        "problem": "Campaign performance report",
         "tools": [
-          "Power BI",
-          "SQL"
-        ],
-        "outcome": "A weekly marketing dashboard."
-      },
-      {
-        "title": "Campaign Test Readout",
-        "problem": "Decide whether a creative test should scale.",
-        "tools": [
+          "Google Analytics",
           "Excel",
-          "Analytics"
+          "Power BI",
+          "an AI analytics tool"
         ],
-        "outcome": "A test note with caveats."
+        "outcome": "Campaign performance report"
       },
       {
-        "title": "Customer Cohort View",
-        "problem": "See which acquisition months retain better.",
+        "title": "customer segmentation exercise",
+        "problem": "customer segmentation exercise",
         "tools": [
-          "SQL",
-          "Power BI"
+          "Google Analytics",
+          "Excel",
+          "Power BI",
+          "an AI analytics tool"
         ],
-        "outcome": "A cohort chart and commentary."
+        "outcome": "customer segmentation exercise"
+      },
+      {
+        "title": "capstone analysis",
+        "problem": "capstone analysis",
+        "tools": [
+          "Google Analytics",
+          "Excel",
+          "Power BI",
+          "an AI analytics tool"
+        ],
+        "outcome": "capstone analysis"
       }
     ],
     "careerRoles": [
@@ -2120,7 +2137,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Marketing Analytics and AI?",
-        "a": "Build a marketing performance dashboard and a test readout. Capstone work includes Channel Mix Dashboard, Campaign Test Readout, Customer Cohort View."
+        "a": "Capstone work includes Campaign performance report, customer segmentation exercise, capstone analysis."
       }
     ]
   },
@@ -2145,94 +2162,80 @@ export const COURSES: Course[] = [
     "outcome": "Present a match or event analytics pack with an operations recommendation.",
     "tools": [
       "Excel",
-      "SQL",
-      "Power BI",
-      "Python basics"
+      "Power BI"
     ],
     "modules": [
       {
-        "title": "Sports business",
+        "title": "Sports industry fundamentals",
+        "summary": "business of sports, stakeholders",
         "topics": [
-          "Club operations and commercial model",
-          "League structures and competition formats",
-          "Revenue streams and commercial mix",
-          "Stakeholder mapping and communication"
+          "business of sports",
+          "stakeholders"
         ]
       },
       {
-        "title": "Event operations",
+        "title": "Sports marketing & sponsorship basics",
+        "summary": "Sports marketing & sponsorship basics",
         "topics": [
-          "Scheduling",
-          "Vendors",
-          "Fan experience"
+          "Sports marketing & sponsorship basics"
         ]
       },
       {
-        "title": "Performance data",
+        "title": "Event management fundamentals",
+        "summary": "Event management fundamentals",
         "topics": [
-          "Match stats",
-          "Player load",
-          "Simple models"
+          "Event management fundamentals"
         ]
       },
       {
-        "title": "Fan and ticketing analytics",
+        "title": "Sports data & performance analytics basics",
+        "summary": "Sports data & performance analytics basics",
         "topics": [
-          "Attendance",
-          "Pricing",
-          "Campaigns"
+          "Sports data & performance analytics basics"
         ]
       },
       {
-        "title": "Dashboards",
+        "title": "Data visualization for sports analytics",
+        "summary": "Data visualization for sports analytics",
         "topics": [
-          "Match reports",
-          "Season views"
-        ]
-      },
-      {
-        "title": "Sponsorship cases",
-        "topics": [
-          "Inventory",
-          "Findings reporting",
-          "Renewal notes"
+          "Data visualization for sports analytics"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "a sports business or analytics case study",
         "topics": [
-          "Club or event pack",
-          "Presentation"
+          "a sports business or analytics case study"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Match Performance Report",
-        "problem": "Turn box-score data into a coach-friendly readout.",
+        "title": "Sponsorship proposal",
+        "problem": "Sponsorship proposal",
         "tools": [
           "Excel",
           "Power BI"
         ],
-        "outcome": "A match report with three actions."
+        "outcome": "Sponsorship proposal"
       },
       {
-        "title": "Ticket Demand Snapshot",
-        "problem": "See which fixtures and price bands fill seats.",
+        "title": "event plan",
+        "problem": "event plan",
         "tools": [
-          "SQL",
+          "Excel",
           "Power BI"
         ],
-        "outcome": "A demand dashboard."
+        "outcome": "event plan"
       },
       {
-        "title": "Event Operations Plan",
-        "problem": "Coordinate a campus tournament with vendors and volunteers.",
+        "title": "capstone case study",
+        "problem": "capstone case study",
         "tools": [
-          "Sheets",
-          "Checklist"
+          "Excel",
+          "Power BI"
         ],
-        "outcome": "An operations runbook."
+        "outcome": "capstone case study"
       }
     ],
     "careerRoles": [
@@ -2261,7 +2264,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Sports Management and Analytics?",
-        "a": "Present a match or event analytics pack with an operations recommendation. Capstone work includes Match Performance Report, Ticket Demand Snapshot, Event Operations Plan."
+        "a": "Capstone work includes Sponsorship proposal, event plan, capstone case study."
       }
     ]
   },
@@ -2285,95 +2288,92 @@ export const COURSES: Course[] = [
     "summary": "Frame product problems, read metrics, and write clear delivery plans.",
     "outcome": "Ship a product brief with metrics, stories, and a launch checklist.",
     "tools": [
+      "Excel",
       "SQL",
-      "Analytics",
-      "Figma basics",
-      "Roadmapping"
+      "a product analytics tool (e.g. Mixpanel/Google Analytics basics)"
     ],
     "modules": [
       {
-        "title": "Product discovery",
+        "title": "Product management fundamentals",
+        "summary": "lifecycle, roadmaps",
         "topics": [
-          "User research and jobs to be done",
-          "Problem framing and opportunity sizing",
-          "Outcome metrics and success criteria"
+          "lifecycle",
+          "roadmaps"
         ]
       },
       {
-        "title": "Delivery",
+        "title": "User research & requirements gathering",
+        "summary": "User research & requirements gathering",
         "topics": [
-          "User stories and acceptance criteria",
-          "Backlog prioritisation methods",
-          "Launch planning and measurement"
+          "User research & requirements gathering"
         ]
       },
       {
-        "title": "Analytics",
+        "title": "Product metrics & KPIs",
+        "summary": "Product metrics & KPIs",
         "topics": [
-          "Marketing and conversion funnels",
-          "Retention and repeat behaviour",
-          "Readouts"
+          "Product metrics & KPIs"
         ]
       },
       {
-        "title": "Experimentation",
+        "title": "Data analysis for product decisions",
+        "summary": "Excel/SQL basics",
         "topics": [
-          "Hypotheses",
-          "Tests",
-          "Decisions"
+          "Excel/SQL basics"
         ]
       },
       {
-        "title": "Stakeholder communication",
+        "title": "A/B testing fundamentals",
+        "summary": "A/B testing fundamentals",
         "topics": [
-          "Stakeholder briefs",
-          "Roadmaps",
-          "Reviews"
+          "A/B testing fundamentals"
         ]
       },
       {
-        "title": "Go-to-market notes",
+        "title": "Product analytics dashboards",
+        "summary": "Product analytics dashboards",
         "topics": [
-          "Positioning",
-          "Enablement",
-          "Feedback capture and iteration"
+          "Product analytics dashboards"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "build a product roadmap backed by data",
         "topics": [
-          "Product brief",
-          "Metric plan"
+          "build a product roadmap backed by data"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Feature Brief with Metrics",
-        "problem": "Define a feature, success metric, and rollout risk.",
+        "title": "Product requirements doc",
+        "problem": "Product requirements doc",
         "tools": [
-          "Docs",
-          "Analytics"
-        ],
-        "outcome": "A brief a squad can estimate."
-      },
-      {
-        "title": "Funnel Diagnosis",
-        "problem": "Find where users drop and propose one fix.",
-        "tools": [
+          "Excel",
           "SQL",
-          "Analytics"
+          "a product analytics tool (e.g. Mixpanel/Google Analytics basics)"
         ],
-        "outcome": "A funnel readout."
+        "outcome": "Product requirements doc"
       },
       {
-        "title": "Launch Checklist",
-        "problem": "Coordinate design, support, and analytics before release.",
+        "title": "metrics dashboard",
+        "problem": "metrics dashboard",
         "tools": [
-          "Roadmap",
-          "Docs"
+          "Excel",
+          "SQL",
+          "a product analytics tool (e.g. Mixpanel/Google Analytics basics)"
         ],
-        "outcome": "A launch pack."
+        "outcome": "metrics dashboard"
+      },
+      {
+        "title": "capstone roadmap",
+        "problem": "capstone roadmap",
+        "tools": [
+          "Excel",
+          "SQL",
+          "a product analytics tool (e.g. Mixpanel/Google Analytics basics)"
+        ],
+        "outcome": "capstone roadmap"
       }
     ],
     "careerRoles": [
@@ -2401,7 +2401,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Product Management and Analytics?",
-        "a": "Ship a product brief with metrics, stories, and a launch checklist. Capstone work includes Feature Brief with Metrics, Funnel Diagnosis, Launch Checklist."
+        "a": "Capstone work includes Product requirements doc, metrics dashboard, capstone roadmap."
       }
     ]
   },
@@ -2426,93 +2426,80 @@ export const COURSES: Course[] = [
     "outcome": "Write a country or market brief with risks, costs, and a recommended entry path.",
     "tools": [
       "Excel",
-      "Trade data",
-      "Power BI",
-      "Research notes"
+      "business case research methods"
     ],
     "modules": [
       {
-        "title": "Economics for business",
+        "title": "International trade fundamentals",
+        "summary": "International trade fundamentals",
         "topics": [
-          "Demand, pricing, and market response",
-          "Cost structures and margins",
-          "Market structure and competition",
-          "Policy, regulation, and business impact"
+          "International trade fundamentals"
         ]
       },
       {
-        "title": "Global trade",
+        "title": "Global market entry strategies",
+        "summary": "Global market entry strategies",
         "topics": [
-          "Tariffs, duties, and trade barriers",
-          "Cross-border logistics and lead times",
-          "Incoterms intro"
+          "Global market entry strategies"
         ]
       },
       {
-        "title": "Market entry",
+        "title": "International economics basics",
+        "summary": "exchange rates, trade policy",
         "topics": [
-          "Modes",
-          "Partners",
-          "Country and market-entry risk"
+          "exchange rates",
+          "trade policy"
         ]
       },
       {
-        "title": "Cross-border finance",
+        "title": "Cross-cultural business communication",
+        "summary": "Cross-cultural business communication",
         "topics": [
-          "FX basics",
-          "Pricing",
-          "Payment risk"
+          "Cross-cultural business communication"
         ]
       },
       {
-        "title": "Country analysis",
+        "title": "Global business case studies",
+        "summary": "Global business case studies",
         "topics": [
-          "PEST notes",
-          "Competitors",
-          "Demand, pricing, and market response"
-        ]
-      },
-      {
-        "title": "Operations abroad",
-        "topics": [
-          "Supply",
-          "Compliance awareness",
-          "Teams"
+          "Global business case studies"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "a market-entry strategy proposal",
         "topics": [
-          "Market brief",
-          "Presentation"
+          "a market-entry strategy proposal"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Market Entry Brief",
-        "problem": "Assess whether a Chennai firm should sell into a second country.",
+        "title": "Market-entry analysis",
+        "problem": "Market-entry analysis",
         "tools": [
           "Excel",
-          "Research"
+          "business case research methods"
         ],
-        "outcome": "A brief with risks and next steps."
+        "outcome": "Market-entry analysis"
       },
       {
-        "title": "FX Pricing Case",
-        "problem": "Show how currency moves change landed cost.",
+        "title": "trade case study",
+        "problem": "trade case study",
         "tools": [
-          "Excel"
+          "Excel",
+          "business case research methods"
         ],
-        "outcome": "A pricing scenario sheet."
+        "outcome": "trade case study"
       },
       {
-        "title": "Trade Dashboard",
-        "problem": "Track shipment delays and duty impact.",
+        "title": "capstone strategy proposal",
+        "problem": "capstone strategy proposal",
         "tools": [
-          "Power BI"
+          "Excel",
+          "business case research methods"
         ],
-        "outcome": "A simple trade dashboard."
+        "outcome": "capstone strategy proposal"
       }
     ],
     "careerRoles": [
@@ -2541,7 +2528,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in International Business and Economics?",
-        "a": "Write a country or market brief with risks, costs, and a recommended entry path. Capstone work includes Market Entry Brief, FX Pricing Case, Trade Dashboard."
+        "a": "Capstone work includes Market-entry analysis, trade case study, capstone strategy proposal."
       }
     ]
   },
