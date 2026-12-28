@@ -3491,93 +3491,99 @@ export const COURSES: Course[] = [
     "summary": "Move from drawing and timing to 3D animation, compositing, and a showreel.",
     "outcome": "Deliver a short integrated sequence with 2D, 3D, and VFX shots.",
     "tools": [
-      "Photoshop",
-      "Animate",
       "Blender",
+      "Maya",
       "After Effects",
-      "Premiere Pro"
+      "Photoshop"
     ],
     "modules": [
       {
-        "title": "Drawing and design",
+        "title": "2D animation fundamentals",
+        "summary": "principles of animation, timing, storyboarding",
         "topics": [
-          "Form, proportion, and gesture drawing",
-          "Perspective and spatial drawing",
-          "Storyboards and shot planning"
+          "principles of animation",
+          "timing",
+          "storyboarding"
         ]
       },
       {
-        "title": "2D animation",
+        "title": "3D modeling basics",
+        "summary": "Blender/Maya, polygon modeling",
         "topics": [
-          "Timing, spacing, and weight",
-          "Walk cycles",
-          "Lip sync"
+          "Blender/Maya",
+          "polygon modeling"
         ]
       },
       {
-        "title": "3D foundations",
+        "title": "Rigging & character setup basics",
+        "summary": "Rigging & character setup basics",
         "topics": [
-          "3D modelling foundations",
-          "UV unwrapping and texture space",
-          "Lighting"
+          "Rigging & character setup basics"
         ]
       },
       {
         "title": "3D animation",
+        "summary": "keyframing, motion principles in 3D",
         "topics": [
-          "Rig basics",
-          "Acting",
-          "Cameras"
+          "keyframing",
+          "motion principles in 3D"
         ]
       },
       {
-        "title": "VFX and compositing",
+        "title": "Lighting & texturing fundamentals",
+        "summary": "Lighting & texturing fundamentals",
         "topics": [
-          "Keys",
-          "Tracking",
-          "Integration"
+          "Lighting & texturing fundamentals"
         ]
       },
       {
-        "title": "Editing and sound",
+        "title": "VFX & compositing basics",
+        "summary": "After Effects",
         "topics": [
-          "Edit cuts, pacing, and continuity",
-          "Temp audio",
-          "Export"
+          "After Effects"
         ]
       },
       {
-        "title": "Showreel",
+        "title": "Capstone",
+        "summary": "a short animated sequence combining 2D and 3D elements",
         "topics": [
-          "Shot selection",
-          "Presentation"
+          "a short animated sequence combining 2D and 3D elements"
         ]
       }
     ],
     "projects": [
       {
-        "title": "2D Acting Shot",
-        "problem": "Animate a short character beat with clear timing.",
+        "title": "2D animated short",
+        "problem": "2D animated short",
         "tools": [
-          "Animate"
+          "Blender",
+          "Maya",
+          "After Effects",
+          "Photoshop"
         ],
-        "outcome": "A finished 2D shot."
+        "outcome": "2D animated short"
       },
       {
-        "title": "3D Product Turntable",
-        "problem": "Light and animate a simple product.",
+        "title": "3D character model & rig",
+        "problem": "3D character model & rig",
         "tools": [
-          "Blender"
+          "Blender",
+          "Maya",
+          "After Effects",
+          "Photoshop"
         ],
-        "outcome": "A turntable render."
+        "outcome": "3D character model & rig"
       },
       {
-        "title": "VFX Composite",
-        "problem": "Place a CG element into live footage.",
+        "title": "capstone animated sequence",
+        "problem": "capstone animated sequence",
         "tools": [
-          "After Effects"
+          "Blender",
+          "Maya",
+          "After Effects",
+          "Photoshop"
         ],
-        "outcome": "A composited shot."
+        "outcome": "capstone animated sequence"
       }
     ],
     "careerRoles": [
@@ -3606,7 +3612,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Integrated 2D 3D Animation and VFX?",
-        "a": "Deliver a short integrated sequence with 2D, 3D, and VFX shots. Capstone work includes 2D Acting Shot, 3D Product Turntable, VFX Composite."
+        "a": "Capstone work includes 2D animated short, 3D character model & rig, capstone animated sequence."
       }
     ]
   },
@@ -3630,92 +3636,90 @@ export const COURSES: Course[] = [
     "summary": "Build visual systems, edit video, and animate simple 2D sequences for brand work.",
     "outcome": "Ship a brand kit, a short edit, and a 2D sting.",
     "tools": [
-      "Illustrator",
       "Photoshop",
+      "Illustrator",
       "Premiere Pro",
       "After Effects"
     ],
     "modules": [
       {
-        "title": "Design foundations",
+        "title": "Graphic design fundamentals",
+        "summary": "typography, layout, color theory",
         "topics": [
-          "Layout, hierarchy, and composition",
-          "Typography and type pairing",
-          "Colour systems and contrast",
-          "Grid systems and alignment"
+          "typography",
+          "layout",
+          "color theory"
         ]
       },
       {
-        "title": "Brand systems",
+        "title": "Adobe Photoshop & Illustrator basics",
+        "summary": "Adobe Photoshop & Illustrator basics",
         "topics": [
-          "Logo construction and usage",
-          "Brand guideline documents",
-          "Brand asset libraries"
+          "Adobe Photoshop & Illustrator basics"
         ]
       },
       {
-        "title": "Video editing",
+        "title": "Video editing fundamentals",
+        "summary": "Premiere Pro",
         "topics": [
-          "Edit cuts, pacing, and continuity",
-          "Pacing and rhythm in the cut",
-          "Audio"
+          "Premiere Pro"
         ]
       },
       {
-        "title": "Motion basics",
+        "title": "2D animation basics",
+        "summary": "principles and simple motion graphics",
         "topics": [
-          "Keyframes",
-          "Titles",
-          "Transitions"
+          "principles and simple motion graphics"
         ]
       },
       {
-        "title": "2D animation",
+        "title": "Motion graphics",
+        "summary": "After Effects fundamentals",
         "topics": [
-          "Shape animation",
-          "Character basics"
-        ]
-      },
-      {
-        "title": "Delivery",
-        "topics": [
-          "Formats",
-          "Specs",
-          "Client handover and file packaging"
+          "After Effects fundamentals"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "a short promotional video with motion graphics",
         "topics": [
-          "Campaign pack",
-          "Mentor review and critique"
+          "a short promotional video with motion graphics"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Brand Starter Kit",
-        "problem": "Create a small identity for a campus brand.",
+        "title": "Brand design pack",
+        "problem": "Brand design pack",
         "tools": [
-          "Illustrator"
-        ],
-        "outcome": "A logo and guideline sheet."
-      },
-      {
-        "title": "Social Edit",
-        "problem": "Cut a 30-second promo from raw clips.",
-        "tools": [
-          "Premiere Pro"
-        ],
-        "outcome": "A finished edit."
-      },
-      {
-        "title": "2D Sting",
-        "problem": "Animate a short logo or title sting.",
-        "tools": [
+          "Photoshop",
+          "Illustrator",
+          "Premiere Pro",
           "After Effects"
         ],
-        "outcome": "A motion sting."
+        "outcome": "Brand design pack"
+      },
+      {
+        "title": "edited short video",
+        "problem": "edited short video",
+        "tools": [
+          "Photoshop",
+          "Illustrator",
+          "Premiere Pro",
+          "After Effects"
+        ],
+        "outcome": "edited short video"
+      },
+      {
+        "title": "capstone motion graphics piece",
+        "problem": "capstone motion graphics piece",
+        "tools": [
+          "Photoshop",
+          "Illustrator",
+          "Premiere Pro",
+          "After Effects"
+        ],
+        "outcome": "capstone motion graphics piece"
       }
     ],
     "careerRoles": [
@@ -3744,7 +3748,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Graphic Design, Video Editing and 2D Animation?",
-        "a": "Ship a brand kit, a short edit, and a 2D sting. Capstone work includes Brand Starter Kit, Social Edit, 2D Sting."
+        "a": "Capstone work includes Brand design pack, edited short video, capstone motion graphics piece."
       }
     ]
   },
@@ -3768,92 +3772,96 @@ export const COURSES: Course[] = [
     "summary": "Model, animate, light, and composite 3D shots for film and product work.",
     "outcome": "Complete a short 3D sequence with lighting and a VFX composite.",
     "tools": [
+      "Maya",
       "Blender",
-      "Maya basics",
-      "After Effects",
-      "Nuke intro"
+      "ZBrush basics",
+      "After Effects or Nuke"
     ],
     "modules": [
       {
-        "title": "3D modelling",
+        "title": "3D modeling fundamentals",
+        "summary": "Maya/Blender",
         "topics": [
-          "Clean topology for animation",
-          "Hard surface",
-          "Organic intro"
+          "Maya/Blender"
         ]
       },
       {
-        "title": "UVs and texturing",
+        "title": "Texturing & shading basics",
+        "summary": "Texturing & shading basics",
         "topics": [
-          "Unwrap",
-          "Materials, shaders, and look",
-          "Lookdev"
+          "Texturing & shading basics"
         ]
       },
       {
-        "title": "Rigging basics",
+        "title": "Rigging fundamentals",
+        "summary": "Rigging fundamentals",
         "topics": [
-          "Joint placement and orientation",
-          "Animator controls and constraints",
-          "Skin"
+          "Rigging fundamentals"
         ]
       },
       {
-        "title": "Animation",
+        "title": "3D animation principles",
+        "summary": "keyframing, motion paths",
         "topics": [
-          "Blocking",
-          "Spline",
-          "Acting"
+          "keyframing",
+          "motion paths"
         ]
       },
       {
-        "title": "Lighting and rendering",
+        "title": "Lighting & rendering basics",
+        "summary": "Lighting & rendering basics",
         "topics": [
-          "Lights",
-          "Cameras",
-          "Passes"
+          "Lighting & rendering basics"
         ]
       },
       {
-        "title": "VFX compositing",
+        "title": "VFX & compositing",
+        "summary": "Nuke or After Effects fundamentals",
         "topics": [
-          "Keys",
-          "Integration",
-          "Grade"
+          "Nuke or After Effects fundamentals"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "a fully rendered 3D animated shot with VFX",
         "topics": [
-          "Sequence",
-          "Showreel cut"
+          "a fully rendered 3D animated shot with VFX"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Hard-Surface Prop",
-        "problem": "Model and texture a production-ready prop.",
+        "title": "3D modeled & textured asset",
+        "problem": "3D modeled & textured asset",
         "tools": [
-          "Blender"
+          "Maya",
+          "Blender",
+          "ZBrush basics",
+          "After Effects or Nuke"
         ],
-        "outcome": "A rendered prop turntable."
+        "outcome": "3D modeled & textured asset"
       },
       {
-        "title": "Character Acting Shot",
-        "problem": "Animate a short performance.",
+        "title": "rigged character animation",
+        "problem": "rigged character animation",
         "tools": [
-          "Blender"
+          "Maya",
+          "Blender",
+          "ZBrush basics",
+          "After Effects or Nuke"
         ],
-        "outcome": "A finished animation shot."
+        "outcome": "rigged character animation"
       },
       {
-        "title": "CG Integration",
-        "problem": "Composite a CG object into a plate.",
+        "title": "capstone VFX shot",
+        "problem": "capstone VFX shot",
         "tools": [
-          "After Effects"
+          "Maya",
+          "Blender",
+          "ZBrush basics",
+          "After Effects or Nuke"
         ],
-        "outcome": "A VFX shot."
+        "outcome": "capstone VFX shot"
       }
     ],
     "careerRoles": [
@@ -3882,7 +3890,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in 3D Animation and VFX?",
-        "a": "Complete a short 3D sequence with lighting and a VFX composite. Capstone work includes Hard-Surface Prop, Character Acting Shot, CG Integration."
+        "a": "Capstone work includes 3D modeled & textured asset, rigged character animation, capstone VFX shot."
       }
     ]
   },
@@ -3906,93 +3914,94 @@ export const COURSES: Course[] = [
     "summary": "Design playable loops and build a small game with art, logic, and testing.",
     "outcome": "Ship a playable prototype with a design document and a short trailer.",
     "tools": [
-      "Unity",
-      "C#",
-      "Blender",
+      "Unreal Engine or Unity",
+      "Blender/Maya",
       "Photoshop"
     ],
     "modules": [
       {
-        "title": "Game design",
+        "title": "Game design fundamentals",
+        "summary": "mechanics, level design, game theory",
         "topics": [
-          "Core gameplay loops",
-          "Mechanics, rules, and feedback",
-          "Level beats"
+          "mechanics",
+          "level design",
+          "game theory"
         ]
       },
       {
-        "title": "Unity foundations",
+        "title": "3D modeling for games",
+        "summary": "basic assets in Blender/Maya",
         "topics": [
-          "Unity scenes and hierarchy",
-          "Prefabs and reusable objects",
-          "Player input handling"
+          "basic assets in Blender/Maya"
         ]
       },
       {
-        "title": "C# gameplay",
+        "title": "Game engine basics",
+        "summary": "Unreal Engine or Unity fundamentals",
         "topics": [
-          "C# gameplay scripts",
-          "Component state and data flow",
-          "Collisions"
+          "Unreal Engine or Unity fundamentals"
         ]
       },
       {
-        "title": "Art pipeline",
+        "title": "Scripting/Blueprints basics for gameplay logic",
+        "summary": "Scripting/Blueprints basics for gameplay logic",
         "topics": [
-          "Sprites or low-poly",
-          "Interface layout and interaction states",
-          "Audio"
+          "Scripting/Blueprints basics for gameplay logic"
         ]
       },
       {
-        "title": "Level design",
+        "title": "Level design & environment building",
+        "summary": "Level design & environment building",
         "topics": [
-          "Blockout",
-          "Pacing and rhythm in the cut",
-          "Feedback capture and iteration"
+          "Level design & environment building"
         ]
       },
       {
-        "title": "Testing and polish",
+        "title": "Game VFX basics",
+        "summary": "particle effects, lighting in-engine",
         "topics": [
-          "Playtests",
-          "Bugs",
-          "Balance"
+          "particle effects",
+          "lighting in-engine"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "a playable game level or prototype",
         "topics": [
-          "Prototype",
-          "Trailer"
+          "a playable game level or prototype"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Playable Prototype",
-        "problem": "Prove a core loop in a small level.",
+        "title": "Game asset pack",
+        "problem": "Game asset pack",
         "tools": [
-          "Unity",
-          "C#"
+          "Unreal Engine or Unity",
+          "Blender/Maya",
+          "Photoshop"
         ],
-        "outcome": "A playable build."
+        "outcome": "Game asset pack"
       },
       {
-        "title": "Design Document",
-        "problem": "Explain mechanics, audience, and scope.",
+        "title": "playable level prototype",
+        "problem": "playable level prototype",
         "tools": [
-          "Docs"
+          "Unreal Engine or Unity",
+          "Blender/Maya",
+          "Photoshop"
         ],
-        "outcome": "A short GDD."
+        "outcome": "playable level prototype"
       },
       {
-        "title": "Game Trailer",
-        "problem": "Show the prototype in under a minute.",
+        "title": "capstone game demo",
+        "problem": "capstone game demo",
         "tools": [
-          "Premiere Pro"
+          "Unreal Engine or Unity",
+          "Blender/Maya",
+          "Photoshop"
         ],
-        "outcome": "A trailer cut."
+        "outcome": "capstone game demo"
       }
     ],
     "careerRoles": [
@@ -4021,7 +4030,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Game Design and Development?",
-        "a": "Ship a playable prototype with a design document and a short trailer. Capstone work includes Playable Prototype, Design Document, Game Trailer."
+        "a": "Capstone work includes Game asset pack, playable level prototype, capstone game demo."
       }
     ]
   },
@@ -4046,92 +4055,88 @@ export const COURSES: Course[] = [
     "outcome": "Deliver a short film sequence and a motion-graphics package.",
     "tools": [
       "Premiere Pro",
+      "DaVinci Resolve",
       "After Effects",
-      "Camera workflow",
-      "DaVinci intro"
+      "Nuke"
     ],
     "modules": [
       {
-        "title": "Film language",
+        "title": "Filmmaking fundamentals",
+        "summary": "shot composition, storytelling",
         "topics": [
-          "Shot types and camera language",
-          "Continuity and screen direction",
-          "Coverage and shot lists"
+          "shot composition",
+          "storytelling"
         ]
       },
       {
-        "title": "Production",
+        "title": "Video editing",
+        "summary": "Premiere Pro or DaVinci Resolve",
         "topics": [
-          "Camera operation and framing",
-          "Lighting for mood and readability",
-          "Production sound capture"
+          "Premiere Pro or DaVinci Resolve"
         ]
       },
       {
-        "title": "Editing",
+        "title": "Color correction & grading basics",
+        "summary": "Color correction & grading basics",
         "topics": [
-          "Assembly edit and selects",
-          "Pacing and rhythm in the cut",
-          "Audio"
+          "Color correction & grading basics"
+        ]
+      },
+      {
+        "title": "VFX fundamentals",
+        "summary": "compositing in After Effects/Nuke",
+        "topics": [
+          "compositing in After Effects/Nuke"
         ]
       },
       {
         "title": "Motion graphics",
+        "summary": "typography and animated graphics",
         "topics": [
-          "Typography and type pairing",
-          "Shapes",
-          "Timing, spacing, and weight"
-        ]
-      },
-      {
-        "title": "VFX shots",
-        "topics": [
-          "Cleanup",
-          "Keys",
-          "Tracking"
-        ]
-      },
-      {
-        "title": "Colour and finish",
-        "topics": [
-          "Grade",
-          "Titles",
-          "Export"
+          "typography and animated graphics"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "a short film or promotional piece with VFX and motion graphics",
         "topics": [
-          "Sequence",
-          "Package"
+          "a short film or promotional piece with VFX and motion graphics"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Short Scene",
-        "problem": "Shoot and edit a 60-second scene.",
+        "title": "Edited short film",
+        "problem": "Edited short film",
         "tools": [
-          "Camera",
-          "Premiere Pro"
+          "Premiere Pro",
+          "DaVinci Resolve",
+          "After Effects",
+          "Nuke"
         ],
-        "outcome": "A finished scene."
+        "outcome": "Edited short film"
       },
       {
-        "title": "Title Package",
-        "problem": "Design opening titles for a show.",
+        "title": "VFX composite shot",
+        "problem": "VFX composite shot",
         "tools": [
-          "After Effects"
+          "Premiere Pro",
+          "DaVinci Resolve",
+          "After Effects",
+          "Nuke"
         ],
-        "outcome": "A motion title pack."
+        "outcome": "VFX composite shot"
       },
       {
-        "title": "Cleanup Shot",
-        "problem": "Remove an unwanted object from a plate.",
+        "title": "capstone motion graphics project",
+        "problem": "capstone motion graphics project",
         "tools": [
-          "After Effects"
+          "Premiere Pro",
+          "DaVinci Resolve",
+          "After Effects",
+          "Nuke"
         ],
-        "outcome": "A VFX cleanup shot."
+        "outcome": "capstone motion graphics project"
       }
     ],
     "careerRoles": [
@@ -4160,7 +4165,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in VFX, Film Making and Motion Graphics?",
-        "a": "Deliver a short film sequence and a motion-graphics package. Capstone work includes Short Scene, Title Package, Cleanup Shot."
+        "a": "Capstone work includes Edited short film, VFX composite shot, capstone motion graphics project."
       }
     ]
   },
@@ -4185,93 +4190,87 @@ export const COURSES: Course[] = [
     "outcome": "Produce stills and a short walkthrough for a sample building.",
     "tools": [
       "SketchUp",
-      "3ds Max intro",
-      "V-Ray or Corona intro",
+      "3ds Max",
+      "V-Ray or Lumion",
       "Photoshop"
     ],
     "modules": [
       {
-        "title": "Architectural drawing literacy",
+        "title": "3D modeling for architecture",
+        "summary": "SketchUp/3ds Max basics",
         "topics": [
-          "Reading architectural plans",
-          "Elevations and sections",
-          "Scale, units, and real-world measure"
+          "SketchUp/3ds Max basics"
         ]
       },
       {
-        "title": "3D modelling",
+        "title": "Materials & texturing for architectural surfaces",
+        "summary": "Materials & texturing for architectural surfaces",
         "topics": [
-          "Massing models and volumes",
-          "Interior modelling and furnishing",
-          "Detailing and trim"
+          "Materials & texturing for architectural surfaces"
         ]
       },
       {
-        "title": "Materials",
+        "title": "Lighting fundamentals for interior/exterior renders",
+        "summary": "Lighting fundamentals for interior/exterior renders",
         "topics": [
-          "Physically based materials and look development",
-          "Scale, units, and real-world measure",
-          "Wear"
+          "Lighting fundamentals for interior/exterior renders"
         ]
       },
       {
-        "title": "Lighting",
+        "title": "Rendering",
+        "summary": "V-Ray or Lumion basics",
         "topics": [
-          "Daylight",
-          "Interior",
-          "Mood"
+          "V-Ray or Lumion basics"
         ]
       },
       {
-        "title": "Cameras and stills",
+        "title": "Post-production for renders",
+        "summary": "Photoshop touch-ups",
         "topics": [
-          "Composition",
-          "Render settings"
+          "Photoshop touch-ups"
         ]
       },
       {
-        "title": "Post-production",
+        "title": "Capstone",
+        "summary": "a fully rendered architectural visualization (interior or exterior)",
         "topics": [
-          "Grade",
-          "People",
-          "Sky"
-        ]
-      },
-      {
-        "title": "Walkthrough",
-        "topics": [
-          "Camera path",
-          "Edit"
+          "a fully rendered architectural visualization (interior or exterior)"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Interior Still Set",
-        "problem": "Present a living space with two lighting moods.",
+        "title": "Interior render",
+        "problem": "Interior render",
         "tools": [
           "SketchUp",
-          "Renderer"
-        ],
-        "outcome": "A still set."
-      },
-      {
-        "title": "Exterior Hero Shot",
-        "problem": "Show a building in context.",
-        "tools": [
-          "3D",
+          "3ds Max",
+          "V-Ray or Lumion",
           "Photoshop"
         ],
-        "outcome": "A hero render."
+        "outcome": "Interior render"
       },
       {
-        "title": "Walkthrough Clip",
-        "problem": "Guide a viewer through the space.",
+        "title": "exterior render",
+        "problem": "exterior render",
         "tools": [
-          "Camera path",
-          "Premiere Pro"
+          "SketchUp",
+          "3ds Max",
+          "V-Ray or Lumion",
+          "Photoshop"
         ],
-        "outcome": "A short walkthrough."
+        "outcome": "exterior render"
+      },
+      {
+        "title": "capstone architectural visualization",
+        "problem": "capstone architectural visualization",
+        "tools": [
+          "SketchUp",
+          "3ds Max",
+          "V-Ray or Lumion",
+          "Photoshop"
+        ],
+        "outcome": "capstone architectural visualization"
       }
     ],
     "careerRoles": [
@@ -4299,7 +4298,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in 3D Architectural Visualization?",
-        "a": "Produce stills and a short walkthrough for a sample building. Capstone work includes Interior Still Set, Exterior Hero Shot, Walkthrough Clip."
+        "a": "Capstone work includes Interior render, exterior render, capstone architectural visualization."
       }
     ]
   },
@@ -4323,93 +4322,86 @@ export const COURSES: Course[] = [
     "summary": "Draft, grade, and visualise garments, then read sales and fit data for collections.",
     "outcome": "Deliver a small collection pack with CAD flats, a tech pack, and a sales snapshot.",
     "tools": [
-      "Illustrator",
-      "CLO or CAD intro",
-      "Excel",
-      "Power BI"
+      "A fashion CAD tool",
+      "Photoshop/Illustrator",
+      "Excel for basic analytics"
     ],
     "modules": [
       {
-        "title": "Fashion drawing and flats",
+        "title": "Fashion design fundamentals",
+        "summary": "sketching, trend research",
         "topics": [
-          "Silhouette and garment proportion",
-          "Technical flats and callouts",
-          "Detailing and trim"
+          "sketching",
+          "trend research"
         ]
       },
       {
-        "title": "CAD pattern basics",
+        "title": "CAD for fashion",
+        "summary": "pattern basics in a fashion CAD tool",
         "topics": [
-          "Pattern blocks and fit",
-          "Seam allowance and construction",
-          "Notches, grain, and markings"
+          "pattern basics in a fashion CAD tool"
         ]
       },
       {
-        "title": "Grading and markers",
+        "title": "Digital textile design basics",
+        "summary": "Digital textile design basics",
         "topics": [
-          "Size charts and grading rules",
-          "Marker yield and fabric usage",
-          "Labels, titles, and annotations"
+          "Digital textile design basics"
         ]
       },
       {
-        "title": "Tech packs",
+        "title": "Fashion tech pack preparation",
+        "summary": "Fashion tech pack preparation",
         "topics": [
-          "Bills of materials and costing packs",
-          "Construction",
-          "Specs"
+          "Fashion tech pack preparation"
         ]
       },
       {
-        "title": "3D garment preview",
+        "title": "Fashion analytics basics",
+        "summary": "trend data, sales pattern awareness",
         "topics": [
-          "Avatar",
-          "Fit",
-          "Colourways"
-        ]
-      },
-      {
-        "title": "Fashion analytics",
-        "topics": [
-          "Sell-through",
-          "Returns, markdowns, and inventory turns",
-          "Size curves"
+          "trend data",
+          "sales pattern awareness"
         ]
       },
       {
         "title": "Capstone",
+        "summary": "a small fashion collection concept with tech packs",
         "topics": [
-          "Collection pack",
-          "Mentor review and critique"
+          "a small fashion collection concept with tech packs"
         ]
       }
     ],
     "projects": [
       {
-        "title": "Tech Pack",
-        "problem": "Specify a garment so a sample room can make it.",
+        "title": "Digital sketch collection",
+        "problem": "Digital sketch collection",
         "tools": [
-          "Illustrator",
-          "Sheets"
+          "A fashion CAD tool",
+          "Photoshop/Illustrator",
+          "Excel for basic analytics"
         ],
-        "outcome": "A tech pack."
+        "outcome": "Digital sketch collection"
       },
       {
-        "title": "CAD Flat Set",
-        "problem": "Draw a mini collection in consistent flats.",
+        "title": "tech pack set",
+        "problem": "tech pack set",
         "tools": [
-          "Illustrator"
+          "A fashion CAD tool",
+          "Photoshop/Illustrator",
+          "Excel for basic analytics"
         ],
-        "outcome": "A flat set."
+        "outcome": "tech pack set"
       },
       {
-        "title": "Sell-Through Dashboard",
-        "problem": "See which styles and sizes actually sell.",
+        "title": "capstone collection concept",
+        "problem": "capstone collection concept",
         "tools": [
-          "Power BI"
+          "A fashion CAD tool",
+          "Photoshop/Illustrator",
+          "Excel for basic analytics"
         ],
-        "outcome": "A collection dashboard."
+        "outcome": "capstone collection concept"
       }
     ],
     "careerRoles": [
@@ -4437,7 +4429,7 @@ export const COURSES: Course[] = [
       },
       {
         "q": "What will I build in Fashion CAD and Analytics?",
-        "a": "Deliver a small collection pack with CAD flats, a tech pack, and a sales snapshot. Capstone work includes Tech Pack, CAD Flat Set, Sell-Through Dashboard."
+        "a": "Capstone work includes Digital sketch collection, tech pack set, capstone collection concept."
       }
     ]
   },
