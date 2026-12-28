@@ -734,7 +734,7 @@ export function getHowLabsWork(slug: string): string | null {
 }
 
 export function usesCounsellorDuration(course: Course): boolean {
-  return syllabusHours(course.modules) == null;
+  return course.slug === "business-analytics-and-ai" || syllabusHours(course.modules) == null;
 }
 
 function counsellorRoadmap(paragraph: string): string {
@@ -751,12 +751,13 @@ function counsellorRoadmap(paragraph: string): string {
 function withListedCounts(highlights: IconCard[] | undefined, course: Course): IconCard[] | undefined {
   if (!highlights) return highlights;
   const hours = syllabusHours(course.modules);
+  const counsellorDuration = usesCounsellorDuration(course);
   const next = highlights.flatMap((item) => {
     if (/industry case studies|industry-style projects/i.test(item.title)) {
       return [{ ...item, title: `${course.projects.length} industry-style projects` }];
     }
     if (/hours practical|hours of training|duration confirmed with your counsellor/i.test(item.title)) {
-      return hours == null
+      return counsellorDuration
         ? [{ ...item, title: COUNSELLOR_DURATION, description: COUNSELLOR_DURATION }]
         : [{ ...item, title: `${hours} hours of training` }];
     }
@@ -768,7 +769,7 @@ function withListedCounts(highlights: IconCard[] | undefined, course: Course): I
     }
     return [item];
   });
-  if (hours == null && !next.some((item) => item.title === COUNSELLOR_DURATION)) {
+  if (counsellorDuration && !next.some((item) => item.title === COUNSELLOR_DURATION)) {
     return [...next, { icon: "Clock3", title: COUNSELLOR_DURATION, description: COUNSELLOR_DURATION }];
   }
   return next;
@@ -793,9 +794,10 @@ function withComingSoonHub(hub: LearningHub | undefined): LearningHub | undefine
 export function resolveCourseLanding(course: Course): Course {
   const merged = course.slug === FLAGSHIP_SLUG ? { ...course, ...FLAGSHIP_LANDING } : course;
   const hours = syllabusHours(merged.modules);
+  const counsellorDuration = usesCounsellorDuration(merged);
   const overview = merged.overview || fallbackOverview(merged);
   const priced = Boolean(getCoursePricing(course.slug));
-  const duration = hours == null ? COUNSELLOR_DURATION : priced ? "Up to 3–4 Months" : merged.duration;
+  const duration = counsellorDuration ? COUNSELLOR_DURATION : priced ? "Up to 3–4 Months" : merged.duration;
   const extraFaqs = course.slug === FLAGSHIP_SLUG ? [] : pricingFaqs(course.slug);
   const faqs = (extraFaqs.length
     ? [...extraFaqs, ...fallbackFaqs(merged).filter((item) => !/fees|instalments|refund/i.test(item.q))]
@@ -821,7 +823,7 @@ export function resolveCourseLanding(course: Course): Course {
     duration,
     tagline: merged.tagline || merged.outcome,
     heroBadges: (merged.heroBadges || [duration, merged.modes.join(" · "), "Mentor-reviewed labs"]).map((badge) =>
-      hours == null && /4–10 Months|Up to 3–4 Months|3–4 months/i.test(badge) ? COUNSELLOR_DURATION : badge,
+      counsellorDuration && /4–10 Months|Up to 3–4 Months|3–4 months/i.test(badge) ? COUNSELLOR_DURATION : badge,
     ),
     heroDescription: merged.heroDescription || [merged.summary, merged.outcome],
     trustMetrics: (merged.trustMetrics || [
@@ -830,13 +832,13 @@ export function resolveCourseLanding(course: Course): Course {
       { value: String(merged.projects.length), label: "Projects", sublabel: "Capstone portfolio" },
       { value: "360°", label: "Career Support", sublabel: "Mocks, portfolio, referrals" },
     ]).map((metric) =>
-      hours == null && /duration|cohort length/i.test(metric.label)
+      counsellorDuration && /duration|cohort length/i.test(metric.label)
         ? { ...metric, value: COUNSELLOR_DURATION }
         : metric,
     ),
     keyHighlights: withListedCounts(merged.keyHighlights || DEFAULT_HIGHLIGHTS, merged),
-    overview: hours == null ? { ...overview, roadmapParagraph: counsellorRoadmap(overview.roadmapParagraph) } : overview,
-    pathCards: hours == null && merged.pathCards
+    overview: counsellorDuration ? { ...overview, roadmapParagraph: counsellorRoadmap(overview.roadmapParagraph) } : overview,
+    pathCards: counsellorDuration && merged.pathCards
       ? merged.pathCards.map((path) => ({ ...path, duration: COUNSELLOR_DURATION }))
       : merged.pathCards,
     dualCertification: {
