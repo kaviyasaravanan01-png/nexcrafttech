@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ACADEMY_EMAIL } from "@/src/data/academyCatalog";
+import { ACADEMY_EMAIL, ACADEMY_PHONE, ACADEMY_PHONE_TEL } from "@/src/data/academyCatalog";
 
 function validEmail(value) {
   return /^\S+@\S+\.\S+$/.test(value.trim());
@@ -55,7 +55,9 @@ export default function AcademyQuickEnquiry({ courseTitle }) {
           <button type="submit" className="academy-btn academy-btn-gold">Request a Callback →</button>
           <p className="academy-form-note">
             By submitting, you agree that NexCraft Academy may contact you about batches. We reply from{" "}
-            <a href={`mailto:${ACADEMY_EMAIL}`}>{ACADEMY_EMAIL}</a>.
+            <a href={`mailto:${ACADEMY_EMAIL}`}>{ACADEMY_EMAIL}</a>
+            {" "}or call{" "}
+            <a href={`tel:${ACADEMY_PHONE_TEL}`}>{ACADEMY_PHONE}</a>.
           </p>
         </>
       )}

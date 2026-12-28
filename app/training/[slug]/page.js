@@ -14,7 +14,10 @@ import AcademyQuickEnquiry from "@/components/training/AcademyQuickEnquiry";
 import { LEARNING_PATHS, getAllCourseSlugs, getCourse, getSchool } from "@/src/data/academyCatalog";
 import { courseMetaDescription, resolveCourseLanding } from "@/src/data/academyCourseLanding";
 import {
+  ACADEMY_CONTACT_ADDRESS,
   ACADEMY_CONTACT_EMAIL,
+  ACADEMY_CONTACT_PHONE,
+  ACADEMY_CONTACT_PHONE_TEL,
   COHORT_FORMAT,
   FYP_CONTACT_NOTE,
   OFFER_VALID_THROUGH_LABEL,
@@ -77,6 +80,9 @@ export default async function CoursePage({ params }) {
           "@type": "Organization",
           name: "NexCraft Academy",
           url: `${SITE_URL}/training`,
+          email: ACADEMY_CONTACT_EMAIL,
+          telephone: ACADEMY_CONTACT_PHONE_TEL,
+          address: ACADEMY_CONTACT_ADDRESS,
         },
         educationalCredentialAwarded: course.dualCertification
           ? `${course.dualCertification.primaryTitle}; ${course.dualCertification.secondaryTitle}`
@@ -136,6 +142,7 @@ export default async function CoursePage({ params }) {
             <p className="academy-offer-lock" role="status">
               <strong>{OFFER_VALID_THROUGH_LABEL}</strong>
               <a href={`mailto:${ACADEMY_CONTACT_EMAIL}`}>{ACADEMY_CONTACT_EMAIL}</a>
+              <a href={`tel:${ACADEMY_CONTACT_PHONE_TEL}`}>{ACADEMY_CONTACT_PHONE}</a>
             </p>
           )}
         </div>

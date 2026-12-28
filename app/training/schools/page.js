@@ -1,7 +1,7 @@
 import Link from "next/link";
 import AcademyBreadcrumb from "@/components/training/AcademyBreadcrumb";
 import AcademyImage from "@/components/training/AcademyImage";
-import { SCHOOLS, getCoursesForSchool } from "@/src/data/academyCatalog";
+import { ACADEMY_ADDRESS, ACADEMY_EMAIL, ACADEMY_PHONE, ACADEMY_PHONE_TEL, SCHOOLS, getCoursesForSchool } from "@/src/data/academyCatalog";
 import { pageSocial } from "@/lib/seo";
 
 export function generateMetadata() {
@@ -26,6 +26,13 @@ export default function SchoolsIndexPage() {
           <p className="academy-eyebrow">NexCraft Academy</p>
           <h1 id="academy-schools-title">Browse all schools</h1>
           <p className="academy-lead">Open a school to see its programmes, tools, and course pages.</p>
+          <p className="academy-email">
+            <a href={`mailto:${ACADEMY_EMAIL}`}>{ACADEMY_EMAIL}</a>
+            {" · "}
+            <a href={`tel:${ACADEMY_PHONE_TEL}`}>{ACADEMY_PHONE}</a>
+            {" · "}
+            {ACADEMY_ADDRESS}
+          </p>
         </div>
         <div className="academy-course-grid">
           {SCHOOLS.map((school) => {

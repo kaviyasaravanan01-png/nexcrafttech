@@ -1,6 +1,9 @@
 /** Published NexCraft Academy commercial terms. INR only. */
 
-export const ACADEMY_CONTACT_EMAIL = "nexcrafttech@gmail.com";
+export const ACADEMY_CONTACT_EMAIL = "hello@nexcrafttech.com";
+export const ACADEMY_CONTACT_PHONE = "+91 87785 85263";
+export const ACADEMY_CONTACT_PHONE_TEL = "+918778585263";
+export const ACADEMY_CONTACT_ADDRESS = "17/6 Bharathiyar Street, MGR Nagar, Chennai 600078";
 
 export const OFFER_VALID_THROUGH_LABEL = "Offer valid through 30 June 2027";
 export const OFFER_LOCK_NOTICE = "Offer valid through 30 June 2027";

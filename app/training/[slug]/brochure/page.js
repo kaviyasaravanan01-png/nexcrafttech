@@ -3,7 +3,9 @@ import BrochureToolbar from "@/components/training/BrochureToolbar";
 import { LEARNING_PATHS, getAllCourseSlugs, getCourse, getSchool } from "@/src/data/academyCatalog";
 import { resolveCourseLanding } from "@/src/data/academyCourseLanding";
 import {
+  ACADEMY_CONTACT_ADDRESS,
   ACADEMY_CONTACT_EMAIL,
+  ACADEMY_CONTACT_PHONE,
   COHORT_FORMAT,
   OFFER_VALID_THROUGH_LABEL,
   REFUND_POLICY,
@@ -99,9 +101,10 @@ export default async function BrochurePage({ params, searchParams }) {
             Career support is included. Hiring decisions stay with employers.
           </p>
           <footer className="brochure-cover-foot">
-            <span>nexcrafttech@gmail.com</span>
+            <span>{ACADEMY_CONTACT_EMAIL}</span>
+            <span>{ACADEMY_CONTACT_PHONE}</span>
             <span>nexcrafttech.com/training/{course.slug}</span>
-            <span>Chennai, India · Serving India & Australia</span>
+            <span>{ACADEMY_CONTACT_ADDRESS}</span>
           </footer>
         </section>
 
@@ -233,7 +236,7 @@ export default async function BrochurePage({ params, searchParams }) {
               <li><strong>Step 2</strong> Discovery Call</li>
               <li><strong>Step 3</strong> Join Next Batch</li>
             </ol>
-            <p>Write to <a href="mailto:nexcrafttech@gmail.com">nexcrafttech@gmail.com</a> to start.</p>
+            <p>Write to <a href={`mailto:${ACADEMY_CONTACT_EMAIL}`}>{ACADEMY_CONTACT_EMAIL}</a> or call {ACADEMY_CONTACT_PHONE} to start.</p>
           </div>
         </section>
       </article>

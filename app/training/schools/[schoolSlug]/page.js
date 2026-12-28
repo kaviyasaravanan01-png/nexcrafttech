@@ -4,7 +4,7 @@ import { Clock3, MonitorPlay } from "lucide-react";
 import AcademyBreadcrumb from "@/components/training/AcademyBreadcrumb";
 import AcademyImage from "@/components/training/AcademyImage";
 import AcademyJsonLd from "@/components/training/AcademyJsonLd";
-import { ACADEMY_MODES, getAllSchoolSlugs, getCoursesForSchool, getSchool } from "@/src/data/academyCatalog";
+import { ACADEMY_ADDRESS, ACADEMY_EMAIL, ACADEMY_MODES, ACADEMY_PHONE, ACADEMY_PHONE_TEL, getAllSchoolSlugs, getCoursesForSchool, getSchool } from "@/src/data/academyCatalog";
 import { pageSocial, SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -121,6 +121,13 @@ export default async function SchoolPage({ params }) {
             <p className="academy-eyebrow">Next step</p>
             <h2>Talk to a counsellor about this school</h2>
             <p className="academy-lead">Share your background and we will suggest a track, mode, and batch.</p>
+            <p className="academy-email">
+              <a href={`mailto:${ACADEMY_EMAIL}`}>{ACADEMY_EMAIL}</a>
+              {" · "}
+              <a href={`tel:${ACADEMY_PHONE_TEL}`}>{ACADEMY_PHONE}</a>
+              {" · "}
+              {ACADEMY_ADDRESS}
+            </p>
           </div>
           <Link href="/training#enquire" className="academy-btn academy-btn-gold">Enquire about {school.name}</Link>
         </div>

@@ -51,7 +51,7 @@ function sharedFaqs(title: string, build: string): Course["faqs"] {
     {
       category: "General",
       q: "How do fees and instalments work?",
-      a: "Published fees are in INR only. Offer valid through 30 June 2027. Installments are available. Contact us for installment terms at nexcrafttech@gmail.com.",
+      a: "Published fees are in INR only. Offer valid through 30 June 2027. Installments are available. Contact us for installment terms at hello@nexcrafttech.com.",
     },
     {
       category: "Academics & Curriculum",
@@ -66,7 +66,7 @@ function sharedFaqs(title: string, build: string): Course["faqs"] {
     {
       category: "Placements & Internships",
       q: "How can an employer verify the credential?",
-      a: "After labs, mentor review, and capstone submission, NexCraft Academy issues a verified project-based credential. Employers can write to nexcrafttech@gmail.com and ask us to confirm completion. The credential is issued by NexCraft Academy. It is not a university degree and not a third-party vendor certificate.",
+      a: "After labs, mentor review, and capstone submission, NexCraft Academy issues a verified project-based credential. Employers can write to hello@nexcrafttech.com and ask us to confirm completion. The credential is issued by NexCraft Academy. It is not a university degree and not a third-party vendor certificate.",
     },
   ];
 }

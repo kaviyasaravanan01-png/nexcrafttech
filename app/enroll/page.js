@@ -41,6 +41,7 @@ export default async function EnrollPage({ searchParams }) {
               <a className="tc-btn tc-btn-whatsapp" href={whatsappLink("Hi NexCraft, I would like to enroll in a course.")} target="_blank" rel="noopener noreferrer">
                 WhatsApp us
               </a>
+              <a className="tc-btn tc-btn-secondary" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
             </div>
             <p className="tc-muted" style={{ marginTop: "1.25rem" }}>
               Visit us: {CONTACT.addressLine}

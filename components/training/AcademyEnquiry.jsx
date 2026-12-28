@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ACADEMY_EMAIL, COURSES } from "@/src/data/academyCatalog";
+import { ACADEMY_ADDRESS, ACADEMY_EMAIL, ACADEMY_PHONE, ACADEMY_PHONE_TEL, COURSES } from "@/src/data/academyCatalog";
 
 const emptyStudent = {
   name: "",
@@ -112,6 +112,10 @@ export default function AcademyEnquiry({
           <p className="academy-email">
             <a href={`mailto:${ACADEMY_EMAIL}`}>{ACADEMY_EMAIL}</a>
           </p>
+          <p className="academy-email">
+            <a href={`tel:${ACADEMY_PHONE_TEL}`}>{ACADEMY_PHONE}</a>
+          </p>
+          <p className="academy-email">{ACADEMY_ADDRESS}</p>
         </div>
 
         <form className="academy-form" onSubmit={submit} noValidate>

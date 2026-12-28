@@ -17,7 +17,10 @@ import {
 import { ACADEMY_FAQS } from "@/data/trainingData";
 import { faqJsonLd, pageSocial } from "@/lib/seo";
 import {
+  ACADEMY_CONTACT_ADDRESS,
   ACADEMY_CONTACT_EMAIL,
+  ACADEMY_CONTACT_PHONE,
+  ACADEMY_CONTACT_PHONE_TEL,
   COHORT_FORMAT,
   FYP_CONTACT_NOTE,
   OFFER_VALID_THROUGH_LABEL,
@@ -62,6 +65,7 @@ export default function TrainingPage() {
         <p className="academy-offer-lock" role="status">
           <strong>{OFFER_VALID_THROUGH_LABEL}</strong>
           <a href={`mailto:${ACADEMY_CONTACT_EMAIL}`}>{ACADEMY_CONTACT_EMAIL}</a>
+          <a href={`tel:${ACADEMY_CONTACT_PHONE_TEL}`}>{ACADEMY_CONTACT_PHONE}</a>
         </p>
         <div className="academy-overview-grid">
           <article className="academy-overview-card">
@@ -104,7 +108,7 @@ export default function TrainingPage() {
           </article>
           <article className="academy-overview-card">
             <h3>Final-year project mentorship</h3>
-            <p>{FYP_CONTACT_NOTE} Write to <a href={`mailto:${ACADEMY_CONTACT_EMAIL}`}>{ACADEMY_CONTACT_EMAIL}</a>.</p>
+            <p>{FYP_CONTACT_NOTE} Write to <a href={`mailto:${ACADEMY_CONTACT_EMAIL}`}>{ACADEMY_CONTACT_EMAIL}</a> or call <a href={`tel:${ACADEMY_CONTACT_PHONE_TEL}`}>{ACADEMY_CONTACT_PHONE}</a>. {ACADEMY_CONTACT_ADDRESS}.</p>
             <p>NexCraft Academy does not guarantee placement. Exam-prep tracks do not award CFA, FRM, CPA, or CMA.</p>
           </article>
         </div>

@@ -180,7 +180,7 @@ export default function Footer() {
         </div>
 
         <div className="site-footer-bottom">
-          <p>© {new Date().getFullYear()} NexCraft Technologies · Chennai, India</p>
+          <p>© {new Date().getFullYear()} NexCraft Technologies · 17/6 Bharathiyar Street, MGR Nagar, Chennai 600078</p>
         </div>
       </div>
     </footer>

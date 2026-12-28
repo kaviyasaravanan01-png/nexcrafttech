@@ -158,7 +158,10 @@ export interface Course {
   pathCards?: CoursePathCard[];
 }
 
-export const ACADEMY_EMAIL = "nexcrafttech@gmail.com";
+export const ACADEMY_EMAIL = "hello@nexcrafttech.com";
+export const ACADEMY_PHONE = "+91 87785 85263";
+export const ACADEMY_PHONE_TEL = "+918778585263";
+export const ACADEMY_ADDRESS = "17/6 Bharathiyar Street, MGR Nagar, Chennai 600078";
 
 export const ACADEMY_MODES: CourseMode[] = ["Online", "Offline (Chennai)", "Hybrid"];
 

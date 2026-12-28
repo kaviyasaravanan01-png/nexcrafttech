@@ -6,7 +6,7 @@
 const img = (id, w = 1200) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
-export const ACADEMY_EMAIL = "nexcrafttech@gmail.com";
+export const ACADEMY_EMAIL = "hello@nexcrafttech.com";
 
 export const OFFER_VALID_THROUGH_LABEL = "Offer valid through 30 June 2027";
 export const OFFER_LOCK_NOTICE = "Offer valid through 30 June 2027";
@@ -453,7 +453,7 @@ export const ACADEMY_FAQS = [
   { q: "Are classes online or offline in Chennai?", a: "Both. Live online batches and offline sessions at our Chennai centre. Weekday and weekend options are available." },
   { q: "How is the certificate verified?", a: "Certificates are issued after labs, mentor review, and capstone submission. Employers can ask us to confirm completion." },
   { q: "Is there an internship?", a: "The Diploma + Internship path includes a live internship block. Other tracks focus on capstone projects." },
-  { q: "Can fees be paid in installments?", a: "Yes. Installments are available. Contact us for installment terms at nexcrafttech@gmail.com." },
+  { q: "Can fees be paid in installments?", a: "Yes. Installments are available. Contact us for installment terms at hello@nexcrafttech.com." },
   { q: "What is the current offer and how long is it valid?", a: "Offer valid through 30 June 2027. Tracks 1–8: Standard INR 15,000, Offer INR 7,000, Student ID INR 5,000. Tracks 9–11 (Business Analytics & AI, Product Management & AI Strategy, Financial Modeling, Valuation & Analytics): Standard INR 20,000, Offer INR 8,000. Those three tracks have no student-ID discount." },
   { q: "What is the refund policy?", a: "You may apply for a refund before batch start, after 1 month, and up to 75% course completion, subject to an approved reason and review." },
   { q: "Do you guarantee placement?", a: "No. We provide resume help, mock interviews, portfolio review, and referrals. Hiring decisions stay with employers." },
