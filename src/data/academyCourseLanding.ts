@@ -669,7 +669,33 @@ function syllabusHours(modules: SyllabusModule[]): number | null {
   return total;
 }
 
-const COUNSELLOR_DURATION = "Duration confirmed with your counsellor";
+export const COUNSELLOR_DURATION = "Duration confirmed with your counsellor";
+export const EXAM_PREP_NOTE = "Exam-prep tracks do not award CFA, FRM, CPA, or CMA.";
+export const EXAM_PREP_SLUGS = [
+  "chartered-financial-analyst-cfa",
+  "financial-risk-manager-frm",
+  "certified-public-accountant-us-cpa",
+  "certified-management-accountant-cma",
+] as const;
+
+export function isExamPrepCourse(slug: string): boolean {
+  return (EXAM_PREP_SLUGS as readonly string[]).includes(slug);
+}
+
+export function usesCounsellorDuration(course: Course): boolean {
+  return syllabusHours(course.modules) == null;
+}
+
+function counsellorRoadmap(paragraph: string): string {
+  return paragraph
+    .replace(
+      /Cohorts run up to 3–4 months, with weekday and weekend batches and a maximum of 10 learners\./i,
+      "Duration confirmed with your counsellor. Weekday and weekend batches, maximum of 10 learners.",
+    )
+    .replace(/4–10 Months/gi, COUNSELLOR_DURATION)
+    .replace(/Up to 3–4 Months/gi, COUNSELLOR_DURATION)
+    .replace(/up to 3–4 months/gi, COUNSELLOR_DURATION);
+}
 
 function withListedCounts(highlights: IconCard[] | undefined, course: Course): IconCard[] | undefined {
   if (!highlights) return highlights;
@@ -715,20 +741,20 @@ function withComingSoonHub(hub: LearningHub | undefined): LearningHub | undefine
 
 export function resolveCourseLanding(course: Course): Course {
   const merged = course.slug === FLAGSHIP_SLUG ? { ...course, ...FLAGSHIP_LANDING } : course;
+  const hours = syllabusHours(merged.modules);
   const overview = merged.overview || fallbackOverview(merged);
   const priced = Boolean(getCoursePricing(course.slug));
-  const duration = priced ? "Up to 3–4 Months" : merged.duration;
+  const duration = hours == null ? COUNSELLOR_DURATION : priced ? "Up to 3–4 Months" : merged.duration;
   const extraFaqs = course.slug === FLAGSHIP_SLUG ? [] : pricingFaqs(course.slug);
   const faqs = (extraFaqs.length
     ? [...extraFaqs, ...fallbackFaqs(merged).filter((item) => !/fees|instalments|refund/i.test(item.q))]
     : fallbackFaqs(merged)
   ).map((item) => {
     if (!/how many hours/i.test(item.q)) return item;
-    const hours = syllabusHours(merged.modules);
     if (hours == null) {
       return {
         ...item,
-        a: `Duration confirmed with your counsellor. Cohorts run ${COHORT_FORMAT.duration.toLowerCase()}, weekday or weekend, with a maximum of 10 learners per batch. NexCraft Learning Hub recordings and notes are coming soon.`,
+        a: `Duration confirmed with your counsellor. Weekday or weekend batches, with a maximum of 10 learners per batch. NexCraft Learning Hub recordings and notes are coming soon.`,
       };
     }
     return {
@@ -740,16 +766,25 @@ export function resolveCourseLanding(course: Course): Course {
     ...merged,
     duration,
     tagline: merged.tagline || merged.outcome,
-    heroBadges: merged.heroBadges || [duration, merged.modes.join(" · "), "Mentor-reviewed labs"],
+    heroBadges: (merged.heroBadges || [duration, merged.modes.join(" · "), "Mentor-reviewed labs"]).map((badge) =>
+      hours == null && /4–10 Months|Up to 3–4 Months|3–4 months/i.test(badge) ? COUNSELLOR_DURATION : badge,
+    ),
     heroDescription: merged.heroDescription || [merged.summary, merged.outcome],
-    trustMetrics: merged.trustMetrics || [
+    trustMetrics: (merged.trustMetrics || [
       { value: duration, label: "Duration", sublabel: "Weekday or weekend · max 10 learners" },
       { value: String(merged.modules.length), label: "Modules", sublabel: "Mentor-reviewed syllabus" },
       { value: String(merged.projects.length), label: "Projects", sublabel: "Capstone portfolio" },
       { value: "360°", label: "Career Support", sublabel: "Mocks, portfolio, referrals" },
-    ],
+    ]).map((metric) =>
+      hours == null && /duration|cohort length/i.test(metric.label)
+        ? { ...metric, value: COUNSELLOR_DURATION }
+        : metric,
+    ),
     keyHighlights: withListedCounts(merged.keyHighlights || DEFAULT_HIGHLIGHTS, merged),
-    overview,
+    overview: hours == null ? { ...overview, roadmapParagraph: counsellorRoadmap(overview.roadmapParagraph) } : overview,
+    pathCards: hours == null && merged.pathCards
+      ? merged.pathCards.map((path) => ({ ...path, duration: COUNSELLOR_DURATION }))
+      : merged.pathCards,
     dualCertification: merged.dualCertification || {
       primaryTitle: merged.title,
       secondaryTitle: "Project portfolio",

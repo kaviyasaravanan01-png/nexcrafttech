@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import BrochureToolbar from "@/components/training/BrochureToolbar";
 import { LEARNING_PATHS, getAllCourseSlugs, getCourse, getSchool } from "@/src/data/academyCatalog";
-import { resolveCourseLanding } from "@/src/data/academyCourseLanding";
+import { COUNSELLOR_DURATION, EXAM_PREP_NOTE, isExamPrepCourse, resolveCourseLanding, usesCounsellorDuration } from "@/src/data/academyCourseLanding";
 import {
   ACADEMY_CONTACT_ADDRESS,
   ACADEMY_CONTACT_EMAIL,
@@ -39,12 +39,26 @@ export async function generateMetadata({ params }) {
 }
 
 function pathCardsFor(course) {
-  if (course.pathCards?.length) return course.pathCards;
+  const counsellorDuration = usesCounsellorDuration(course);
+  if (course.pathCards?.length) {
+    return counsellorDuration
+      ? course.pathCards.map((path) => ({ ...path, duration: COUNSELLOR_DURATION }))
+      : course.pathCards;
+  }
   return LEARNING_PATHS.filter((path) => course.learningPaths.includes(path.id)).map((path) => ({
     ...path,
     name: path.id === "certification" ? "Certification" : path.id === "diploma" ? "Diploma + Internship" : "Career Track",
-    duration: path.id === "certification" ? "4 Months" : path.id === "diploma" ? "6 Months" : "10 Months",
+    duration: counsellorDuration
+      ? COUNSELLOR_DURATION
+      : path.id === "certification" ? "4 Months" : path.id === "diploma" ? "6 Months" : "10 Months",
   }));
+}
+
+function pathLabel(path, counsellorDuration) {
+  if (counsellorDuration) {
+    return path.id === "certification" ? "Certification" : path.id === "diploma" ? "Diploma + Internship" : "Career Track";
+  }
+  return path.id === "certification" ? "Certification · 4M" : path.id === "diploma" ? "Diploma + Internship · 6M" : "Career Track · 10M";
 }
 
 function overviewParagraphs(course) {
@@ -70,6 +84,8 @@ export default async function BrochurePage({ params, searchParams }) {
   if (!raw) notFound();
   const course = resolveCourseLanding(raw);
   const school = getSchool(course.schoolSlug);
+  const counsellorDuration = usesCounsellorDuration(course);
+  const showExamPrepNote = isExamPrepCourse(course.slug) || counsellorDuration;
   const paths = pathCardsFor(course);
   const paragraphs = overviewParagraphs(course);
   const modes = (course.modes || []).map((mode) => (mode === "Offline (Chennai)" ? "Offline (Chennai)" : mode)).join(" · ");
@@ -92,6 +108,7 @@ export default async function BrochurePage({ params, searchParams }) {
           <p className="brochure-eyebrow">NEXCRAFT ACADEMY · COURSE BROCHURE</p>
           <h1>{course.title}</h1>
           {course.tagline && <p className="brochure-tagline">{course.tagline}</p>}
+          {showExamPrepNote && <p className="brochure-note">{EXAM_PREP_NOTE}</p>}
           <p className="brochure-meta">{school?.fullName || "NexCraft Academy"}</p>
           <p className="brochure-meta">{modes}</p>
           <p className="brochure-meta">{course.duration}</p>
@@ -132,8 +149,9 @@ export default async function BrochurePage({ params, searchParams }) {
             {paths.map((path) => (
               <article key={path.id}>
                 <p className="brochure-path-name">
-                  {path.id === "certification" ? "Certification · 4M" : path.id === "diploma" ? "Diploma + Internship · 6M" : "Career Track · 10M"}
+                  {pathLabel(path, counsellorDuration)}
                 </p>
+                {counsellorDuration && <p className="brochure-note">{path.duration}</p>}
                 <strong>{path.outcome}</strong>
                 <ul>
                   {(path.points || []).map((point) => (
@@ -213,7 +231,7 @@ export default async function BrochurePage({ params, searchParams }) {
             ))}
           </ul>
           <p className="brochure-note">Hiring decisions stay with employers. NexCraft Academy does not guarantee a job.</p>
-          <p className="brochure-note">Exam-prep tracks do not award CFA, FRM, CPA, or CMA.</p>
+          {!showExamPrepNote && <p className="brochure-note">{EXAM_PREP_NOTE}</p>}
           {pricing && (
             <>
               <h3>Fees (INR only)</h3>
@@ -224,7 +242,7 @@ export default async function BrochurePage({ params, searchParams }) {
                   ? ` Student ID ${formatInr(pricing.studentIdInr)}.`
                   : " Student-ID pricing is not offered on this track."}
               </p>
-              <p className="brochure-note">{COHORT_FORMAT.duration}. {COHORT_FORMAT.batches}. {COHORT_FORMAT.batchSize}. {COHORT_FORMAT.installments}</p>
+              <p className="brochure-note">{counsellorDuration ? COUNSELLOR_DURATION : COHORT_FORMAT.duration}. {COHORT_FORMAT.batches}. {COHORT_FORMAT.batchSize}. {COHORT_FORMAT.installments}</p>
               <p className="brochure-note">{REFUND_POLICY}</p>
             </>
           )}

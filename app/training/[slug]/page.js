@@ -12,7 +12,7 @@ import AcademyImage from "@/components/training/AcademyImage";
 import AcademyJsonLd from "@/components/training/AcademyJsonLd";
 import AcademyQuickEnquiry from "@/components/training/AcademyQuickEnquiry";
 import { LEARNING_PATHS, getAllCourseSlugs, getCourse, getSchool } from "@/src/data/academyCatalog";
-import { courseMetaDescription, resolveCourseLanding } from "@/src/data/academyCourseLanding";
+import { COUNSELLOR_DURATION, EXAM_PREP_NOTE, courseMetaDescription, isExamPrepCourse, resolveCourseLanding, usesCounsellorDuration } from "@/src/data/academyCourseLanding";
 import {
   ACADEMY_CONTACT_ADDRESS,
   ACADEMY_CONTACT_EMAIL,
@@ -59,10 +59,14 @@ export default async function CoursePage({ params }) {
   const school = getSchool(course.schoolSlug);
   const url = `${SITE_URL}/training/${course.slug}`;
   const pricing = getCoursePricing(course.slug);
+  const counsellorDuration = usesCounsellorDuration(course);
+  const showExamPrepNote = isExamPrepCourse(course.slug) || counsellorDuration;
   const pathCards = course.pathCards || LEARNING_PATHS.filter((path) => course.learningPaths.includes(path.id)).map((path) => ({
     ...path,
     name: path.id === "certification" ? "Certification" : path.id === "diploma" ? "Diploma + 2M Internship" : "Master Track + 6M On-Job Project",
-    duration: path.id === "certification" ? "Up to 3–4 Months" : path.id === "diploma" ? "6 Months" : "10 Months",
+    duration: counsellorDuration
+      ? COUNSELLOR_DURATION
+      : path.id === "certification" ? "Up to 3–4 Months" : path.id === "diploma" ? "6 Months" : "10 Months",
   }));
   const projectGridClass = course.projects.length >= 6 ? "academy-project-grid is-six" : course.projects.length === 4 ? "academy-project-grid is-four" : "academy-project-grid";
 
@@ -129,6 +133,7 @@ export default async function CoursePage({ params }) {
               <span key={badge}>{badge}</span>
             ))}
           </div>
+          {showExamPrepNote && <p className="academy-draft-note">{EXAM_PREP_NOTE}</p>}
           <div className="academy-course-copy">
             {(course.heroDescription || []).map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -160,7 +165,7 @@ export default async function CoursePage({ params }) {
             <p className="academy-eyebrow">Fees (INR only)</p>
             <h2 id="course-fees-title">Course fees</h2>
             <p className="academy-lead">
-              {COHORT_FORMAT.duration}. {COHORT_FORMAT.batches}. {COHORT_FORMAT.batchSize}. {COHORT_FORMAT.installments}
+              {counsellorDuration ? COUNSELLOR_DURATION : COHORT_FORMAT.duration}. {COHORT_FORMAT.batches}. {COHORT_FORMAT.batchSize}. {COHORT_FORMAT.installments}
             </p>
           </div>
           <div className="academy-price-grid">
@@ -186,7 +191,7 @@ export default async function CoursePage({ params }) {
           </div>
           <p>{REFUND_POLICY}</p>
           <p>{FYP_CONTACT_NOTE}</p>
-          <p>NexCraft Academy does not guarantee placement. Exam-prep tracks do not award CFA, FRM, CPA, or CMA.</p>
+          <p>NexCraft Academy does not guarantee placement.{showExamPrepNote ? "" : ` ${EXAM_PREP_NOTE}`}</p>
         </section>
       )}
 
