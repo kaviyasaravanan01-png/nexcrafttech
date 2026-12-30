@@ -60,14 +60,14 @@ export default async function CoursePage({ params }) {
   const url = `${SITE_URL}/training/${course.slug}`;
   const pricing = getCoursePricing(course.slug);
   const counsellorDuration = usesCounsellorDuration(course);
-  const showExamPrepNote = isExamPrepCourse(course.slug) || counsellorDuration;
+  const showExamPrepNote = isExamPrepCourse(course.slug);
   const howLabsWork = getHowLabsWork(course.slug);
   const pathCards = course.pathCards || LEARNING_PATHS.filter((path) => course.learningPaths.includes(path.id)).map((path) => ({
     ...path,
     name: path.id === "certification" ? "Certification" : path.id === "diploma" ? "Diploma + 2M Internship" : "Master Track + 6M On-Job Project",
     duration: counsellorDuration
       ? COUNSELLOR_DURATION
-      : path.id === "certification" ? "Up to 3–4 Months" : path.id === "diploma" ? "6 Months" : "10 Months",
+      : path.id === "certification" ? "Up to 3–4 Months" : path.id === "diploma" ? "Up to 6 Months" : "Up to 10 Months",
   }));
   const projectGridClass = course.projects.length >= 6 ? "academy-project-grid is-six" : course.projects.length === 4 ? "academy-project-grid is-four" : "academy-project-grid";
 
@@ -192,7 +192,7 @@ export default async function CoursePage({ params }) {
           </div>
           <p>{REFUND_POLICY}</p>
           <p>{FYP_CONTACT_NOTE}</p>
-          <p>NexCraft Academy does not guarantee placement.{showExamPrepNote ? "" : ` ${EXAM_PREP_NOTE}`}</p>
+          <p>NexCraft Academy does not guarantee placement.</p>
         </section>
       )}
 

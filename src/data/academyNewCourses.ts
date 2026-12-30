@@ -13,7 +13,7 @@ const pathCards = [
   {
     id: "certification" as const,
     name: "Certification",
-    duration: "4 Months",
+    duration: "Up to 3–4 Months",
     popular: false,
     outcome: "Portfolio + 2 Capstones",
     points: ["Core modules and guided labs", "Two reviewed capstones", "NexCraft Academy credential", "Mentor-reviewed portfolio pack"],
@@ -21,7 +21,7 @@ const pathCards = [
   {
     id: "diploma" as const,
     name: "Diploma + Internship",
-    duration: "6 Months",
+    duration: "Up to 6 Months",
     popular: true,
     outcome: "Live Internship + Mock Panels",
     points: ["Full curriculum", "2-month live internship block", "1:1 mock interviews", "Internship log with mentor feedback"],
@@ -29,7 +29,7 @@ const pathCards = [
   {
     id: "advanced" as const,
     name: "Career Track",
-    duration: "10 Months",
+    duration: "Up to 10 Months",
     popular: false,
     outcome: "Production-style project + placement mentorship",
     points: ["Deeper specialisation", "Longer applied project block", "Dedicated placement mentorship", "Support through first interviews"],
@@ -41,7 +41,7 @@ function sharedFaqs(title: string, build: string): Course["faqs"] {
     {
       category: "General",
       q: `Who is the ${title} programme for?`,
-      a: `${title} is a NexCraft Academy track for graduates, career switchers, and working professionals who can practise every week. A counsellor call confirms whether the 4, 6, or 10 month path matches your background and timetable. Prior specialist experience helps, but the opening modules start from the tools you will actually use.`,
+      a: `${title} is a NexCraft Academy track for graduates, career switchers, and working professionals who can practise every week. A counsellor call confirms whether the Up to 3–4, Up to 6, or Up to 10 month path matches your background and timetable. Prior specialist experience helps, but the opening modules start from the tools you will actually use.`,
     },
     {
       category: "General",

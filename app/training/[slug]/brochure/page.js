@@ -24,7 +24,9 @@ export async function generateMetadata({ params }) {
   const course = getCourse(slug);
   if (!course) return { title: "Brochure not found", robots: { index: false, follow: true } };
   const title = `${course.title} Brochure`;
-  const description = `${course.title} brochure from NexCraft Academy. Labs, mentor review, and capstones. Exam-prep tracks do not award CFA, FRM, CPA, or CMA.`;
+  const description = isExamPrepCourse(course.slug)
+    ? `${course.title} brochure from NexCraft Academy. Labs, mentor review, and capstones. Exam-prep tracks do not award CFA, FRM, CPA, or CMA.`
+    : `${course.title} brochure from NexCraft Academy. Labs, mentor review, and capstones.`;
   return {
     title,
     description,
@@ -51,7 +53,7 @@ function pathCardsFor(course) {
     name: path.id === "certification" ? "Certification" : path.id === "diploma" ? "Diploma + Internship" : "Career Track",
     duration: counsellorDuration
       ? COUNSELLOR_DURATION
-      : path.id === "certification" ? "4 Months" : path.id === "diploma" ? "6 Months" : "10 Months",
+      : path.id === "certification" ? "Up to 3–4 Months" : path.id === "diploma" ? "Up to 6 Months" : "Up to 10 Months",
   }));
 }
 

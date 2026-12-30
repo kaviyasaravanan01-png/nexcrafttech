@@ -573,7 +573,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "technology-ai",
     "title": "Generative AI and Agentic AI Development",
     "summary": "Design copilots, retrieval pipelines, and tool-using agents that stay grounded in real documents.",
-    "outcome": "Ship a RAG assistant and a multi-step agent with evaluation notes.",
+    "outcome": "Build a RAG-based chatbot, a basic autonomous agent, and a capstone generative AI application.",
     "tools": [
       "Python",
       "a framework such as LangChain",
@@ -727,7 +727,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "technology-ai",
     "title": "Cyber Security and Ethical Hacking",
     "summary": "Learn defensive security, ethical testing habits, and incident notes for entry-level security roles.",
-    "outcome": "Complete an application review and a hardening checklist with mentor feedback.",
+    "outcome": "Produce a network scan report, a web application vulnerability review, and an incident-response note.",
     "tools": [
       "Linux",
       "Nmap",
@@ -892,7 +892,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "technology-ai",
     "title": "Cloud Computing and DevOps",
     "summary": "Deploy and operate applications with Linux, containers, CI, and cloud basics.",
-    "outcome": "Ship a containerised app with a simple pipeline and runbook.",
+    "outcome": "Deploy a Dockerized application, build a CI/CD pipeline, and ship a cloud-hosted capstone project.",
     "tools": [
       "AWS/Azure/GCP (your own free-tier account)",
       "Docker",
@@ -1058,7 +1058,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "technology-ai",
     "title": "Java and JavaScript Full Stack Development",
     "summary": "Build browser apps and Java services with shared data models, auth, and deployment habits.",
-    "outcome": "Deliver a full-stack product slice with a Java API and a JavaScript UI.",
+    "outcome": "Build a REST API with Spring Boot, a CRUD app with a React frontend, and a full-stack capstone application.",
     "tools": [
       "IntelliJ IDEA / Eclipse",
       "Spring Boot",
@@ -1241,7 +1241,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "technology-ai",
     "title": "Big Data, AWS and Hadoop",
     "summary": "Move from warehouse basics to distributed storage, Spark jobs, and AWS data services.",
-    "outcome": "Build a batch pipeline that lands, transforms, and queries a large sample dataset.",
+    "outcome": "Complete an HDFS/Spark processing task, build an AWS-based data pipeline, and deliver a capstone data analysis.",
     "tools": [
       "Hadoop",
       "Spark",
@@ -1393,7 +1393,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "technology-ai",
     "title": "Full Stack Web Development",
     "summary": "Ship React and Next.js apps with APIs, auth, and a database.",
-    "outcome": "Deploy a product slice with frontend, API, and data layers.",
+    "outcome": "Build an e-commerce frontend, a REST API backend with auth, and a full-stack capstone app deployed live.",
     "tools": [
       "VS Code",
       "Git & GitHub",
@@ -1572,7 +1572,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "management",
     "title": "Business Management and Analytics",
     "summary": "Use management frameworks and analytics to turn operating data into decisions.",
-    "outcome": "Present a business case with KPIs, a dashboard, and a recommended action.",
+    "outcome": "Build a sales performance dashboard, a business problem case study, and a capstone recommendation report.",
     "tools": [
       "Excel",
       "SQL",
@@ -1718,7 +1718,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "management",
     "title": "Digital Marketing and Artificial Intelligence",
     "summary": "Plan campaigns, read performance data, and use AI tools with review habits.",
-    "outcome": "Launch a sample campaign plan with tracking, creative tests, and an AI-assisted content workflow.",
+    "outcome": "Deliver an SEO audit, a social media content calendar, and a capstone campaign plan.",
     "tools": [
       "Google Ads",
       "Meta Ads Manager",
@@ -1874,7 +1874,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "management",
     "title": "Business Analytics and Artificial Intelligence",
     "summary": "Use SQL, dashboards, and AI assists to support operating decisions.",
-    "outcome": "Deliver an ops dashboard and an insight brief a manager can use.",
+    "outcome": "Complete a sales/retention case study, build a dashboard, and deliver a capstone analytics report.",
     "tools": [
       "Excel",
       "SQL",
@@ -2016,7 +2016,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "management",
     "title": "Marketing Analytics and AI",
     "summary": "Measure campaigns, attribution, and customer response with analytics and AI assists.",
-    "outcome": "Build a marketing performance dashboard and a test readout.",
+    "outcome": "Produce a campaign performance report, a customer segmentation exercise, and a capstone analysis.",
     "tools": [
       "Google Analytics",
       "Excel",
@@ -2159,7 +2159,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "management",
     "title": "Sports Management and Analytics",
     "summary": "Combine sports operations, fan engagement, and performance data for club and event roles.",
-    "outcome": "Present a match or event analytics pack with an operations recommendation.",
+    "outcome": "Deliver a sponsorship proposal, an event plan, and a capstone sports case study.",
     "tools": [
       "Excel",
       "Power BI"
@@ -2286,7 +2286,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "management",
     "title": "Product Management and Analytics",
     "summary": "Frame product problems, read metrics, and write clear delivery plans.",
-    "outcome": "Ship a product brief with metrics, stories, and a launch checklist.",
+    "outcome": "Write a product requirements doc, build a metrics dashboard, and deliver a capstone product roadmap.",
     "tools": [
       "Excel",
       "SQL",
@@ -2550,7 +2550,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "finance",
     "title": "Investment Banking and Financial Analytics",
     "summary": "Learn deal support, valuation, and financial analysis used in banking and corporate finance teams.",
-    "outcome": "Build a valuation pack with statements, comps, and a short investment note.",
+    "outcome": "Build a 3-statement model, complete a DCF valuation, and deliver a capstone company analysis.",
     "tools": [
       "Excel",
       "financial databases (public filings/annual reports)"
@@ -2688,7 +2688,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "finance",
     "title": "Equity Research and Valuation Analytics",
     "summary": "Read companies, build forecasts, and write research notes with a clear recommendation.",
-    "outcome": "Publish a sample equity note with model, thesis, and risks.",
+    "outcome": "Produce a comparable company analysis, a DCF model, and a capstone equity research report.",
     "tools": [
       "Excel",
       "public company filings"
@@ -2824,7 +2824,7 @@ export const COURSES: Course[] = [
     "schoolSlug": "finance",
     "title": "Financial Modeling and Business Analytics",
     "summary": "Build decision models that connect operating drivers to cash, valuation, and scenarios.",
-    "outcome": "Deliver a driver-based model and a management dashboard.",
+    "outcome": "Build a 3-statement model, complete a sensitivity analysis, and deliver a capstone financial model.",
     "tools": [
       "Excel",
       "Power BI"
@@ -3076,6 +3076,10 @@ export const COURSES: Course[] = [
       {
         "q": "Do you guarantee placement?",
         "a": "No. Career support includes resume review, mock interviews, portfolio feedback, and referrals. Hiring decisions stay with employers."
+      },
+      {
+        "q": "What will I build in Chartered Financial Analyst (CFA) Preparation?",
+        "a": "Capstone work includes an Ethics Case File applying professional standards to realistic workplace situations, an Equity Valuation Lab valuing a sample issuer with two methods, and a Mock Review Plan turning weak topics into a weekly study schedule."
       },
       {
         "q": "Does NexCraft Academy issue the official credential?",
@@ -3488,7 +3492,7 @@ export const COURSES: Course[] = [
     "slug": "integrated-2d-3d-animation-and-vfx",
     "schoolSlug": "animation-design",
     "title": "Integrated 2D 3D Animation and VFX",
-    "summary": "Move from drawing and timing to 3D animation, compositing, and a showreel.",
+    "summary": "Build 2D animated shorts, model and rig 3D characters, and produce an integrated capstone animated sequence.",
     "outcome": "Deliver a short integrated sequence with 2D, 3D, and VFX shots.",
     "tools": [
       "Blender",
@@ -6046,6 +6050,18 @@ export const COURSES: Course[] = [
     "tools": [],
     "modules": [],
     "projects": [],
+    "keyHighlights": [
+      { "icon": "Users", "title": "Needs assessment first", "description": "NexCraft works with your team to agree the module plan before training begins." },
+      { "icon": "MonitorPlay", "title": "Live delivery", "description": "Sessions run online or at our Chennai centre, weekday or weekend." },
+      { "icon": "MessageCircle", "title": "Mentor-led sessions", "description": "A practitioner leads each session and answers questions in real time." },
+      { "icon": "ClipboardCheck", "title": "Feedback review", "description": "A structured review closes the engagement and confirms learning outcomes." },
+      { "icon": "Award", "title": "Verified credential", "description": "Issued on request after the training is delivered and reviewed." }
+    ],
+    "pathCards": [
+      { "id": "certification", "name": "Module Block", "duration": "Duration confirmed with your counsellor", "popular": false, "outcome": "Tailored to your team", "points": ["Needs assessment and module plan", "Live sessions with a practitioner", "Feedback review at close", "Credential on request"] },
+      { "id": "diploma", "name": "Extended Programme", "duration": "Duration confirmed with your counsellor", "popular": true, "outcome": "Deeper skills for your team", "points": ["Multiple module blocks", "Ongoing mentor support", "Progress checks between blocks", "Credential on request"] },
+      { "id": "advanced", "name": "Full Partnership", "duration": "Duration confirmed with your counsellor", "popular": false, "outcome": "Long-term team capability", "points": ["Scheduled across quarters", "Dedicated practitioner", "Leadership and team tracks", "Credential on request"] }
+    ],
     "careerRoles": [
       "L&D Partner",
       "Team Lead",
