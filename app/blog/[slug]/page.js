@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import BlogPostClient from "./BlogPostClient";
 
 export const revalidate = 3600; // ISR: revalidate every hour
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return getAllBlogSlugs().map((slug) => ({ slug }));
@@ -11,7 +12,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = getBlogBySlug(slug);
-  if (!post) return { title: "Post Not Found" };
+  if (!post) notFound();
   const keywords = post.keywords
     ? post.keywords.split(",").map((k) => k.trim())
     : undefined;

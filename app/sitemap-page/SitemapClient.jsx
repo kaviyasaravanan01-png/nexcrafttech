@@ -106,8 +106,6 @@ const sitemapData = [
     ),
     links: [
       { label: "Product Page", href: "/products/whatsappcrm" },
-      { label: "Login / Get Started", href: "/whatsapp-crm/login" },
-      { label: "Register Free", href: "/whatsapp-crm/register" },
       { label: "Documentation", href: "/whatsapp-crm/docs" },
       { label: "Help & Support", href: "/whatsapp-crm/support" },
     ],

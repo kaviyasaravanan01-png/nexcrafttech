@@ -10,6 +10,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: "/whatsapp-crm", destination: "/whatsapp-crm/login", permanent: false },
       { source: "/about", destination: "/#about", permanent: true },
       { source: "/services", destination: "/#services", permanent: true },
       { source: "/contact", destination: "/#contact", permanent: true },

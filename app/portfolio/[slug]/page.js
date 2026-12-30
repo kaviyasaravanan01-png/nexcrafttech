@@ -2,6 +2,8 @@ import { getPortfolioBySlug, getAllPortfolioSlugs } from "@/lib/portfolioData";
 import { notFound } from "next/navigation";
 import PortfolioDetailClient from "./PortfolioDetailClient";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getAllPortfolioSlugs().map((slug) => ({ slug }));
 }
@@ -9,7 +11,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const project = getPortfolioBySlug(slug);
-  if (!project) return { title: "Project Not Found" };
+  if (!project) notFound();
   return {
     title: `${project.title} — Portfolio`,
     description: `${project.tagline} Built with ${project.tags?.join(", ") || "modern technologies"}.`,
