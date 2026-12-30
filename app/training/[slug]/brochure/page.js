@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import BrochureToolbar from "@/components/training/BrochureToolbar";
 import { LEARNING_PATHS, getAllCourseSlugs, getCourse, getSchool } from "@/src/data/academyCatalog";
 import { COUNSELLOR_DURATION, EXAM_PREP_NOTE, HOW_LABS_WORK_TITLE, getHowLabsWork, isExamPrepCourse, resolveCourseLanding, usesCounsellorDuration } from "@/src/data/academyCourseLanding";
+import { brochureMetaDescription } from "@/lib/brochureSeo";
 import {
   ACADEMY_CONTACT_ADDRESS,
   ACADEMY_CONTACT_EMAIL,
@@ -24,9 +25,13 @@ export async function generateMetadata({ params }) {
   const course = getCourse(slug);
   if (!course) return { title: "Brochure not found", robots: { index: false, follow: true } };
   const title = `${course.title} Brochure`;
-  const description = isExamPrepCourse(course.slug)
-    ? `${course.title} brochure from NexCraft Academy. Labs, mentor review, and capstones. Exam-prep tracks do not award CFA, FRM, CPA, or CMA.`
-    : `${course.title} brochure from NexCraft Academy. Labs, mentor review, and capstones.`;
+  const landing = resolveCourseLanding(course);
+  const description = brochureMetaDescription({
+    title: course.title,
+    duration: landing.duration,
+    projectTitle: landing.projects[0]?.title,
+    examPrep: isExamPrepCourse(course.slug),
+  });
   return {
     title,
     description,

@@ -2,6 +2,7 @@ import Link from "next/link";
 import AcademyBreadcrumb from "@/components/training/AcademyBreadcrumb";
 import AcademyImage from "@/components/training/AcademyImage";
 import { ACADEMY_ADDRESS, ACADEMY_EMAIL, ACADEMY_PHONE, ACADEMY_PHONE_TEL, SCHOOLS, getCoursesForSchool } from "@/src/data/academyCatalog";
+import { academySchoolAlt } from "@/src/data/academyImageAlts";
 import { pageSocial } from "@/lib/seo";
 
 export function generateMetadata() {
@@ -41,7 +42,7 @@ export default function SchoolsIndexPage() {
               <article key={school.slug} className="academy-course-card">
                 <Link href={`/training/schools/${school.slug}`} className="academy-course-link">
                   <div className="academy-course-thumb">
-                    <AcademyImage src={school.heroImage} alt={`${school.fullName} programmes`} />
+                    <AcademyImage src={school.heroImage} alt={academySchoolAlt(school)} />
                     <span>{courses.length} programmes</span>
                   </div>
                   <div className="academy-course-body">

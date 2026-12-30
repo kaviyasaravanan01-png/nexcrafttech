@@ -6,6 +6,7 @@ import AcademyImage from "@/components/training/AcademyImage";
 import AcademyJsonLd from "@/components/training/AcademyJsonLd";
 import { ACADEMY_ADDRESS, ACADEMY_EMAIL, ACADEMY_MODES, ACADEMY_PHONE, ACADEMY_PHONE_TEL, getAllSchoolSlugs, getCoursesForSchool, getSchool } from "@/src/data/academyCatalog";
 import { pageSocial, SITE_URL } from "@/lib/seo";
+import { academyCourseCardAlt, academySchoolAlt } from "@/src/data/academyImageAlts";
 
 export function generateStaticParams() {
   return getAllSchoolSlugs().map((schoolSlug) => ({ schoolSlug }));
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }) {
       description: school.summary,
       path: `/training/schools/${school.slug}`,
       image: school.heroImage,
-      imageAlt: `${school.fullName} programmes`,
+      imageAlt: academySchoolAlt(school),
     }),
   };
 }
@@ -66,7 +67,7 @@ export default async function SchoolPage({ params }) {
           </div>
         </div>
         <div className="academy-course-hero-media">
-          <AcademyImage src={school.heroImage} alt={`${school.fullName} learning visual`} eager />
+          <AcademyImage src={school.heroImage} alt={academySchoolAlt(school)} eager />
         </div>
       </section>
 
@@ -80,7 +81,7 @@ export default async function SchoolPage({ params }) {
             <article key={course.slug} className="academy-course-card">
               <Link href={`/training/${course.slug}`} className="academy-course-link">
                 <div className="academy-course-thumb">
-                  <AcademyImage src={course.heroImage} alt={`${course.title} course visual`} />
+                  <AcademyImage src={course.heroImage} alt={academyCourseCardAlt(course)} />
                 </div>
                 <div className="academy-course-body">
                   <h3>{course.title}</h3>

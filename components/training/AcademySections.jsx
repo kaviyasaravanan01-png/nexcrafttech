@@ -1,5 +1,6 @@
 import AcademyImage from "@/components/training/AcademyImage";
 import { HUB_CAPSTONES, LEARNING_PATHS } from "@/src/data/academyCatalog";
+import { academyHubProjectAlt } from "@/src/data/academyImageAlts";
 import { getConsentedMentors, getConsentedStudentStories } from "@/src/data/academyPeople";
 import { resolveAcademyPhoto } from "@/src/data/academyPeoplePhotos";
 import {
@@ -52,7 +53,7 @@ export function AcademyProjects() {
         {HUB_CAPSTONES.map((project) => (
           <article key={project.title} className="academy-project-card">
             <div className="academy-course-thumb">
-              <AcademyImage src={project.image} alt={`${project.title} project visual`} />
+              <AcademyImage src={project.image} alt={academyHubProjectAlt(project)} />
             </div>
             <div className="academy-course-body">
               <h3>{project.title}</h3>

@@ -26,6 +26,9 @@ import {
   getCoursePricing,
 } from "@/src/data/printBrochureDraft";
 import { courseModeValue, faqJsonLd, pageSocial, SITE_URL } from "@/lib/seo";
+import { ACADEMY_TITLE_OVERRIDES, ACADEMY_TO_COURSES } from "@/lib/courseAcademyLinks";
+import { academyCourseHeroAlt, academyProjectAlt } from "@/src/data/academyImageAlts";
+import { AcademyToCoursesNote } from "@/components/training/AcademyCrossLink";
 
 export function generateStaticParams() {
   return getAllCourseSlugs().map((slug) => ({ slug }));
@@ -39,14 +42,14 @@ export async function generateMetadata({ params }) {
   const description = courseMetaDescription(course);
   const landing = resolveCourseLanding(course);
   return {
-    title: `${course.title} Course`,
+    title: ACADEMY_TITLE_OVERRIDES[course.slug] || `${course.title} Course`,
     description,
     ...pageSocial({
       title: `${course.title} | ${school?.fullName || "NexCraft Academy"}`,
       description,
       path: `/training/${course.slug}`,
       image: landing.heroImage || course.heroImage,
-      imageAlt: `${course.title} course visual`,
+      imageAlt: academyCourseHeroAlt({ ...course, heroImage: landing.heroImage || course.heroImage }),
     }),
   };
 }
@@ -104,9 +107,10 @@ export default async function CoursePage({ params }) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Training", item: `${SITE_URL}/training` },
-          { "@type": "ListItem", position: 2, name: school?.name || "School", item: `${SITE_URL}/training/schools/${course.schoolSlug}` },
-          { "@type": "ListItem", position: 3, name: course.title, item: url },
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Training", item: `${SITE_URL}/training` },
+          { "@type": "ListItem", position: 3, name: school?.name || "School", item: `${SITE_URL}/training/schools/${course.schoolSlug}` },
+          { "@type": "ListItem", position: 4, name: course.title, item: url },
         ],
       },
       ...(course.faqs?.length ? [faqJsonLd(course.faqs)] : []),
@@ -118,11 +122,13 @@ export default async function CoursePage({ params }) {
       <AcademyJsonLd data={jsonLd} />
       <AcademyBreadcrumb
         items={[
+          { label: "Home", href: "/" },
           { label: "Training", href: "/training" },
           { label: school?.name || "School", href: `/training/schools/${course.schoolSlug}` },
           { label: course.title },
         ]}
       />
+      <AcademyToCoursesNote courses={ACADEMY_TO_COURSES[course.slug]} />
 
       <section className="academy-course-hero academy-course-hero-rich">
         <div>
@@ -154,7 +160,7 @@ export default async function CoursePage({ params }) {
         </div>
         <div className="academy-course-hero-side">
           <div className="academy-course-hero-media">
-            <AcademyImage src={course.heroImage} alt={`${course.title} learning visual`} eager />
+            <AcademyImage src={course.heroImage} alt={academyCourseHeroAlt(course)} eager />
           </div>
           <AcademyQuickEnquiry courseTitle={course.title} />
         </div>
@@ -355,7 +361,7 @@ export default async function CoursePage({ params }) {
           {course.projects.map((project) => (
             <article key={project.title} className="academy-project-card">
               <div className="academy-course-thumb academy-project-thumb">
-                <AcademyImage src={project.image} alt={`${project.title} project visual`} />
+                <AcademyImage src={project.image} alt={academyProjectAlt(project)} />
                 {project.industry && <span>{project.industry}</span>}
               </div>
               <div className="academy-course-body">

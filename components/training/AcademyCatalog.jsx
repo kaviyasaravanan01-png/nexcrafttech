@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Clock3, MonitorPlay } from "lucide-react";
 import AcademyImage from "@/components/training/AcademyImage";
 import { COURSES, SCHOOLS, getCoursesForSchool, getSchool } from "@/src/data/academyCatalog";
+import { academyCourseCardAlt } from "@/src/data/academyImageAlts";
 
 const TAB_LABELS = {
   all: "All",
@@ -75,7 +76,7 @@ export default function AcademyCatalog() {
             <article key={course.slug} className="academy-course-card">
               <Link href={`/training/${course.slug}`} className="academy-course-link">
                 <div className="academy-course-thumb">
-                  <AcademyImage src={course.heroImage} alt={`${course.title} course visual`} />
+                  <AcademyImage src={course.heroImage} alt={academyCourseCardAlt(course)} />
                   <span>{courseSchool?.name}</span>
                 </div>
                 <div className="academy-course-body">

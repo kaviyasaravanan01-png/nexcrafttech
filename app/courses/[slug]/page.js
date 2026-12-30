@@ -12,6 +12,8 @@ import {
   getRelatedCourses,
 } from "@/lib/coursesData";
 import { CATEGORIES, CONTACT, DELIVERY, SITE_URL, whatsappLink } from "@/lib/trainingConfig";
+import { COURSE_TO_ACADEMY } from "@/lib/courseAcademyLinks";
+import { CoursesToAcademyNote } from "@/components/training/AcademyCrossLink";
 
 export function generateStaticParams() {
   return getAllCourseSlugs().map((slug) => ({ slug }));
@@ -174,6 +176,7 @@ export default async function CourseDetailPage({ params }) {
               {category && <span className="tc-chip" style={{ marginBottom: "1rem" }}>{category.label}</span>}
               <h1 className="tc-h1" style={{ marginTop: "0.9rem" }}>{course.title} Course in Chennai</h1>
               <p className="tc-lead" style={{ marginTop: "0.9rem" }}>{course.tagline}</p>
+              <CoursesToAcademyNote academy={COURSE_TO_ACADEMY[course.slug]} />
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: "1.25rem" }}>
                 <span className="tc-chip tc-chip-plain">{DELIVERY.duration}</span>
                 <span className="tc-chip tc-chip-plain">{course.level}</span>
