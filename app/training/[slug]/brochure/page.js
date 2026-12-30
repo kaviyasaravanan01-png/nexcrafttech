@@ -53,7 +53,7 @@ function pathCardsFor(course) {
     name: path.id === "certification" ? "Certification" : path.id === "diploma" ? "Diploma + Internship" : "Career Track",
     duration: counsellorDuration
       ? COUNSELLOR_DURATION
-      : path.id === "certification" ? "Up to 3–4 Months" : path.id === "diploma" ? "Up to 6 Months" : "Up to 10 Months",
+      : path.id === "certification" ? "Up to 3–4 Months" : COUNSELLOR_DURATION,
   }));
 }
 

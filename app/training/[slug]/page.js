@@ -67,7 +67,7 @@ export default async function CoursePage({ params }) {
     name: path.id === "certification" ? "Certification" : path.id === "diploma" ? "Diploma + 2M Internship" : "Master Track + 6M On-Job Project",
     duration: counsellorDuration
       ? COUNSELLOR_DURATION
-      : path.id === "certification" ? "Up to 3–4 Months" : path.id === "diploma" ? "Up to 6 Months" : "Up to 10 Months",
+      : path.id === "certification" ? "Up to 3–4 Months" : COUNSELLOR_DURATION,
   }));
   const projectGridClass = course.projects.length >= 6 ? "academy-project-grid is-six" : course.projects.length === 4 ? "academy-project-grid is-four" : "academy-project-grid";
 
