@@ -6105,7 +6105,7 @@ export const HUB_CAPSTONES: CapstoneProject[] = [
       "FastAPI"
     ],
     "outcome": "Answers questions with cited passages.",
-    "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80"
+    "image": "/training/site/project-rag-copilot.jpg"
   },
   {
     "title": "E-Commerce Demand Forecasting Dashboard",
@@ -6116,7 +6116,7 @@ export const HUB_CAPSTONES: CapstoneProject[] = [
       "Power BI"
     ],
     "outcome": "Shows weekly demand, stock risk, and a reorder recommendation.",
-    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
+    "image": "/training/site/project-demand-dashboard.jpg"
   },
   {
     "title": "Commercial BIM Structural Model",
@@ -6126,7 +6126,7 @@ export const HUB_CAPSTONES: CapstoneProject[] = [
       "Navisworks"
     ],
     "outcome": "A coordinated model and documentation set.",
-    "image": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80"
+    "image": "/training/site/project-bim-model.jpg"
   }
 ];
 

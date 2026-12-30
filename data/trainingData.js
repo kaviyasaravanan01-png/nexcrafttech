@@ -33,9 +33,9 @@ export const ACADEMY_HERO = {
   title: "Job-ready training across technology, business, design, and media",
   lead: "NexCraft Academy runs school-based programmes with practical labs, mentor reviews, and capstone projects. Weekday and weekend batches, online or at our Chennai centre.",
   photos: [
-    { src: img("photo-1522202176988-66273c2fd55f", 900), alt: "Learners collaborating around laptops" },
-    { src: img("photo-1524178232363-1fb2b075b655", 800), alt: "Classroom workshop with students and a mentor" },
-    { src: img("photo-1531482615713-2afd69097998", 800), alt: "Students working through a coding exercise together" },
+    { src: "/training/site/hero-1.jpg", alt: "Learners collaborating around laptops" },
+    { src: "/training/site/hero-2.jpg", alt: "Classroom workshop with students and a mentor" },
+    { src: "/training/site/mentor-review.jpg", alt: "Students working through a coding exercise together" },
   ],
   trustCard: "Practical labs · Mentor review",
 };
