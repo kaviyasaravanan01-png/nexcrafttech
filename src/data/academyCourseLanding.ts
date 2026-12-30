@@ -24,6 +24,7 @@ import {
   formatInr,
   getCoursePricing,
 } from "./academyPricing";
+import { PRIORITY_COURSE_SEO } from "@/lib/courseAcademyLinks";
 
 const img = (id: string, w = 1200) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -877,6 +878,8 @@ export function resolveCourseLanding(course: Course): Course {
 }
 
 export function courseMetaDescription(course: Course): string {
+  const priority = PRIORITY_COURSE_SEO[course.slug as keyof typeof PRIORITY_COURSE_SEO];
+  if (priority?.description) return priority.description;
   const landing = resolveCourseLanding(course);
   const lead = landing.heroDescription?.[0] || `${course.summary} ${course.outcome}`;
   return `${course.title} course at NexCraft Academy, ${landing.duration}. ${lead}`;

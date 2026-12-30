@@ -26,7 +26,7 @@ import {
   getCoursePricing,
 } from "@/src/data/printBrochureDraft";
 import { courseModeValue, faqJsonLd, pageSocial, SITE_URL } from "@/lib/seo";
-import { ACADEMY_TITLE_OVERRIDES, ACADEMY_TO_COURSES } from "@/lib/courseAcademyLinks";
+import { ACADEMY_TITLE_OVERRIDES, ACADEMY_TO_COURSES, PRIORITY_COURSE_SEO } from "@/lib/courseAcademyLinks";
 import { academyCourseHeroAlt, academyProjectAlt } from "@/src/data/academyImageAlts";
 import { AcademyToCoursesNote } from "@/components/training/AcademyCrossLink";
 
@@ -41,8 +41,11 @@ export async function generateMetadata({ params }) {
   const school = getSchool(course.schoolSlug);
   const description = courseMetaDescription(course);
   const landing = resolveCourseLanding(course);
+  const prioritySeo = PRIORITY_COURSE_SEO[course.slug];
   return {
-    title: ACADEMY_TITLE_OVERRIDES[course.slug] || `${course.title} Course`,
+    title: prioritySeo?.title
+      ? { absolute: prioritySeo.title }
+      : ACADEMY_TITLE_OVERRIDES[course.slug] || `${course.title} Course`,
     description,
     ...pageSocial({
       title: `${course.title} | ${school?.fullName || "NexCraft Academy"}`,
@@ -65,6 +68,10 @@ export default async function CoursePage({ params }) {
   const counsellorDuration = usesCounsellorDuration(course);
   const showExamPrepNote = isExamPrepCourse(course.slug);
   const howLabsWork = getHowLabsWork(course.slug);
+  const prioritySeo = PRIORITY_COURSE_SEO[course.slug];
+  const heroDescription = prioritySeo?.opening
+    ? [prioritySeo.opening, ...(course.heroDescription || [])]
+    : course.heroDescription || [];
   const pathCards = course.pathCards || LEARNING_PATHS.filter((path) => course.learningPaths.includes(path.id)).map((path) => ({
     ...path,
     name: path.id === "certification" ? "Certification" : path.id === "diploma" ? "Diploma + 2M Internship" : "Master Track + 6M On-Job Project",
@@ -133,7 +140,7 @@ export default async function CoursePage({ params }) {
       <section className="academy-course-hero academy-course-hero-rich">
         <div>
           <p className="academy-eyebrow">{school?.fullName}</p>
-          <h1>{course.title}</h1>
+          <h1>{prioritySeo?.h1 || course.title}</h1>
           {course.tagline && <p className="academy-course-tagline">{course.tagline}</p>}
           <div className="academy-pills">
             {(course.heroBadges || []).map((badge) => (
@@ -142,7 +149,7 @@ export default async function CoursePage({ params }) {
           </div>
           {showExamPrepNote && <p className="academy-draft-note">{EXAM_PREP_NOTE}</p>}
           <div className="academy-course-copy">
-            {(course.heroDescription || []).map((paragraph) => (
+            {heroDescription.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
