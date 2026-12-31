@@ -10,6 +10,7 @@ export type AcademyMentor = {
   background: string;
   quote: string;
   photo: string;
+  photoPosition?: string;
   consent: boolean;
 };
 
@@ -19,6 +20,7 @@ export type AcademyStudentStory = {
   label: string;
   quote: string;
   photo: string;
+  photoPosition?: string;
   consent: boolean;
 };
 
@@ -29,7 +31,8 @@ export const ACADEMY_MENTORS: AcademyMentor[] = [
     years: "15 years",
     background: "Full Stack Development",
     quote: "",
-    photo: "/training/people/mani-arunachalam.jpg",
+    photo: "/images/tutors/Manikandan Arunachalam.jpeg",
+    photoPosition: "50% 50%",
     consent: true,
   },
   {
@@ -38,7 +41,8 @@ export const ACADEMY_MENTORS: AcademyMentor[] = [
     years: "8 years",
     background: "AI & Data Science/ML",
     quote: "",
-    photo: "/training/people/anand-elangovan.jpg",
+    photo: "/images/tutors/Anand Elangovan.jpeg",
+    photoPosition: "50% 50%",
     consent: true,
   },
   {
@@ -47,7 +51,8 @@ export const ACADEMY_MENTORS: AcademyMentor[] = [
     years: "13 years",
     background: "AI & Data Science/ML",
     quote: "",
-    photo: "/training/people/rajeshwari-sridhar.jpg",
+    photo: "/images/tutors/Rajeshwari Sridhar.jpeg",
+    photoPosition: "50% 12%",
     consent: true,
   },
   {
@@ -56,7 +61,8 @@ export const ACADEMY_MENTORS: AcademyMentor[] = [
     years: "10 years",
     background: "Backend & Software Testing",
     quote: "",
-    photo: "/training/people/kumaran-m.jpg",
+    photo: "/images/tutors/Kumaran M.jpeg",
+    photoPosition: "50% 50%",
     consent: true,
   },
   {
@@ -65,7 +71,8 @@ export const ACADEMY_MENTORS: AcademyMentor[] = [
     years: "8 years",
     background: "Software Testing",
     quote: "",
-    photo: "/training/people/thamaraiselvan-sampath.jpg",
+    photo: "/images/tutors/Thamaraiselvan Sampath.jpeg",
+    photoPosition: "50% 18%",
     consent: true,
   },
 ];
@@ -76,7 +83,8 @@ export const STUDENT_STORIES: AcademyStudentStory[] = [
     course: "Software Testing",
     label: "Recent graduate",
     quote: "I am happy to share that I have been selected as a Software Tester. Thanks to Nexcraft Technologies, MGR Nagar, KK Nagar, for the support and guidance. The training helped me improve my knowledge of Manual Testing, Automation Testing, Selenium, Java, and SQL. The practical sessions were very useful for interview preparation. Special thanks to Anand Sir and the placement team for their continuous support. I would definitely recommend Nexcraft Technologies to beginners looking to enter the IT field.",
-    photo: "/training/people/students/sirisha-yadav.jpg",
+    photo: "/images/studentphoto/Sirisha Yadav.jpg",
+    photoPosition: "50% 8%",
     consent: true,
   },
   {
@@ -84,7 +92,8 @@ export const STUDENT_STORIES: AcademyStudentStory[] = [
     course: "Java Full Stack",
     label: "Recent graduate",
     quote: "I completed my Java Full Stack course at Nexcraft Technologies, KK Nagar. The training was good, and I gained practical knowledge of Java, SQL, Spring Boot, and web development. The placement guidance was also helpful. Thank you to the entire team!",
-    photo: "/training/people/students/nandhini-m.jpg",
+    photo: "/images/studentphoto/Nandhini M.jpg",
+    photoPosition: "50% 10%",
     consent: true,
   },
   {
@@ -92,7 +101,8 @@ export const STUDENT_STORIES: AcademyStudentStory[] = [
     course: "Java Full Stack",
     label: "Recent graduate",
     quote: "I had a very good learning experience at Nexcraft Technologies, MGR Nagar, KK Nagar. The Java Full Stack sessions were clear and practical. The concepts were explained with real-time examples, and we got good hands-on practice. Jeyaragu Sir was very supportive and helped us understand difficult topics easily. The interview preparation and resume guidance were also useful. Overall, a good place to learn and improve technical skills.",
-    photo: "/training/people/students/raghavarshini-mv.jpg",
+    photo: "/images/studentphoto/Raghavarshini M V.jpg",
+    photoPosition: "42% 18%",
     consent: true,
   },
   {
@@ -100,7 +110,8 @@ export const STUDENT_STORIES: AcademyStudentStory[] = [
     course: "Java Full Stack",
     label: "Recent graduate",
     quote: "I recently completed Java Full Stack training at Nexcraft Technologies. The course covered Core Java, OOPS, Spring Boot, and SQL. I particularly liked the coding exercises and practical assignments. The training helped me build a strong foundation in Java development.",
-    photo: "/training/people/students/vijay-guru.jpg",
+    photo: "/images/studentphoto/Vijay Guru.jpg",
+    photoPosition: "50% 18%",
     consent: true,
   },
   {
@@ -108,7 +119,8 @@ export const STUDENT_STORIES: AcademyStudentStory[] = [
     course: "Java Full Stack",
     label: "Recent graduate",
     quote: "My experience at Nexcraft Technologies, MGR Nagar, KK Nagar, was really good. The classes were well structured, and I got the opportunity to practise coding regularly. The trainers were friendly and cleared our doubts whenever required. Rajeshwari Ma'am provided good guidance throughout the course. The placement team also helped with mock interviews and resume preparation. Thank you for the support!",
-    photo: "/training/people/students/logadharshini.jpg",
+    photo: "/images/studentphoto/Logadharshini.jpg",
+    photoPosition: "50% 20%",
     consent: true,
   },
   {
@@ -116,7 +128,8 @@ export const STUDENT_STORIES: AcademyStudentStory[] = [
     course: "Data Science with AI",
     label: "Recent graduate",
     quote: "I joined the Data Science with AI course at Nexcraft Technologies, KK Nagar. The course covers Python, SQL, Excel, Power BI, Machine Learning, and Generative AI. The practical sessions are informative and help me understand the concepts better. Special thanks to Kumaran Sir for his guidance and support. It has been a useful learning experience, and I look forward to applying these skills in real-world projects.",
-    photo: "/training/people/students/tamil-arasan.jpg",
+    photo: "/images/studentphoto/Tamil Arasan.jpg",
+    photoPosition: "50% 22%",
     consent: true,
   },
   {
@@ -124,7 +137,8 @@ export const STUDENT_STORIES: AcademyStudentStory[] = [
     course: "Python & Data Science",
     label: "Recent graduate",
     quote: "The training at Nexcraft Technologies is very useful. I am learning Python, SQL, Data Science, and AI concepts step by step. The explanations are clear, and the practical sessions help me understand the topics better. Overall, I am satisfied with the learning experience.",
-    photo: "/training/people/students/j-saravanan.jpg",
+    photo: "/images/studentphoto/J. Saravanan.jpg",
+    photoPosition: "50% 16%",
     consent: true,
   },
   {
@@ -132,7 +146,8 @@ export const STUDENT_STORIES: AcademyStudentStory[] = [
     course: "Data Science with AI",
     label: "Recent graduate",
     quote: "I joined the Data Science with AI course at Nexcraft Technologies, MGR Nagar, KK Nagar. The faculty members are friendly and supportive. They explain the tools with practical examples, which makes learning easier. I am happy with my decision to join Nexcraft Technologies. Thank you to the entire team for the guidance and encouragement!",
-    photo: "/training/people/students/tharshini-ramalingam.jpg",
+    photo: "/images/studentphoto/Tharshini Ramalingam.jpg",
+    photoPosition: "50% 18%",
     consent: true,
   },
 ];
