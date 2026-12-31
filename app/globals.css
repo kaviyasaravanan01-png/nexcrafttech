@@ -4028,8 +4028,13 @@ body.brochure-view .academy-page {
 .academy-pdf-row span { color: #c4c4cc; font-size: 13px; }
 .academy-get-grid .academy-highlight-card p { margin: 0; color: #c4c4cc; }
 .academy-matrix-filters { display: grid; gap: 10px; margin: 0 0 1rem; }
+.academy-matrix-search { max-width: 360px; }
+.academy-matrix-note { margin: 0 0 0.9rem; color: #c4c4cc; font-size: 14px; }
 .academy-matrix-wrap { overflow-x: auto; border: 1px solid rgba(212,175,106,0.28); background: #111113; }
-.academy-matrix { width: 100%; border-collapse: collapse; min-width: 860px; }
+.academy-matrix { width: 100%; border-collapse: collapse; min-width: 640px; }
+.academy-matrix-pager { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: flex-end; margin-top: 0.9rem; }
+.academy-matrix-pager p { margin: 0; color: #e4e4e7; font-size: 14px; }
+.academy-matrix-pager button:disabled { opacity: 0.45; cursor: not-allowed; }
 .academy-matrix th,
 .academy-matrix td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid rgba(212,175,106,0.18); color: #e4e4e7; font-size: 14px; }
 .academy-matrix th { color: #d4af6a; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -4047,5 +4052,6 @@ body.brochure-view .academy-page {
 .academy-gate-faq p { margin: 0; color: #c4c4cc; }
 @media (max-width: 700px) {
   .academy-gate-grid { grid-template-columns: 1fr; }
-  .academy-matrix { min-width: 720px; }
+  .academy-matrix { min-width: 560px; }
+  .academy-matrix-search { max-width: none; }
 }
