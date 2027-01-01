@@ -2952,10 +2952,9 @@ body {
 .academy-metrics span { color: #c4c4cc; font-size: 13px; }
 .academy-path-grid,
 .academy-project-grid,
-.academy-story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; grid-auto-rows: 1fr; align-items: stretch; }
-.academy-path-grid { grid-auto-rows: 1fr; }
-.academy-course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; grid-auto-rows: 1fr; align-items: stretch; }
-.academy-mentor-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.academy-story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.academy-course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.academy-mentor-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .academy-path-card,
 .academy-course-card,
 .academy-project-card,
@@ -3025,14 +3024,13 @@ body {
 .academy-mentor-card,
 .academy-story-card,
 .academy-certificate,
-.academy-support { padding: 1.15rem; }
+.academy-support { padding: 1rem; }
 .academy-path-card {
   display: flex;
   flex-direction: column;
-  height: 100%;
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
-.academy-path-card:not(.is-popular) { padding-top: 2.55rem; }
+.academy-path-card:not(.is-popular) { padding-top: 2.35rem; }
 .academy-path-card.is-popular { border-color: rgba(212,175,106,0.45); }
 .academy-popular {
   display: inline-flex;
@@ -3052,13 +3050,13 @@ body {
 .academy-mentor-card h3,
 .academy-certificate h3,
 .academy-support h3 { margin: 0 0 0.4rem; color: #fff; font-size: 1.05rem; }
-.academy-course-card h3 { min-height: 2.6em; }
+.academy-course-card h3 { min-height: 0; }
 .academy-path-duration { color: #e8c882; font-weight: 650; margin: 0 0 0.45rem; }
 .academy-path-outcome { margin: 0 0 0.75rem; color: #e8c882; font-weight: 600; }
 .academy-path-card ul,
 .academy-support ul,
 .academy-list { margin: 0; padding-left: 1.1rem; color: #c4c4cc; }
-.academy-path-card ul { margin-top: auto; padding-top: 0.45rem; }
+.academy-path-card ul { margin-top: 0.35rem; padding-top: 0; }
 .academy-path-card li,
 .academy-support li,
 .academy-list li { margin: 0.3rem 0; }
@@ -3066,9 +3064,7 @@ body {
 .academy-project-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   overflow: hidden;
-  height: 100%;
   transition: transform 0.2s, border-color 0.2s;
 }
 .academy-course-card {
@@ -3117,14 +3113,14 @@ body {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 0.95rem 1rem 1.05rem;
+  padding: 0.85rem 1rem 0.95rem;
 }
 .academy-course-body p {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 4.5em;
+  min-height: 0;
 }
 .academy-course-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 0.55rem; min-height: 28px; }
 .academy-course-meta span,
@@ -3227,10 +3223,11 @@ body {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
+  gap: 14px;
+  align-items: start;
 }
 .academy-stepper li {
-  padding: 1.2rem 1rem;
+  padding: 1rem 0.9rem;
   border-radius: 16px;
   border: 1px solid rgba(255,255,255,0.08);
   background: #111113;
@@ -3568,7 +3565,7 @@ body {
 .academy-advantage-grid,
 .academy-credential-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .academy-highlight-card,
-.academy-overview-card { padding: 1.1rem; }
+.academy-overview-card { padding: 0.95rem 1rem; }
 .academy-highlight-card h3,
 .academy-overview-card h3,
 .academy-faq-group h3,
@@ -3585,7 +3582,7 @@ body {
   border-radius: 10px;
   background: rgba(212,175,106,0.14);
   color: #e8c882;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.55rem;
 }
 .academy-dual-card {
   display: flex;
@@ -3688,7 +3685,7 @@ body {
   .academy-advantage-grid,
   .academy-credential-grid,
   .academy-enrol-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .academy-mentor-grid,
+  .academy-mentor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .academy-gallery,
   .academy-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .academy-stepper { grid-template-columns: 1fr 1fr; }
@@ -4088,6 +4085,8 @@ body.brochure-view .academy-page {
   .brochure-paths,
   .brochure-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .brochure-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .brochure-page .academy-sample-certificate,
+  .brochure-page .academy-sample-certificate img { max-width: 100%; }
 }
 
 @media (max-width: 700px) {

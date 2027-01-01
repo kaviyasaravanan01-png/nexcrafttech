@@ -1,5 +1,6 @@
 import AcademyImage from "@/components/training/AcademyImage";
 import AcademyReveal from "@/components/training/AcademyReveal";
+import SampleCertificate from "@/components/training/SampleCertificate";
 import { HUB_CAPSTONES, LEARNING_PATHS } from "@/src/data/academyCatalog";
 import { academyHubProjectAlt } from "@/src/data/academyImageAlts";
 import { getConsentedMentors, getConsentedStudentStories } from "@/src/data/academyPeople";
@@ -154,14 +155,7 @@ export function AcademyStories() {
           <p className="academy-eyebrow">Certificate</p>
           <h3>Verified Project-Based Credential</h3>
           <p>Issued after labs, mentor review, and capstone submission. Employers can email hello@nexcrafttech.com with the learner's name and course to confirm completion. We verify against our own enrolment records.</p>
-          <figure className="academy-sample-certificate">
-            <AcademyImage
-              src="/training/site/sample-certificate.webp"
-              alt="Sample NexCraft Academy certificate of completion shown for illustration"
-              sizes="(max-width: 700px) 100vw, 700px"
-            />
-            <figcaption>Sample certificate for illustration. Your certificate will show your name, course, and a unique certificate ID.</figcaption>
-          </figure>
+          <SampleCertificate />
         </div>
         <div className="academy-support">
           <p className="academy-eyebrow">360° career support</p>

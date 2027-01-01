@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import BrochureToolbar from "@/components/training/BrochureToolbar";
+import SampleCertificate from "@/components/training/SampleCertificate";
 import { LEARNING_PATHS, getAllCourseSlugs, getCourse, getSchool } from "@/src/data/academyCatalog";
 import { COUNSELLOR_DURATION, EXAM_PREP_NOTE, HOW_LABS_WORK_TITLE, getHowLabsWork, isExamPrepCourse, resolveCourseLanding, usesCounsellorDuration } from "@/src/data/academyCourseLanding";
 import { brochureMetaDescription } from "@/lib/brochureSeo";
@@ -251,6 +252,7 @@ export default async function BrochurePage({ params, searchParams }) {
           <p className="brochure-note">
             NexCraft Academy issues a verified project-based credential after labs, mentor review, and capstone submission. {CERTIFICATE_VERIFY}
           </p>
+          <SampleCertificate />
           <ul className="brochure-checks">
             {CAREER_SUPPORT.map((item) => (
               <li key={item}>{item}</li>

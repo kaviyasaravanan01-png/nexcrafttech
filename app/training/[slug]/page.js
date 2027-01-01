@@ -9,6 +9,7 @@ import AcademyFaqGrouped from "@/components/training/AcademyFaqGrouped";
 import AcademyIcon from "@/components/training/AcademyIcon";
 import AcademyInternshipGates from "@/components/training/AcademyInternshipGates";
 import AcademyImage from "@/components/training/AcademyImage";
+import SampleCertificate from "@/components/training/SampleCertificate";
 import AcademyJsonLd from "@/components/training/AcademyJsonLd";
 import AcademyQuickEnquiry from "@/components/training/AcademyQuickEnquiry";
 import { LEARNING_PATHS, getAllCourseSlugs, getCourse, getSchool } from "@/src/data/academyCatalog";
@@ -299,6 +300,7 @@ export default async function CoursePage({ params }) {
             <p className="academy-dual-plus">+</p>
             <h3>{course.dualCertification.secondaryTitle}</h3>
             <p>{course.dualCertification.credentialNote}</p>
+            <SampleCertificate />
           </article>
           <article className="academy-support">
             <p className="academy-eyebrow">{course.learningHub.title}</p>
