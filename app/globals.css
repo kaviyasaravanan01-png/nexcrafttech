@@ -2859,6 +2859,13 @@ body {
   border-color: rgba(255,255,255,0.16);
 }
 .academy-btn-ghost:hover { border-color: rgba(212,175,106,0.5); color: #fff; }
+.academy-btn-motion {
+  transition: transform 150ms ease, filter 150ms ease, background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.academy-btn-motion:hover {
+  transform: scale(1.03);
+  filter: brightness(1.06);
+}
 .academy-hero { padding: 2.2rem 0 0.4rem; }
 .academy-hero-grid {
   display: grid;
@@ -3023,6 +3030,7 @@ body {
   display: flex;
   flex-direction: column;
   height: 100%;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
 .academy-path-card:not(.is-popular) { padding-top: 2.55rem; }
 .academy-path-card.is-popular { border-color: rgba(212,175,106,0.45); }
@@ -3063,15 +3071,34 @@ body {
   height: 100%;
   transition: transform 0.2s, border-color 0.2s;
 }
+.academy-course-card {
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
 .academy-mentor-card,
 .academy-story-card { overflow: visible; transition: transform 0.2s, border-color 0.2s; }
-.academy-course-card:hover,
 .academy-project-card:hover,
 .academy-mentor-card:hover,
-.academy-story-card:hover,
-.academy-path-card:hover {
+.academy-story-card:hover {
   transform: translateY(-2px);
   border-color: rgba(212,175,106,0.35);
+}
+.academy-course-card:hover,
+.academy-path-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212,175,106,0.35);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.28);
+}
+.academy-reveal.is-ready {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 280ms ease, transform 280ms ease, border-color 0.2s;
+}
+.academy-reveal.is-ready.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.academy-reveal.is-ready.is-visible:hover {
+  transform: translateY(-2px);
 }
 .academy-course-thumb { aspect-ratio: 16 / 10; background: #09090b; }
 .academy-course-thumb span {
@@ -3313,6 +3340,36 @@ body {
   gap: 12px;
   align-items: center;
 }
+.academy-acc-item button:hover { color: #f4f4f5; }
+.academy-acc-icon {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(212,175,106,0.55);
+  background: rgba(212,175,106,0.12);
+  color: #e8c882;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+.academy-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms ease-in-out, opacity 280ms ease-in-out;
+}
+.academy-acc-item.is-open .academy-acc-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.academy-acc-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
 .academy-acc-item ul,
 .academy-acc-item p { margin: 0; padding: 0 14px 12px; color: #c4c4cc; font-size: 14.5px; line-height: 1.5; }
 .academy-acc-item ul { list-style: disc; padding: 0 18px 14px 2rem; }
@@ -3428,6 +3485,25 @@ body {
 .academy-certificate-frame {
   border-color: rgba(212,175,106,0.45);
   box-shadow: inset 0 0 0 1px rgba(212,175,106,0.18);
+}
+.academy-sample-certificate {
+  margin: 0.95rem 0 0;
+  max-width: 700px;
+  width: 100%;
+}
+.academy-sample-certificate img {
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid rgba(212,175,106,0.28);
+}
+.academy-sample-certificate figcaption {
+  margin: 0.55rem 0 0;
+  color: #a1a1aa;
+  font-size: 13px;
+  line-height: 1.45;
 }
 .academy-certificate-frame svg { color: #e8c882; margin-bottom: 0.5rem; }
 .academy-check-list { list-style: none; padding: 0; }
@@ -4054,4 +4130,32 @@ body.brochure-view .academy-page {
   .academy-gate-grid { grid-template-columns: 1fr; }
   .academy-matrix { min-width: 560px; }
   .academy-matrix-search { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .academy-btn-motion,
+  .academy-btn-motion:hover,
+  .academy-course-card,
+  .academy-path-card,
+  .academy-course-card:hover,
+  .academy-path-card:hover,
+  .academy-acc-panel,
+  .academy-reveal,
+  .academy-reveal.is-ready,
+  .academy-reveal.is-ready.is-visible,
+  .academy-reveal.is-ready.is-visible:hover {
+    transition: none;
+    animation: none;
+  }
+  .academy-btn-motion:hover,
+  .academy-course-card:hover,
+  .academy-path-card:hover {
+    transform: none;
+    filter: none;
+  }
+  .academy-reveal,
+  .academy-reveal.is-ready,
+  .academy-reveal.is-ready.is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }

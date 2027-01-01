@@ -11,8 +11,8 @@ export default function AcademyHero() {
           <h1 id="academy-hero-title">{ACADEMY_HERO.title}</h1>
           <p className="academy-lead">{ACADEMY_HERO.lead}</p>
           <div className="academy-hero-actions">
-            <a href="#schools" className="academy-btn academy-btn-gold">Explore Courses</a>
-            <a href="#enquire" className="academy-btn academy-btn-ghost">Talk to Counsellor</a>
+            <a href="#schools" className="academy-btn academy-btn-gold academy-btn-motion">Explore Courses</a>
+            <a href="#enquire" className="academy-btn academy-btn-ghost academy-btn-motion">Talk to Counsellor</a>
           </div>
           <div className="academy-hero-meta">
             <span><Clock3 size={15} aria-hidden="true" /> 4 / 6 / 10 month paths</span>

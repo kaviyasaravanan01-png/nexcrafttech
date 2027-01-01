@@ -166,7 +166,7 @@ export default function AcademyEnquiry({
                 </label>
               </div>
               <label>Message<textarea rows="3" value={student.message} onChange={(e) => setStudent({ ...student, message: e.target.value })} /></label>
-              <button type="submit" className="academy-btn academy-btn-gold">Request a Callback →</button>
+              <button type="submit" className="academy-btn academy-btn-gold academy-btn-motion">Request a Callback →</button>
               <p className="academy-form-note">We reply from <a href={`mailto:${ACADEMY_EMAIL}`}>{ACADEMY_EMAIL}</a>.</p>
             </>
           ) : (
@@ -183,7 +183,7 @@ export default function AcademyEnquiry({
               {errors.topic && <span className="academy-error">{errors.topic}</span>}
               <label>Batch Size<input value={college.batchSize} onChange={(e) => setCollege({ ...college, batchSize: e.target.value })} /></label>
               {errors.batchSize && <span className="academy-error">{errors.batchSize}</span>}
-              <button type="submit" className="academy-btn academy-btn-gold">Request a Callback →</button>
+              <button type="submit" className="academy-btn academy-btn-gold academy-btn-motion">Request a Callback →</button>
               <p className="academy-form-note">We reply from <a href={`mailto:${ACADEMY_EMAIL}`}>{ACADEMY_EMAIL}</a>.</p>
             </>
           )}

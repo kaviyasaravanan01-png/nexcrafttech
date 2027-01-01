@@ -13,14 +13,37 @@ export default function AcademyFaq() {
         <h2 id="academy-faq-title">Training questions, answered briefly</h2>
       </div>
       <div className="academy-accordion">
-        {ACADEMY_FAQS.map((item, index) => (
-          <div key={item.q} className="academy-acc-item">
-            <button type="button" aria-expanded={open === index} onClick={() => setOpen(open === index ? -1 : index)}>
-              {item.q}
-            </button>
-            <p hidden={open !== index}>{item.a}</p>
-          </div>
-        ))}
+        {ACADEMY_FAQS.map((item, index) => {
+          const isOpen = open === index;
+          const panelId = `academy-faq-panel-${index}`;
+          const buttonId = `academy-faq-button-${index}`;
+
+          return (
+            <div key={item.q} className={`academy-acc-item${isOpen ? " is-open" : ""}`}>
+              <button
+                id={buttonId}
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpen(isOpen ? -1 : index)}
+              >
+                <span>{item.q}</span>
+                <span className="academy-acc-icon" aria-hidden="true">{isOpen ? "−" : "+"}</span>
+              </button>
+              <div
+                id={panelId}
+                className="academy-acc-panel"
+                role="region"
+                aria-labelledby={buttonId}
+                aria-hidden={!isOpen}
+              >
+                <div className="academy-acc-panel-inner">
+                  <p>{item.a}</p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

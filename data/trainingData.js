@@ -449,14 +449,14 @@ export const PLACEMENT_SUPPORT = [
 ];
 
 export const ACADEMY_FAQS = [
-  { q: "Do I need prior coding or CAD experience?", a: "No. Foundation labs start from the basics. We recommend a short counsellor call so the track matches your background." },
-  { q: "Are classes online or offline in Chennai?", a: "Both. Live online batches and offline sessions at our Chennai centre. Weekday and weekend options are available." },
-  { q: "How is the certificate verified?", a: "Certificates are issued after labs, mentor review, and capstone submission. Employers can email hello@nexcrafttech.com with the learner's name and course to confirm completion. We verify against our own enrolment records." },
-  { q: "Is there an internship?", a: "The Diploma + Internship path includes a live internship block. Other tracks focus on capstone projects." },
-  { q: "Can fees be paid in installments?", a: "Yes. Installments are available. Contact us for installment terms at hello@nexcrafttech.com." },
-  { q: "What is the current offer and how long is it valid?", a: "Offer valid through 30 June 2027. Tracks 1–8: Standard INR 15,000 + GST, Offer INR 7,000 + GST, Student ID INR 5,000 + GST. Tracks 9–11 (Business Analytics & AI, Product Management & AI Strategy, Financial Modeling, Valuation & Analytics): Standard INR 20,000 + GST, Offer INR 8,000 + GST. Those three tracks have no student-ID discount." },
-  { q: "What is the refund policy?", a: "Refund before your batch starts: 100%. Refund within the first week after your batch starts: 50%. No refund after the first week. You may move to a later batch at no extra fee." },
-  { q: "Do you guarantee placement?", a: "No. We provide resume help, mock interviews, portfolio review, and referrals. Hiring decisions stay with employers." },
+  { q: "Do I need prior coding or CAD experience?", a: "No. Foundation labs start from the basics for every track, whether technical or non-technical. We recommend a short counsellor call first so we can match the right track and batch to your background and goals." },
+  { q: "Are classes online or offline in Chennai?", a: "Both. We run online classes for all tracks, plus offline classes at our Chennai centre in MGR Nagar and at our Vellore location. Weekday and weekend batches are available in both modes, so you can pick whichever fits your schedule." },
+  { q: "How is the certificate verified?", a: "Every certificate carries a unique certificate ID. Employers can email hello@nexcrafttech.com with the learner's name, course, and certificate ID, and we confirm completion status against our own enrolment records." },
+  { q: "Is there an internship?", a: "Yes, on the Diploma + Internship path. It includes a two-month live internship block, an internship log, and mock interview panels at the end, in addition to the core coursework." },
+  { q: "Can fees be paid in installments?", a: "Yes, installments are available on request. Contact us by phone or email and we'll work out a schedule that fits your situation before you enroll." },
+  { q: "What is the current offer and how long is it valid?", a: "The current offer runs through 30 June 2027. Tracks 1-8 (including Data Science & AI, Cyber Security, Cloud Computing, and Java Full Stack) are ₹7,000 under the offer, down from a ₹15,000 standard rate, or ₹5,000 with a valid student ID. Tracks 9-11 are ₹8,000 under the offer, down from ₹20,000 standard. All fees are plus GST." },
+  { q: "What is the refund policy?", a: "You can get a full refund before your batch starts. Within the first week after your batch starts, you can get a 50% refund. No refund is available after the first week. You can also move to a later batch at no extra cost, at any time." },
+  { q: "Do you guarantee placement?", a: "No, we do not guarantee placement or a job outcome. What we do provide is real support: resume and GitHub review, 1:1 mock interviews, capstone portfolio review, and referrals to hiring partners where a role is a genuine fit. The hiring decision always rests with the employer." },
 ];
 
 export function getAcademyCourse(slug) {
