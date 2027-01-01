@@ -1,7 +1,6 @@
 import Link from "next/link";
 import TrainingNav from "@/components/training/TrainingNav";
 import EnquiryForm from "@/components/training/EnquiryForm";
-import { getCourseOptions } from "@/lib/coursesData";
 import { SITE_URL } from "@/lib/trainingConfig";
 
 const PAGE_URL = `${SITE_URL}/internships`;
@@ -89,16 +88,15 @@ export default function InternshipsPage() {
             <div>
               <h2 id="apply" className="tc-h2" style={{ marginBottom: "0.8rem" }}>Ask about internships</h2>
               <p className="tc-body">
-                Tell us your course or background and which area interests you. We will explain current openings and how
-                selection works.
+                Tell us your background and which area interests you. You can attach a resume or another document.
+                We will explain current openings and how selection works.
               </p>
             </div>
             <EnquiryForm
               id="enquire"
-              courses={getCourseOptions()}
               type="internship"
               heading="Internship enquiry"
-              intro="We will reply with current openings and eligibility."
+              intro="Share your details and attach a resume or other document if you have one."
               cta="Send enquiry"
             />
           </div>

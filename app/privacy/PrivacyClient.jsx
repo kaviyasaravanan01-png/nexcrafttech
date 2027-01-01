@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 const sections = [
   {
     title: "1. Information We Collect",
-    content: `We collect information you provide directly, including your name, email address, phone number, and project details when you fill out our contact form or engage our services. We also collect usage data such as browser type, pages visited, and time spent on our website through analytics tools.`,
+    content: `We collect information you provide directly, including your name, email address, phone number, and project details when you fill out our contact form or engage our services. If you apply for a role, we also collect the resume and application details you submit through the careers form. We also collect usage data such as browser type, pages visited, and time spent on our website through analytics tools.`,
   },
   {
     title: "2. How We Use Your Information",

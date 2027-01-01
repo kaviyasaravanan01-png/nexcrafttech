@@ -48,7 +48,7 @@ const pageData = [
   { title: "CamToCode", description: "AI-powered camera to code scanner for developers", type: "page", href: "/products/camtocode" },
   { title: "Blog", description: "Insights, tutorials, and industry news", type: "page", href: "/blog" },
   { title: "Team", description: "The people behind NexCraft", type: "page", href: "/team" },
-  { title: "Careers", description: "No open roles right now. How hiring works.", type: "page", href: "/careers" },
+  { title: "Careers", description: "Fresher-only remote AI Engineer and AI Full Stack internships. Apply with your resume.", type: "page", href: "/careers" },
   { title: "Terms of Service", description: "Our terms and conditions", type: "page", href: "/terms" },
   { title: "Privacy Policy", description: "How we handle your data", type: "page", href: "/privacy" },
   { title: "Sitemap", description: "Full site overview", type: "page", href: "/sitemap-page" },

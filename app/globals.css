@@ -2224,6 +2224,137 @@ body {
   color: #f5d08a;
 }
 
+.careers-openings {
+  display: grid;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.careers-job {
+  padding: 1.35rem 1.25rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #111114;
+}
+
+.careers-job h2 {
+  margin: 0 0 0.55rem;
+  color: #ffffff;
+  font-size: 1.2rem;
+}
+
+.careers-job h3 {
+  margin: 1rem 0 0.4rem;
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.careers-job p,
+.careers-job li {
+  color: #c4c4c4;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.careers-job p {
+  margin: 0;
+}
+
+.careers-job ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.careers-job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0 0 0.8rem;
+  padding: 0;
+}
+
+.careers-job-meta li {
+  padding: 3px 9px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #d8d8d8;
+  font-size: 12px;
+}
+
+.careers-job-apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-top: 1rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #c9a96e, #d4b883);
+  color: #09090b;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.careers-apply p {
+  margin-bottom: 1rem;
+}
+
+.careers-apply-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.careers-apply-form select,
+.careers-apply-form input[type="file"] {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #ffffff;
+  font-size: 16px;
+  min-height: 44px;
+  outline: none;
+}
+
+.careers-apply-form select:focus,
+.careers-apply-form input[type="file"]:focus,
+.careers-apply-form select:focus-visible,
+.careers-apply-form input[type="file"]:focus-visible {
+  border-color: #d4af6a;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.16);
+}
+
+.careers-apply-form select option {
+  background: #111114;
+  color: #ffffff;
+}
+
+.careers-apply-error {
+  display: block;
+  margin: 0;
+  color: #e8d5b0;
+  font-size: 12.5px;
+  font-style: normal;
+}
+
+.careers-apply-success h3 {
+  margin: 0 0 0.4rem;
+  color: #ffffff;
+  font-size: 1.05rem;
+}
+
+.careers-apply-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 @media (max-width: 860px) {
   .team-grid,
   .careers-paths {
@@ -2695,6 +2826,7 @@ body {
 .tc-input:focus { border-color: rgba(201,169,110,0.5); box-shadow: 0 0 0 3px rgba(201,169,110,0.09); background: rgba(255,255,255,0.045); }
 .tc-input[aria-invalid="true"] { border-color: rgba(248,113,113,0.7); }
 .tc-input option { background: #111114; color: #fff; }
+.tc-input[type="file"] { padding: 0.55rem 0.8rem; }
 .tc-error { font-size: 12px; color: #f87171; }
 .tc-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 .tc-seg label {

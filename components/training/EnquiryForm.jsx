@@ -15,13 +15,22 @@ const BATCH_OPTIONS = [
   { id: "either", label: "Either" },
 ];
 
-function validate(values) {
+const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024;
+const ATTACHMENT_ACCEPT = ".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+function validate(values, { attachment, requireAttachmentCheck } = {}) {
   const errors = {};
   if (values.name.trim().length < 2) errors.name = "Please enter your name.";
   if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) errors.email = "Enter a valid email, e.g. name@example.com.";
   // Postel's law: accept spaces, dashes, +91 etc. — only count the digits.
   const digits = values.phone.replace(/\D/g, "");
   if (digits.length < 7 || digits.length > 15) errors.phone = "Enter a valid phone number (WhatsApp preferred).";
+  if (requireAttachmentCheck && attachment) {
+    const name = attachment.name.toLowerCase();
+    const allowed = name.endsWith(".pdf") || name.endsWith(".doc") || name.endsWith(".docx");
+    if (!allowed) errors.attachment = "Upload a PDF, DOC, or DOCX file.";
+    else if (attachment.size > MAX_ATTACHMENT_BYTES) errors.attachment = "File must be 4 MB or smaller.";
+  }
   return errors;
 }
 
@@ -40,6 +49,7 @@ export default function EnquiryForm({
 }) {
   const uid = useId();
   const formRef = useRef(null);
+  const isInternship = type === "internship";
   const [values, setValues] = useState({
     name: "",
     phone: "",
@@ -50,6 +60,7 @@ export default function EnquiryForm({
     message: "",
     website: "", // honeypot
   });
+  const [attachment, setAttachment] = useState(null);
   const [touched, setTouched] = useState({});
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
@@ -59,24 +70,24 @@ export default function EnquiryForm({
     setValues((v) => ({ ...v, [name]: value }));
     // Re-validate as the user types once a field has been touched.
     if (touched[name]) {
-      const next = validate({ ...values, [name]: value });
+      const next = validate({ ...values, [name]: value }, { attachment, requireAttachmentCheck: isInternship });
       setErrors((e) => ({ ...e, [name]: next[name] }));
     }
   };
 
   const onBlur = (name) => {
     setTouched((t) => ({ ...t, [name]: true }));
-    const next = validate(values);
+    const next = validate(values, { attachment, requireAttachmentCheck: isInternship });
     setErrors((e) => ({ ...e, [name]: next[name] }));
   };
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    const next = validate(values);
+    const next = validate(values, { attachment, requireAttachmentCheck: isInternship });
     setErrors(next);
     setTouched({ name: true, phone: true, email: true });
     if (Object.keys(next).length) {
-      const first = ["name", "phone", "email"].find((k) => next[k]);
+      const first = ["name", "phone", "email", "attachment"].find((k) => next[k]);
       formRef.current?.querySelector(`[name="${first}"]`)?.focus();
       return;
     }
@@ -84,11 +95,25 @@ export default function EnquiryForm({
     setStatus("sending");
     setServerError("");
     try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, type, source: window.location.pathname }),
-      });
+      let res;
+      if (isInternship) {
+        const body = new FormData();
+        body.set("name", values.name);
+        body.set("phone", values.phone);
+        body.set("email", values.email);
+        body.set("message", values.message);
+        body.set("website", values.website);
+        body.set("type", type);
+        body.set("source", window.location.pathname);
+        if (attachment) body.set("attachment", attachment);
+        res = await fetch("/api/enquiry", { method: "POST", body });
+      } else {
+        res = await fetch("/api/enquiry", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...values, type, source: window.location.pathname }),
+        });
+      }
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
         if (data.errors) setErrors(data.errors);
@@ -97,7 +122,7 @@ export default function EnquiryForm({
         return;
       }
       if (typeof window !== "undefined" && typeof window.gtag === "function") {
-        window.gtag("event", "generate_lead", { form_type: type, course: values.course || "none" });
+        window.gtag("event", "generate_lead", { form_type: type, course: isInternship ? "none" : values.course || "none" });
       }
       setStatus("success");
     } catch {
@@ -107,8 +132,10 @@ export default function EnquiryForm({
   };
 
   if (status === "success") {
-    const courseTitle = courses.find((c) => c.slug === values.course)?.title;
-    const waText = `Hi NexCraft, I just submitted a request${courseTitle ? ` for the ${courseTitle} course` : ""}. My name is ${values.name.trim()}.`;
+    const courseTitle = isInternship ? "" : courses.find((c) => c.slug === values.course)?.title;
+    const waText = isInternship
+      ? `Hi NexCraft, I just submitted an internship enquiry. My name is ${values.name.trim()}.`
+      : `Hi NexCraft, I just submitted a request${courseTitle ? ` for the ${courseTitle} course` : ""}. My name is ${values.name.trim()}.`;
     return (
       <div className="tc-card" id={id} role="status" aria-live="polite" style={{ textAlign: "center", padding: "2rem 1.5rem" }}>
         <div
@@ -132,7 +159,9 @@ export default function EnquiryForm({
           <a className="tc-btn tc-btn-whatsapp" href={whatsappLink(waText)} target="_blank" rel="noopener noreferrer">
             Continue on WhatsApp
           </a>
-          <Link className="tc-btn tc-btn-secondary" href="/courses">Browse all courses</Link>
+          <Link className="tc-btn tc-btn-secondary" href={isInternship ? "/internships" : "/courses"}>
+            {isInternship ? "Back to internships" : "Browse all courses"}
+          </Link>
         </div>
       </div>
     );
@@ -174,7 +203,7 @@ export default function EnquiryForm({
         {errors.email && <span id={`${uid}-email-err`} className="tc-error" role="alert">{errors.email}</span>}
       </div>
 
-      {courses.length > 0 && (
+      {!isInternship && courses.length > 0 && (
         <div className="tc-field">
           <label className="tc-label" htmlFor={`${uid}-course`}>Course of interest</label>
           <select {...fieldProps("course")} style={{ appearance: "none" }}>
@@ -186,33 +215,66 @@ export default function EnquiryForm({
         </div>
       )}
 
-      <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
-        <legend className="tc-label" style={{ marginBottom: 6 }}>Preferred mode</legend>
-        <div className="tc-seg" role="radiogroup" aria-label="Preferred mode">
-          {MODE_OPTIONS.map((o) => (
-            <label key={o.id}>
-              <input type="radio" name="mode" value={o.id} checked={values.mode === o.id} onChange={() => setField("mode", o.id)} />
-              <span>{o.label}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      {!isInternship && (
+        <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+          <legend className="tc-label" style={{ marginBottom: 6 }}>Preferred mode</legend>
+          <div className="tc-seg" role="radiogroup" aria-label="Preferred mode">
+            {MODE_OPTIONS.map((o) => (
+              <label key={o.id}>
+                <input type="radio" name="mode" value={o.id} checked={values.mode === o.id} onChange={() => setField("mode", o.id)} />
+                <span>{o.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
 
-      <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
-        <legend className="tc-label" style={{ marginBottom: 6 }}>Preferred batch</legend>
-        <div className="tc-seg" role="radiogroup" aria-label="Preferred batch">
-          {BATCH_OPTIONS.map((o) => (
-            <label key={o.id}>
-              <input type="radio" name="batch" value={o.id} checked={values.batch === o.id} onChange={() => setField("batch", o.id)} />
-              <span>{o.label}</span>
-            </label>
-          ))}
+      {!isInternship && (
+        <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+          <legend className="tc-label" style={{ marginBottom: 6 }}>Preferred batch</legend>
+          <div className="tc-seg" role="radiogroup" aria-label="Preferred batch">
+            {BATCH_OPTIONS.map((o) => (
+              <label key={o.id}>
+                <input type="radio" name="batch" value={o.id} checked={values.batch === o.id} onChange={() => setField("batch", o.id)} />
+                <span>{o.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      {isInternship && (
+        <div className="tc-field">
+          <label className="tc-label" htmlFor={`${uid}-attachment`}>
+            Resume or other document <span style={{ color: "rgba(255,255,255,0.3)" }}>(optional, PDF or Word, up to 4 MB)</span>
+          </label>
+          <input
+            id={`${uid}-attachment`}
+            name="attachment"
+            type="file"
+            accept={ATTACHMENT_ACCEPT}
+            className="tc-input"
+            onChange={(e) => {
+              const file = e.target.files?.[0] || null;
+              setAttachment(file);
+              const next = validate(values, { attachment: file, requireAttachmentCheck: true });
+              setErrors((prev) => ({ ...prev, attachment: next.attachment }));
+            }}
+            aria-invalid={errors.attachment ? "true" : "false"}
+            aria-describedby={errors.attachment ? `${uid}-attachment-err` : undefined}
+          />
+          {errors.attachment && <span id={`${uid}-attachment-err`} className="tc-error" role="alert">{errors.attachment}</span>}
         </div>
-      </fieldset>
+      )}
 
       <div className="tc-field">
         <label className="tc-label" htmlFor={`${uid}-message`}>Anything we should know? <span style={{ color: "rgba(255,255,255,0.3)" }}>(optional)</span></label>
-        <textarea {...fieldProps("message")} rows={3} placeholder="Your background, goals or questions" style={{ resize: "vertical" }} />
+        <textarea
+          {...fieldProps("message")}
+          rows={3}
+          placeholder={isInternship ? "Your background, skills, or which internship area interests you" : "Your background, goals or questions"}
+          style={{ resize: "vertical" }}
+        />
       </div>
 
       {/* Honeypot — hidden from people, tempting to bots */}
@@ -229,7 +291,9 @@ export default function EnquiryForm({
         {status === "sending" ? "Sending…" : cta}
       </button>
       <p className="tc-muted" style={{ textAlign: "center", fontSize: 11.5 }}>
-        We use your details only to contact you about NexCraft courses.
+        {isInternship
+          ? "We use your details and any attached document only to review this internship enquiry."
+          : "We use your details only to contact you about NexCraft courses."}
       </p>
     </form>
   );

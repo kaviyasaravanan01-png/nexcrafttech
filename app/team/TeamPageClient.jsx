@@ -84,7 +84,7 @@ export default function TeamPageClient() {
 
         <div className="team-cta">
           <h2>Careers at NexCraft</h2>
-          <p>There are no open roles right now. You can still read how hiring works, or send a note for later.</p>
+          <p>We have fresher-only remote internship openings for AI Engineer and AI Full Stack, supporting R&amp;D on planned IMS, CRM, and Business Intelligence products. View careers and share your resume through the form.</p>
           <div className="team-cta-actions">
             <Link href="/careers" className="team-cta-primary">
               View careers

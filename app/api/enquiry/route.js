@@ -26,10 +26,61 @@ function str(v, max) {
   return typeof v === "string" ? v.trim().slice(0, max) : "";
 }
 
+const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024;
+const ALLOWED_EXT = new Set([".pdf", ".doc", ".docx"]);
+
+function extensionOf(name) {
+  const match = String(name || "").toLowerCase().match(/\.[a-z0-9]+$/);
+  return match ? match[0] : "";
+}
+
+function looksLikeDocument(ext, bytes) {
+  if (ext === ".pdf") {
+    return bytes.length >= 4 && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;
+  }
+  if (ext === ".docx") {
+    return bytes.length >= 2 && bytes[0] === 0x50 && bytes[1] === 0x4b;
+  }
+  if (ext === ".doc") {
+    return bytes.length >= 8 && bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0;
+  }
+  return false;
+}
+
+function safeFilename(name, ext) {
+  const base = String(name || "document")
+    .replace(/\.[a-z0-9]+$/i, "")
+    .replace(/[^a-zA-Z0-9._-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
+  return `${base || "document"}${ext}`;
+}
+
+async function readBody(request) {
+  const contentType = request.headers.get("content-type") || "";
+  if (contentType.includes("multipart/form-data")) {
+    const form = await request.formData();
+    return {
+      name: form.get("name"),
+      email: form.get("email"),
+      phone: form.get("phone"),
+      message: form.get("message"),
+      source: form.get("source"),
+      type: form.get("type"),
+      mode: form.get("mode"),
+      batch: form.get("batch"),
+      course: form.get("course"),
+      website: form.get("website"),
+      attachment: form.get("attachment"),
+    };
+  }
+  return request.json();
+}
+
 export async function POST(request) {
   let body;
   try {
-    body = await request.json();
+    body = await readBody(request);
   } catch {
     return Response.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
@@ -52,13 +103,27 @@ export async function POST(request) {
   const type = TYPES.has(body.type) ? body.type : "counselling";
   const mode = MODES.has(body.mode) ? body.mode : "either";
   const batch = BATCHES.has(body.batch) ? body.batch : "either";
-  const course = getCourseBySlug(str(body.course, 80));
+  const course = type === "internship" ? null : getCourseBySlug(str(body.course, 80));
   const phoneDigits = phone.replace(/\D/g, "");
+  const attachment = body.attachment;
 
   const errors = {};
   if (name.length < 2) errors.name = "Please enter your name.";
   if (!/^\S+@\S+\.\S+$/.test(email)) errors.email = "Please enter a valid email address.";
   if (phoneDigits.length < 7 || phoneDigits.length > 15) errors.phone = "Please enter a valid phone number.";
+
+  let attachmentMeta = null;
+  if (type === "internship" && attachment && typeof attachment !== "string" && typeof attachment.arrayBuffer === "function" && attachment.size > 0) {
+    const ext = extensionOf(attachment.name);
+    if (!ALLOWED_EXT.has(ext)) errors.attachment = "Upload a PDF, DOC, or DOCX file.";
+    else if (attachment.size > MAX_ATTACHMENT_BYTES) errors.attachment = "File must be 4 MB or smaller.";
+    else {
+      const buffer = Buffer.from(await attachment.arrayBuffer());
+      if (!looksLikeDocument(ext, buffer)) errors.attachment = "That file does not look like a PDF or Word document.";
+      else attachmentMeta = { filename: safeFilename(attachment.name, ext), buffer, contentType: attachment.type || undefined };
+    }
+  }
+
   if (Object.keys(errors).length) {
     return Response.json({ ok: false, errors }, { status: 400 });
   }
@@ -66,10 +131,11 @@ export async function POST(request) {
   const courseTitle = course ? course.title : "Not specified";
   const summary = [
     `Type: ${type}`,
-    `Course: ${courseTitle}`,
-    `Mode: ${mode}`,
-    `Batch: ${batch}`,
+    type === "internship" ? null : `Course: ${courseTitle}`,
+    type === "internship" ? null : `Mode: ${mode}`,
+    type === "internship" ? null : `Batch: ${batch}`,
     `Phone: ${phone}`,
+    attachmentMeta ? `Attachment: ${attachmentMeta.filename}` : type === "internship" ? "Attachment: —" : null,
     source ? `Page: ${source}` : null,
   ].filter(Boolean);
 
@@ -85,8 +151,8 @@ export async function POST(request) {
       message: message || null,
       type,
       course_slug: course ? course.slug : null,
-      mode,
-      batch_preference: batch,
+      mode: type === "internship" ? null : mode,
+      batch_preference: type === "internship" ? null : batch,
       source: source || null,
     };
     let { error } = await supabase.from("inquiries").insert([full]);
@@ -108,9 +174,14 @@ export async function POST(request) {
   if (isMailConfigured()) {
     try {
       await sendInquiryMail({
-        subject: `New ${type} enquiry — ${course ? course.title : "General"} — ${name}`,
+        subject: type === "internship"
+          ? `New internship enquiry — ${name}`
+          : `New ${type} enquiry — ${course ? course.title : "General"} — ${name}`,
         replyTo: email,
         lines: [`Name: ${name}`, `Email: ${email}`, ...summary, `Message: ${message || "—"}`],
+        attachments: attachmentMeta
+          ? [{ filename: attachmentMeta.filename, content: attachmentMeta.buffer, contentType: attachmentMeta.contentType }]
+          : undefined,
       });
       mailed = true;
     } catch (e) {
