@@ -1946,6 +1946,70 @@ body {
   color: #f5d08a;
 }
 
+.udyam-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 6px 10px 6px 8px;
+  border-radius: 10px;
+  background: #111113;
+  border: 1px solid rgba(212, 175, 106, 0.35);
+  text-decoration: none;
+  color: inherit;
+}
+.udyam-badge:hover,
+.udyam-badge:focus-visible {
+  border-color: rgba(212, 175, 106, 0.6);
+  outline: none;
+}
+.udyam-badge-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  color: #e8c882;
+  background: rgba(201, 169, 110, 0.08);
+  border: 1px solid rgba(201, 169, 110, 0.22);
+}
+.udyam-badge-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  text-align: left;
+}
+.udyam-badge-copy strong {
+  color: #f4f4f5;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+.udyam-badge-copy span {
+  color: #c9a96e;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+.site-footer-udyam {
+  margin: 2px 0 0;
+}
+.about-udyam {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.05rem;
+}
+.academy-udyam-trust {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 1.4rem;
+}
+
 .site-footer-bottom {
   margin-top: 2rem;
   padding-top: 1rem;

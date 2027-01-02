@@ -4,6 +4,7 @@ import AcademyCatalog from "@/components/training/AcademyCatalog";
 import AcademyCourseMatrix from "@/components/training/AcademyCourseMatrix";
 import AcademyEnquiry from "@/components/training/AcademyEnquiry";
 import AcademyFaq from "@/components/training/AcademyFaq";
+import UdyamBadge from "@/components/UdyamBadge";
 import AcademyColleges from "@/components/training/AcademyColleges";
 import AcademyJsonLd from "@/components/training/AcademyJsonLd";
 import FinalYearProjectsBanner from "@/components/training/FinalYearProjectsBanner";
@@ -122,6 +123,9 @@ export default function TrainingPage() {
       <AcademyColleges />
       <AcademyEnquiry />
       <AcademyFaq />
+      <section className="academy-section academy-udyam-trust" aria-label="Business registration">
+        <UdyamBadge />
+      </section>
     </div>
   );
 }

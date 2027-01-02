@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { usePathname } from "next/navigation";
 import { motion, useInView } from "framer-motion";
+import UdyamBadge from "@/components/UdyamBadge";
 
 const footerLinks = [
   {
@@ -142,6 +143,7 @@ export default function Footer() {
               AI products and engineering for businesses in India and Australia.
             </p>
             <p className="site-footer-region">Serving India & Australia · IST / AEST</p>
+            <UdyamBadge className="site-footer-udyam" />
             <div className="site-footer-socials">
               {socials.map((s) => (
                 <a

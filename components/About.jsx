@@ -3,6 +3,7 @@
 import { useRef, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import Link from "next/link";
+import UdyamBadge from "@/components/UdyamBadge";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { getAllProducts } from "@/lib/productsData";
@@ -122,6 +123,9 @@ export default function About() {
           <p className="leading-relaxed" style={{ color: "rgba(255,255,255,0.68)", fontSize: "1.02rem", maxWidth: "36rem", marginLeft: "auto", marginRight: "auto", marginTop: "1rem" }}>
             We run our own products, then deliver the same build standard for client websites, automation, and AI.
           </p>
+          <div className="about-udyam">
+            <UdyamBadge />
+          </div>
         </motion.div>
 
         <div className="about-stats">
